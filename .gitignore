@@ -1,0 +1,52 @@
+# Secrets and local environment
+.env
+**/.env
+**/.env.*
+!**/.env.example
+*.tfvars
+*.tfvars.json
+*.tfstate
+*.tfstate.*
+tfplan
+**/tfplan
+*.pem
+*.key
+*.p12
+secrets/
+
+# Terraform
+.terraform/
+**/.terraform/
+.terraform.lock.hcl
+
+# Dependencies
+node_modules/
+**/node_modules/
+.venv/
+venv/
+__pycache__/
+**/__pycache__/
+
+# Build and cache output
+dist/
+build/
+.next/
+**/.next/
+*.tsbuildinfo
+.turbo/
+.pytest_cache/
+**/.pytest_cache/
+coverage/
+logs/
+*.log
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local assistant/tooling state
+.agents/
+.claude/
+.codex/
