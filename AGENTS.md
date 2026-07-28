@@ -71,6 +71,27 @@
 - 第一版不依赖 MCP；工具层必须保持 MCP-ready，但 MCP 不是权限边界，也不用于
   Agent 间通信；
 - PostgreSQL 保存 Run 和 Transactional Outbox，Celery/Redis 才负责队列投递；
+- PostgreSQL 保存权威 Child/Parent Chunk、来源版本、状态、`search_index_jobs` 和
+  Retrieval Bundle；S3/MinIO 保存原始业务文件；Milvus 只保存可重建检索副本；
+- Milvus 是目标系统唯一活动检索数据库，第一版在 Milvus 内完成 Dense HNSW、
+  内置 BM25 Sparse 和原生 RRF，外部 Cross-Encoder 做第二阶段重排；不得静默回退
+  pgvector 或混合两套 Provider 的候选；
+- Milvus 使用四个稳定逻辑 Alias：`case_attachment_chunks`、
+  `tenant_policy_chunks`、`official_policy_chunks`、`tenant_experience_chunks`；
+  使用显式 schema、关闭 dynamic field、版本化物理 Collection 和 Alias 切换；
+- Agent、API 领域服务和普通 ingestion worker 不直接写 Milvus；权威 Chunk、
+  `search_index_jobs` 和 Outbox 必须同一 PostgreSQL 事务创建，由专用 Index Worker
+  使用确定性主键、upsert、lease、Strong 回读和对账写入；
+- Search Index Worker 是运行进程，不是 Milvus 身份。它使用
+  `svc_search_index_worker` Service Account 和 `milvus_index_writer` Role；
+  Role 只有受管 Collection 的 Upsert/Delete/Query，无 Search，Query 只用于按主键
+  Strong 回读；
+- Milvus 候选必须经过 PostgreSQL tenant/case/status/source version/content hash/
+  effective date 最终验证；Agent 只接收 Context Builder 装入的 PostgreSQL 权威正文；
+- 第一版 Milvus 检索使用 Strong 一致性。附件全部 Chunk 索引和来源级对账完成前不得
+  `ready`；必需检索域失败时安全阻断，历史经验域失败时只允许显式降级；
+- 开发环境使用 Milvus Standalone，且 Milvus 内部 MinIO 与保存原始业务文件的应用
+  MinIO 分离；未来生产 Milvus Cluster 拓扑另行设计和批准；
 - LangGraph Checkpointer 负责单个 Run 的执行恢复，领域数据库保存业务真相；
 - 生产使用 PostgreSQL Checkpointer；`InMemorySaver` 只允许本地测试；
 - 核心第一版不依赖 LangGraph Store；
@@ -89,7 +110,8 @@
 - child/parent chunk 大小；
 - overlap 精确值；
 - BM25/vector Top-K；
-- RRF `k` 和权重；
+- RRF `k`；
+- HNSW、BM25 的具体参数；
 - reranker cutoff；
 - 各 Agent token、call、tool、node 和 wall-time 预算；
 - Worker pool 数量和自动扩缩阈值；
@@ -138,6 +160,8 @@
 - 保留用户已有修改，不执行破坏性 Git 操作；
 - 数据库 migration 必须可重试、可审计，并说明回滚或前滚策略；
 - 所有异步任务必须考虑重复投递、幂等、lease、heartbeat、Worker crash 和取消；
+- Outbox 只记录投递，`search_index_jobs` 记录实际索引工作；Dispatcher 对索引任务
+  只投递 `job_id`，Index Worker 再从 PostgreSQL 加载可信任务；
 - 不以 Celery result backend 作为业务状态真相；
 - 不用 mock 或假 Provider 假装结构化外部系统已经接入；
 - 修改模型、Prompt、embedding、reranker、chunk 或检索参数时，必须重跑相应回归评测；
@@ -161,6 +185,10 @@
 - Draft 修改后旧审批失效；
 - unsupported claim 阻断批准和导出；
 - Celery 重复投递不重复创建 Evidence 或 Draft；
+- 重复索引投递不在 Milvus 创建重复实体；
+- Milvus 未完成 Strong 回读和来源级对账时附件不能 ready；
+- Milvus 返回过期、撤回、错误租户/Case 或 hash 不符候选时必须被 PostgreSQL 验证丢弃；
+- Collection 重建在对账、Gold Set 和安全测试通过前不能切换 Alias；
 - Worker crash 可以从同一 Run checkpoint 恢复；
 - policy gap 和硬阻断不能被绕过；
 - 未批准 Draft 不能复制、下载或导出。
@@ -184,6 +212,8 @@
   `docs/superpowers/specs/2026-07-26-au-finance-complaint-agentic-rag-design.md`
 - 租户内脱敏历史经验架构决定保存在：
   `aus-finops-ai-copilot/docs/adr/004-tenant-deidentified-historical-case-experience.md`
+- Milvus 混合检索架构决定保存在：
+  `aus-finops-ai-copilot/docs/adr/005-milvus-hybrid-retrieval-index.md`
 - 后续 implementation plan 放在：
   `docs/superpowers/plans/`
 - 重要架构取舍使用 ADR，放在项目现有 ADR 目录；
@@ -201,6 +231,13 @@
 - Agentic RAG 设计规范已复制到仓库；
 - 2026-07-27 已与用户确认租户内脱敏案例经验扩展、五类非线性多角色 RBAC、
   四眼审批、旧 `historical_case` 隔离和开发环境优先升级；
+- 2026-07-28 已与用户确认 PostgreSQL 业务真相 + Milvus 唯一活动检索数据库、
+  四 Collection family、Dense/BM25/RRF、Index Worker/Outbox 幂等链路、Strong
+  就绪门禁、版本 Alias、故障恢复和独立 Milvus MinIO；
 - 当前代码仍应被视为旧系统基线，不得仅因设计文件存在就声称新架构已实现；
-- 下一步应是完整阅读设计与代码、执行 gap analysis、形成用户可审核的实施计划；
+- 初轮仓库阅读、gap analysis 和九阶段 Master Roadmap 已形成；下一步先由用户审核
+  写回后的设计规范/ADR/路线图，再按 `superpowers:writing-plans` 逐份编写九份
+  逐文件实施计划；
+- 编写历史经验子计划前，必须提醒用户确认仍未决定的隐私检测、准标识符泛化、假名
+  映射期限、隐私重扫周期和重新识别风险门槛；
 - 在实施计划获批前，不开始整套 Agentic RAG 改造。

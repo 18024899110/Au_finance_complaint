@@ -1,7 +1,11 @@
 # ADR 003 — PostgreSQL + pgvector for Unified Relational and Vector Storage
 
 **Date:** 2026-03-27
-**Status:** Accepted
+**Status:** Superseded by ADR 005 (2026-07-28)
+
+> Historical decision only. The target architecture now keeps PostgreSQL as the
+> business source of truth and uses Milvus as the only active retrieval database.
+> See `005-milvus-hybrid-retrieval-index.md`.
 
 ## Context
 

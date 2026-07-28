@@ -2,6 +2,11 @@
 
 总计约 **4.5 小时**，按顺序读完可完整理解整个系统。
 
+> 本指南描述当前旧系统代码基线，不是 Agentic RAG 升级后的目标架构。实施目标必须先读
+> 仓库根 `AGENTS.md`、目标设计规范和
+> `docs/adr/005-milvus-hybrid-retrieval-index.md`。ADR 003 仅解释旧 pgvector 决定，
+> 已被 ADR 005 取代。
+
 ---
 
 ## 阅读路线图
@@ -24,7 +29,8 @@
 | 1 | `docs/architecture/overview.md` | 系统目的、各层职责、完整数据流 |
 | 2 | `docs/adr/001-monorepo-structure.md` | 为什么这样组织代码 |
 | 3 | `docs/adr/002-langgraph-as-workflow-backbone.md` | 为什么选 LangGraph |
-| 4 | `docs/adr/003-postgresql-pgvector-for-unified-storage.md` | 为什么用 pgvector |
+| 4 | `docs/adr/003-postgresql-pgvector-for-unified-storage.md` | 旧系统为什么用 pgvector（历史决定） |
+| 4a | `docs/adr/005-milvus-hybrid-retrieval-index.md` | 目标系统为什么改为 PostgreSQL 业务真相 + Milvus 检索 |
 | 5 | `docker-compose.yml` | 有哪些服务、端口、依赖关系 |
 
 读完能回答：系统做什么、有几个服务、为什么这么设计。

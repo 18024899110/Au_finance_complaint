@@ -40,8 +40,9 @@
 - 经验是非权威内部参考，不写入当前 Evidence Ledger，不满足事实或政策 Citation，不进入对外 Draft。
 - 经验的发布、暂停、撤回、过期和 supersede 由 Experience Service 的确定性状态机执行。
 - Tool Gateway 注入可信 tenant/case/run/actor，执行 Agent allowlist、schema、预算、输出和审计检查。
-- PostgreSQL 保存业务状态和 Transactional Outbox；Celery/Redis 只负责投递；Worker 使用幂等键、lease 和 heartbeat。
-- 撤回时先从业务状态立即禁止检索，再异步清理 chunk、embedding 和缓存。
+- PostgreSQL 保存业务状态、权威 Chunk、`search_index_jobs` 和 Transactional Outbox；经批准的检索投影写入 ADR 005 定义的 Milvus `tenant_experience_chunks`。
+- Celery/Redis 只负责投递；专用 Index Worker 使用幂等键、lease、heartbeat、确定性主键、upsert、Strong 回读和对账。
+- 撤回时先从 PostgreSQL 业务状态立即禁止检索，再异步清理 Milvus entity 和缓存。
 - 旧 `historical_case` 标记为 `legacy_reference/quarantined`，从活动检索移除；只有重新验证来源并走完新流程后才能发布新版本。
 
 ## Rationale

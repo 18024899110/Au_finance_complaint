@@ -1,15 +1,15 @@
 # AUS FinOps AI Copilot：多 Agent 对话式 Agentic RAG 升级设计规范
 
 - 初始日期：2026-07-26
-- 最后修订：2026-07-27
-- 文档状态：用户已确认基础设计与租户内脱敏案例经验扩展；下一步为逐文件实施计划
+- 最后修订：2026-07-28
+- 文档状态：用户已确认基础设计、租户内脱敏案例经验扩展与 Milvus 检索架构；下一步为逐文件实施计划
 - 目标仓库：`18024899110/Au_finance_complaint`
 - 当前基线：面向澳大利亚金融机构内部员工的投诉处理系统，现有核心能力偏单次 LLM 工作流
 - 目标形态：Case 级、可持续对话、可审计、可中断恢复的 Multi-Agent Agentic RAG 系统
 - 本文性质：实施的唯一设计基线（Design Source of Truth），不是当前代码已实现能力清单
 - 实施位置：先在当前开发环境分阶段升级；未来在新的部署环境完整上线，不对现有生产环境做原地升级
 
-> 重要说明：本文把讨论中已经确认的设计写成可实施规范。具体模型名称、并发数、检索 Top-K、RRF 权重、chunk token 数等需要通过评测或容量测试确定的参数，不在设计阶段伪造固定值。
+> 重要说明：本文把讨论中已经确认的设计写成可实施规范。具体模型名称、并发数、检索 Top-K、RRF `k`、chunk token 数等需要通过评测或容量测试确定的参数，不在设计阶段伪造固定值。
 
 ---
 
@@ -145,9 +145,10 @@ flowchart TB
     OUTBOX["Transactional Outbox"]
     DISPATCH["Outbox Dispatcher"]
     REDIS[("Redis / Celery Broker")]
-    IW["Interactive Agent Workers"]
-    BW["Background Agent Workers"]
+    IAW["Interactive Agent Workers"]
+    BAW["Background Agent Workers"]
     ING["Ingestion Workers"]
+    IDX["Search Index Workers"]
     GRAPH["LangGraph Agent Runtime"]
     SUP["Supervisor Agent"]
     FACT["Case Facts Agent"]
@@ -156,19 +157,24 @@ flowchart TB
     DRAFT["Draft Agent"]
     COMP["Compliance Agent"]
     HARNESS["Harness<br/>Context Builder · Tool Gateway · Evidence Service<br/>Model Gateway · Budgets · Guardrails"]
-    OBJ[("Object Storage")]
-    VECTOR[("Chunk / Vector / Keyword Index")]
+    RETRIEVAL["Retrieval Service<br/>Scope · Validation · Hydration"]
+    OBJ[("Application Object Storage<br/>Raw Business Files")]
+    MILVUS[("Milvus<br/>Dense · BM25 Sparse · RRF")]
+    METADB[("Milvus etcd<br/>Internal Metadata")]
+    MOBJ[("Milvus-internal Object Storage<br/>Rebuildable Segments")]
+    XENC["Cross-Encoder Reranker"]
     MODEL["Enterprise-approved External LLM"]
 
     UI -->|REST + SSE| API
     API --> DB
     API --> OUTBOX
     OUTBOX --> DISPATCH --> REDIS
-    REDIS --> IW
-    REDIS --> BW
+    REDIS --> IAW
+    REDIS --> BAW
     REDIS --> ING
-    IW --> GRAPH
-    BW --> GRAPH
+    REDIS --> IDX
+    IAW --> GRAPH
+    BAW --> GRAPH
     GRAPH --> SUP
     SUP --> FACT
     SUP --> POLICY
@@ -182,11 +188,17 @@ flowchart TB
     COMP --> HARNESS
     HARNESS --> DB
     HARNESS --> OBJ
-    HARNESS --> VECTOR
+    HARNESS --> RETRIEVAL
+    RETRIEVAL --> MILVUS
+    RETRIEVAL --> DB
+    RETRIEVAL --> XENC
     HARNESS --> MODEL
     ING --> OBJ
-    ING --> VECTOR
     ING --> DB
+    IDX --> DB
+    IDX --> MILVUS
+    MILVUS --> METADB
+    MILVUS --> MOBJ
 ```
 
 ### 3.2 为什么是六个 Agent
@@ -207,6 +219,8 @@ flowchart TB
 - Evidence Service：证据写入规则与状态机；
 - Tool Gateway：鉴权、参数注入、预算、审计和适配器层；
 - Reranker：相关性排序模型；
+- Retrieval Service：检索 scope、Milvus 查询、PostgreSQL 最终验证和 Retrieval Bundle；
+- Search Index Worker：根据 PostgreSQL 索引任务写入、删除、对账或重建 Milvus 检索副本；
 - Checkpointer：保存和恢复 LangGraph 状态；
 - Celery Worker：执行任务的进程；
 - PostgreSQL / Redis / 对象存储：基础设施。
@@ -723,8 +737,12 @@ Evidence Ledger 是一个领域概念和逻辑子系统，不是一个大 JSON�
 - 领域层：`EvidenceService`、实体/DTO、状态机和授权策略；
 - 持久层：至少四张关系表；
 - 原文件：对象存储；
-- 文档切片和向量：检索索引；
+- 权威 Child/Parent chunk、关系和状态：PostgreSQL；
+- 可搜索文本副本、Dense Vector、BM25 Sparse Vector 和第一阶段 RRF：Milvus；
 - 展示层：通过 JOIN / projection 形成统一 Evidence View。
+
+Evidence Ledger 不是 Milvus Collection。Milvus 只保存可重建的检索副本；Evidence
+Source、Item、Relation、Citation 和状态始终以 PostgreSQL 领域记录为准。
 
 ### 7.2 四类核心表
 
@@ -993,18 +1011,32 @@ Case 附件、租户政策和官方资料都必须经过：
 
 ### 9.1 检索范围分离
 
-系统至少有四个逻辑检索域：
+对应架构决定：
+`aus-finops-ai-copilot/docs/adr/005-milvus-hybrid-retrieval-index.md`。
 
-| 检索域 | 使用者 | 内容 |
+系统使用四个稳定逻辑 Alias，对应四个彼此独立的 Milvus Collection family：
+
+| 逻辑 Alias | 允许使用者 | 内容与强制 scope |
 |---|---|---|
-| Case Attachment Index | Case Facts / Q&A（受限） | 当前 Case 附件 |
-| Tenant Policy Index | Policy Agent | 当前租户已批准政策 |
-| Official Policy Index | Policy Agent | 已批准官方快照 |
-| Tenant Case Experience Index | Q&A / Draft（受限）；Compliance 只读当前 Run 已使用项 | 当前租户已发布的脱敏案例经验记录 |
+| `case_attachment_chunks` | Case Facts / Q&A（受限） | 当前租户当前 Case 的已就绪附件；必须过滤可信 `tenant_id + case_id` |
+| `tenant_policy_chunks` | Policy Agent | 当前租户已批准且适用于目标日期的内部政策 |
+| `official_policy_chunks` | Policy Agent | 已批准官方快照；按 authority/jurisdiction/version/effective dates 过滤 |
+| `tenant_experience_chunks` | Q&A / Draft（受限） | 当前租户 `published + active + privacy_passed + knowledge_approved` 的脱敏经验 |
 
-索引层必须把 `tenant_id`、`case_id`、source/version/status/effective dates 作为不可绕过的服务端过滤条件。Tenant Case Experience Index 还必须强制 `published + active + privacy_passed + knowledge_approved`，并排除 suspended、withdrawn、expired、excluded 和 superseded 版本。Agent 不能通过 query 文本改变 scope。
+Supervisor 只规划是否需要检索，不直接搜索 Milvus。Draft 不自由检索附件或政策，只读取
+Evidence/Policy Evidence，可按需检索脱敏经验。Compliance 不自由搜索 Milvus，只读取
+当前 Run 已使用的 Retrieval Bundle 和领域记录。Q&A 可定向检索当前 Case；若需要新政策，
+由 Supervisor 调用 Policy Agent，而不是让 Q&A 自由搜索政策 Collection。
 
-Tenant Case Experience Index 必须与当前附件、租户政策和官方资料保持独立检索域。即使共享 PostgreSQL/pgvector，也必须使用独立领域表或不可混淆的服务端 scope；不能退回旧 `historical_case` 通用文档检索。
+`case_attachment_chunks`、`tenant_policy_chunks` 和 `tenant_experience_chunks` 使用
+`tenant_id` Partition Key；当前 Case 检索还必须强制 `case_id`。官方政策是受控共享
+Collection，不使用租户 Partition Key，但必须强制 authority、jurisdiction、批准状态、
+版本和有效日期。Partition Key 是隔离加强和查询优化，不是权限真相；Tool Gateway、
+Retrieval Service 和 PostgreSQL 最终验证共同执行授权。
+
+Agent 不能通过 query 文本提交或扩大 `tenant_id`、`case_id`、状态或任意过滤表达式。
+Tenant Experience 还必须排除 suspended、withdrawn、expired、excluded 和 superseded
+版本。四个检索域不得混成通用 Collection，也不能退回旧 `historical_case` 通用文档检索。
 
 ### 9.2 Parent-Child 切分
 
@@ -1012,7 +1044,9 @@ Parent-Child 的含义：
 
 - Child chunk 较小，用于精确匹配；
 - Parent chunk 是 Child 所属的完整段落、条款、章节或表格区域；
-- 检索先对 Child 排名；
+- Milvus 只索引 Child，并保存 `parent_chunk_id`；
+- PostgreSQL 保存权威 Child、Parent、邻居关系、规范正文和检索投影；
+- 检索先在 Milvus 对 Child 排名；
 - 最终提供给模型的是命中的 Child 加受预算约束的 Parent/邻居上下文。
 
 这样同时兼顾：
@@ -1032,18 +1066,20 @@ Parent-Child 的含义：
 - OCR 区块与置信度；
 - 政策的生效日期和版本。
 
-Overlap 只在同一逻辑边界内使用，初始候选范围为约 10%–15%，禁止跨章节把不相关内容粘连。最终 token 大小和 overlap 通过检索评测确定。
+Overlap 只在同一逻辑边界内使用，禁止跨章节把不相关内容粘连。Child/Parent token
+大小和 overlap 的候选范围必须通过检索评测确定，不能把经验默认值写成已确认参数。
 
 ### 9.3 Hybrid Retrieval 流程
 
 ```mermaid
 flowchart LR
     Q["Structured Query + Scope"]
-    F["Deterministic Metadata Filter"]
-    B["BM25 / Keyword"]
-    V["Vector Search"]
-    R["Weighted RRF"]
-    D["Deduplicate"]
+    F["Milvus Deterministic Prefilter"]
+    B["Milvus BM25 Sparse"]
+    V["Milvus Dense HNSW"]
+    R["Milvus RRF"]
+    I["Candidate IDs + Scores"]
+    PG["PostgreSQL Authority Validation"]
     X["Cross-encoder Reranker"]
     C["Source Diversity & Coverage Checks"]
     P["Parent / Neighbor Expansion"]
@@ -1054,20 +1090,22 @@ flowchart LR
     F --> V
     B --> R
     V --> R
-    R --> D --> X --> C --> P --> O
+    R --> I --> PG --> P --> X --> C --> O
 ```
 
 步骤：
 
-1. 服务端添加 tenant/case、资料类型、批准状态、版本和日期过滤；
-2. BM25 找关键词、编号、专有名词和精确日期；
-3. Vector Search 找语义相似内容；
-4. 使用 RRF 合并排名；
-5. 按 source/chunk/语义重复去重；
-6. 用专用 Cross-Encoder Reranker 对 query-document pair 打分；
-7. 检查来源多样性、问题覆盖和权威来源；
-8. 扩展 Parent 和必要邻居；
-9. 在 token 预算内返回上下文。
+1. Tool Gateway 从可信 Run Context 注入 tenant/case/actor 和允许的检索域；
+2. Retrieval Service 添加资料类型、批准状态、版本和日期等确定性过滤；
+3. Milvus BM25 Sparse 找关键词、编号、专有名词和精确日期；
+4. Milvus Dense HNSW 找语义相似内容；
+5. Milvus 原生 RRF 合并两路排名并返回候选 ID 和分数；
+6. Retrieval Service 批量读取 PostgreSQL，按 tenant/case/status/source version/
+   `content_hash`/有效日期逐条验证并丢弃无效候选；
+7. 从 PostgreSQL 扩展 Parent 和必要邻居；
+8. 用专用 Cross-Encoder Reranker 对有限候选打分；
+9. 检查重复、来源多样性、问题覆盖和权威来源；
+10. Context Builder 在 token 预算内返回 PostgreSQL 权威正文和 Citation。
 
 ### 9.4 RRF
 
@@ -1077,21 +1115,14 @@ flowchart LR
 RRF_score(d) = Σ_r 1 / (k + rank_r(d))
 ```
 
-加权形式：
-
-```text
-Weighted_RRF_score(d) = Σ_r w_r / (k + rank_r(d))
-```
-
 其中：
 
 - `d` 是文档片段；
 - `r` 是某一路排序，如 BM25 或 Vector；
 - `rank_r(d)` 是片段在该排序中的名次；
-- `k` 控制头部名次差距的敏感度；
-- `w_r` 是该检索路权重。
+- `k` 控制头部名次差距的敏感度。
 
-示例，令 `k=60`、两路权重相同：
+示例仅用于解释公式，令 `k=60`：
 
 | Chunk | BM25 名次 | Vector 名次 | RRF |
 |---|---:|---:|---:|
@@ -1100,6 +1131,10 @@ Weighted_RRF_score(d) = Σ_r w_r / (k + rank_r(d))
 | C | 20 | 1 | `1/80 + 1/61 ≈ 0.02889` |
 
 B 虽然没有任何一路第一，但两路都稳定靠前，因此融合得分最高。
+
+第一版固定使用 Milvus `RRFRanker`，不把它与 `WeightedRanker` 混写。`RRFRanker`
+评测的是 `k`；显式路径权重属于另一种融合策略。若未来评测建议改用
+`WeightedRanker`，必须形成新的配置实验、回归报告和设计确认，不能静默替换。
 
 ### 9.5 Reranker
 
@@ -1138,7 +1173,224 @@ Reranker 不决定权限、不写 Evidence、不判断最终事实真假。LLM r
 - 延迟；
 - token 和模型成本。
 
-Top-K、chunk 大小、overlap、RRF `k`/权重和 reranker cutoff 只能通过此评测确定。
+同一版本 Gold Set 必须用于 pgvector baseline、Milvus 候选配置和后续回归，不得混合
+两套 Provider 的候选后再宣称某一方通过。跨租户、越权、失效内容、Prompt Injection、
+历史污染等硬安全用例必须全部通过；普通质量、延迟和成本门槛由旧系统 baseline 与业务
+UAT 决定。
+
+具体 embedding、向量维度、Child/Parent/overlap、Dense/BM25 Top-K、HNSW 参数、
+BM25 参数、RRF `k`、Cross-Encoder 型号/候选数/cutoff、batch、并发和 timeout 只能
+通过评测或容量测试确定，并写入版本化 `embedding_config`、`retrieval_config` 和报告。
+
+### 9.7 PostgreSQL 与 Milvus 的存储边界
+
+PostgreSQL 是业务真相，Milvus 是目标运行时唯一活动检索数据库，同时也是独立、可重建
+的检索副本：
+
+| 数据 | 权威位置 | Milvus 是否保存 |
+|---|---|---|
+| 原始文件 | S3/MinIO 业务对象存储 | 否 |
+| 权威解析正文、Child/Parent、邻居关系 | PostgreSQL | 仅保存 Child 的检索投影和引用 |
+| 来源版本、批准、撤回、有效日期 | PostgreSQL | 保存最小过滤副本，最终仍回 PostgreSQL 验证 |
+| Dense Vector | Milvus | 是 |
+| BM25 Sparse Vector | Milvus 内置 BM25 Function 生成 | 是 |
+| 第一阶段 RRF | Milvus Hybrid Search | 执行但不是业务状态 |
+| Evidence/Draft/Citation/审批 | PostgreSQL | 否 |
+
+PostgreSQL 对每个可索引 Child 同时保存 `canonical_text` 和规范化 `search_text` 投影。
+前者用于引用和人工查看，后者用于生成 Dense/BM25。Milvus `content_hash` 对应
+PostgreSQL `search_text` 投影 hash。规范化可以清理隐藏控制字符和版式噪声，但不能
+静默改变业务语义。
+
+Milvus `search_text` 只用于检索，不直接作为 Agent 最终上下文。Milvus 返回候选后，
+Retrieval Service 必须从 PostgreSQL 加载并验证权威正文。
+
+### 9.8 Collection Schema 与版本 Alias
+
+四个 Collection family 使用明确 schema 并关闭 dynamic field。公共字段为：
+
+- `entity_id`：确定性 Milvus 主键；
+- `chunk_id`、`parent_chunk_id`；
+- `source_id`、`source_version_id`；
+- `search_text`；
+- `dense_vector`；
+- `bm25_sparse_vector`；
+- `content_hash`；
+- `index_visibility`：`staged/searchable/retired` 的派生索引状态；
+- `embedding_config_version`；
+- `retrieval_config_version`；
+- `indexed_at`。
+
+领域最小过滤字段：
+
+| Collection family | 额外字段 |
+|---|---|
+| `case_attachment_chunks` | `tenant_id`、`case_id`、`attachment_id`、page/section、`extraction_quality` |
+| `tenant_policy_chunks` | `tenant_id`、`policy_id`、`product_area`、`approval_status`、`effective_from/to` |
+| `official_policy_chunks` | `official_policy_id`、`authority`、`jurisdiction`、`snapshot_version`、`approval_status`、`effective_from/to` |
+| `tenant_experience_chunks` | `tenant_id`、`experience_record_id/version`、`product_area`、`issue_type`、privacy/knowledge review version、`publication_status` |
+
+字段长度、Dense 维度和具体索引参数不在设计阶段猜测，由模型兼容性、数据样本和评测确定。
+Milvus 中的生命周期字段只是候选预过滤副本，不能替代 PostgreSQL 状态机。
+
+逻辑名称始终是稳定 Alias，物理 Collection 带独立版本，例如：
+
+```text
+case_attachment_chunks -> case_attachment_chunks_v1
+tenant_policy_chunks   -> tenant_policy_chunks_v1
+```
+
+四个 family 可独立升级。新 schema、embedding 模型或向量维度使用新物理 Collection，
+完整构建、对账、Gold Set 和安全测试通过后原子切换 Alias；旧版本暂留用于回滚，按受控
+保留策略清理。不同 embedding 配置不得混在同一个物理 Collection。
+
+第一版优先让四个 family 共用一个经过评测的 embedding 配置；只有分域评测证明必要时
+才拆分。每个物理 Collection 仍单独记录配置和版本。
+
+### 9.9 Retrieval Bundle、Run State 与 Context
+
+Agent Node 通过 Tool Gateway 提交结构化检索目的，不直接查询 Milvus。Retrieval
+Service 返回受控 `RetrievalBundle`，至少记录：
+
+- `bundle_id`、tenant/case/run/turn/agent/tool；
+- 逻辑 Alias 与物理 Collection 版本；
+- 候选/采用的 chunk、source version 和 Citation 引用；
+- Milvus 融合 RRF 分数、Cross-Encoder 分数和 Dense/BM25 route provenance；
+- 被 PostgreSQL 丢弃候选的数量和原因；
+- embedding/retrieval 配置版本；
+- 创建时间和完整性 hash。
+
+Milvus Hybrid Search 的标准返回以融合后结果为准。只有实际锁定的 Milvus/PyMilvus
+版本明确提供，或评测诊断模式独立执行单路查询时，才保存单独 Dense/BM25 rank/score；
+生产请求不能为了普通日志重复执行两套单路检索。Bundle schema 必须区分
+`not_exposed`、`not_collected` 和真实数值，不能伪造缺失分数。
+
+LangGraph Run State 只保存 `retrieval_bundle_id`、选中引用、配置版本和流程状态，不
+复制大段检索正文。Context Builder 根据 Bundle 引用重新读取 PostgreSQL，执行权限投影、
+Parent/邻居扩展和 token 预算，将本次调用需要的正文临时装入 LLM Context。这样 checkpoint
+可恢复而不膨胀，也不会把已经失效的 Milvus 文本副本当成长期业务状态。
+
+### 9.10 索引任务、Outbox 与幂等
+
+API、Agent、Domain Service 和普通 Ingestion Worker 不直接写 Milvus。创建或更新可检索
+Child 时，同一个 PostgreSQL SQL 事务必须原子写入：
+
+1. 权威 chunk/source version；
+2. `search_index_jobs`；
+3. 对应 Outbox Event。
+
+Outbox 只表示“事件是否已成功投递到 Celery”；`search_index_jobs` 表示“实际索引工作
+做到哪里”。两者不是同一张表。Dispatcher 发送的 Celery payload 只携带 `job_id`，
+Index Worker 再从 PostgreSQL 加载可信任务和 Chunk。
+
+`search_index_jobs` 至少支持：
+
+```text
+UPSERT_CHUNK
+DELETE_CHUNK
+REINDEX_SOURCE
+RECONCILE_SOURCE
+REBUILD_COLLECTION
+```
+
+状态至少区分 `pending`、`processing`、`retry_pending`、`completed` 和 `failed`。
+Worker 使用唯一 idempotency key、lease、heartbeat、有限重试和 Watchdog。幂等键由
+operation、Collection family/physical version、source version、chunk 和配置版本组成；
+精确编码格式由 schema 计划定义。Milvus 实体使用确定性 `entity_id` 和 `upsert`，因此
+重复 Outbox/Celery 投递或 Worker crash 不创建重复实体。
+
+### 9.11 一致性与附件就绪
+
+第一版所有四个 Collection 使用 Milvus `Strong` 一致性，不依赖默认一致性。未来只有
+Gold Set、容量测试和业务 UAT 证明有必要时，才能通过版本化配置调整，并且 PostgreSQL
+最终验证始终保留。
+
+Index Worker `upsert` 后必须使用 Strong 按 `entity_id` 回读，核对至少：
+
+- `chunk_id`；
+- `source_version_id`；
+- `content_hash`；
+- `embedding_config_version`。
+
+只有任务回读通过才可置为 `completed`。附件的全部权威 Child 都完成 staged 索引，并且
+附件级 count/version/hash reconciliation 通过后，Index Worker 才把整批
+`index_visibility` 切为 `searchable` 并再次 Strong 验证；随后领域服务才可把附件置为
+`ready`/`ready_with_warning`。少一个 Chunk、版本不一致或永久索引失败都阻止初次工作流。
+
+Milvus 整体故障不批量篡改已经 `ready` 的附件状态，而由独立的全局/Collection
+`search_collection_health` 门禁阻止依赖该检索域的工作流。故障期间新附件保持
+`indexing`，直到实际完成。
+
+### 9.12 更新、撤回、重建与降级
+
+普通来源更新采用：
+
+1. 新版本以 `index_visibility=staged` 写入并完整验证；
+2. 将新版本改为 `searchable` 并 Strong 回读，此时 PostgreSQL 仍把它判为非当前版本；
+3. PostgreSQL 原子切换当前版本；
+4. 旧版本标记 superseded，并异步改为 retired/delete。
+
+新版本未准备好时旧有效版本继续服务。切换前即使 Milvus 返回新版本，PostgreSQL 会丢弃；
+切换后即使 Milvus 暂时返回旧版本，PostgreSQL 也会丢弃，因此不产生安全窗口或检索空窗。
+
+暂停、撤回或失效先在 PostgreSQL 事务中立即更新权威状态并创建删除 Job/Outbox。
+Retrieval Service 从事务提交起就丢弃该记录；Milvus 异步 DELETE 只清理副本，不构成
+安全生效点。受撤回经验影响的 Draft 通过 Retrieval Bundle/ExperienceUsage 追踪并使
+旧审批失效。
+
+Milvus Collection 损坏或丢失时：
+
+1. 关闭对应检索健康门禁；
+2. 从 PostgreSQL 权威 Chunk 构建新的物理 Collection；
+3. 使用确定性 ID upsert；
+4. 对账数量、版本和 hash；
+5. 运行 Gold Set、租户隔离和安全回归；
+6. 通过后切换 Alias 并恢复门禁。
+
+不静默回退 pgvector，也不允许 LLM 在缺少必需检索依据时猜测。附件或政策等权威检索
+失败时安全阻断；历史经验是可选增强，其 Collection 不可用时可明确降级并继续核心流程，
+但不得伪装已经使用经验。
+
+### 9.13 Milvus 身份与开发部署
+
+Milvus 使用三个独立 Service Account，并通过 RBAC Role 授权：
+
+| 运行组件 | Service Account | Milvus Role 与权限 |
+|---|---|---|
+| Retrieval Service | `svc_retrieval_service` | `milvus_retrieval_reader`：Search + Query |
+| Search Index Worker | `svc_search_index_worker` | `milvus_index_writer`：Upsert + Delete + Query；无 Search |
+| Collection 管理工具 | `svc_milvus_collection_admin` | `milvus_admin`：Collection/Index/Alias 管理 |
+
+`milvus_index_writer` 的 Query 只用于写入后按确定性 `entity_id` Strong 回读。代码
+Provider 只暴露 `get_by_entity_ids()`，不向 Index Worker 暴露任意标量查询或向量
+Search。RBAC 授权限制到受管物理 Collection；账号与 Role 不是 Worker 本身。
+
+Agent、浏览器、Dispatcher、普通 Ingestion Worker 和前端没有 Milvus 凭证。开发环境
+使用 Milvus Standalone Docker Compose，并保持将来替换为 Milvus Cluster 的 Provider
+接口；当前阶段不设计生产 Cluster 拓扑。
+
+本地 Compose 中 Milvus 由 `milvus-standalone`、`milvus-etcd` 和独立
+`milvus-minio` 组成。`milvus-minio` 只保存可重建的 Milvus 内部 Segment/索引文件，
+不得与保存原始业务附件的 application MinIO 共用服务或 volume。etcd 和 Milvus 内部
+MinIO 不暴露宿主端口；Milvus 只绑定 localhost 和私有容器网络。镜像固定经过兼容性
+验证的版本，不使用 `latest`。开发启用前必须验证 Docker Desktop/WSL2、CPU 指令集、
+内存、磁盘和官方前置要求。
+
+### 9.14 检索审计与可观测性
+
+业务审计通过 Retrieval Bundle 保存来源、版本、分数、配置和实际采用记录。普通日志、
+metrics 和 trace 只记录无正文的运行元数据：
+
+- 各检索阶段延迟和候选数量；
+- PostgreSQL 丢弃数量与原因；
+- Index Job/Outbox 积压、重试、失败和延迟；
+- Collection 健康、Alias 物理版本和配置版本。
+
+普通日志禁止记录 `search_text`、原始/规范正文、完整查询、Prompt、Tool 返回、Dense/
+Sparse Vector 和不必要 PII。普通 metrics 不把 tenant/case/run 等高基敏感标识作为
+标签。业务审计可保存受控关联 ID、query fingerprint、purpose、source reference、
+redaction status 和 filter summary；若业务确需可读查询，只能保存脱敏版本并受 RBAC、
+加密、保留期和访问审计保护。
 
 ---
 
@@ -1642,13 +1894,16 @@ FastAPI
   → PostgreSQL domain state + checkpoint
 ```
 
-Run 先写 PostgreSQL不是让 Worker 从 PostgreSQL“当队列领取业务任务”，而是为了：
+Run 或 Index Job 先写 PostgreSQL不是让 Worker 从 PostgreSQL“当队列领取业务任务”，
+而是为了：
 
 - 原子记录用户请求和业务状态；
 - 防止“数据库已成功但消息没发出”；
 - 支持审计、幂等和恢复。
 
-真正的排队和投递由 Celery Broker 完成。Worker 收到 `run_id` 后，才到 PostgreSQL 加载业务输入并取得 lease。
+真正的排队和投递由 Celery Broker 完成。Celery 消息只携带稳定业务引用：Agent 任务是
+`run_id`，检索索引任务是 `job_id`。Worker 收到引用后，才到 PostgreSQL 加载可信输入
+并取得对应 lease。Celery result backend 不是业务状态真相。
 
 ### 14.2 Worker 池的意义
 
@@ -1658,9 +1913,10 @@ Run 先写 PostgreSQL不是让 Worker 从 PostgreSQL“当队列领取业务任�
 
 | Pool / Queue | 工作 | 原因 |
 |---|---|---|
-| Ingestion | 扫描、解析、OCR、chunk、embedding | CPU/内存重，可能长时间运行 |
+| Ingestion | 扫描、解析、OCR、权威 Child/Parent chunk | CPU/内存重，可能长时间运行 |
+| Search Index | embedding、Milvus upsert/delete、回读、对账、重建 | 独立凭证和失败语义，不能与业务解析混成一步 |
 | Agent Interactive | 用户等待的 Turn | 延迟敏感，需要保留容量 |
-| Agent Background | 政策同步、重索引、批量评测等 | 可延迟，不能挤占交互请求 |
+| Agent Background | 政策同步、经验候选、批量评测等 | 可延迟，不能挤占交互请求 |
 
 调度要求：
 
@@ -1839,6 +2095,10 @@ SSE 只发送业务级事件，不发送隐藏思维链。
 - token；
 - 工具调用类型；
 - Evidence/Draft/Finding ID；
+- Retrieval Bundle ID、Collection Alias/物理版本和 embedding/retrieval config；
+- Dense/BM25/RRF/Cross-Encoder 分阶段延迟与候选数量；
+- PostgreSQL 最终验证丢弃数量和原因码；
+- Outbox/Index Job 积压、重试、失败和索引延迟；
 - error code；
 - retry；
 - budget usage。
@@ -1848,6 +2108,8 @@ SSE 只发送业务级事件，不发送隐藏思维链。
 - 完整投诉文本；
 - 原始附件；
 - 完整 prompt/context；
+- `search_text`、完整检索查询和 Tool 返回正文；
+- Dense/Sparse Vector；
 - 模型隐藏思维链；
 - 密钥；
 - 不必要的个人信息。
@@ -1957,6 +2219,11 @@ Kill Switch 是运维紧急制动，不是普通用户取消。
 - unsupported manual claim 阻断；
 - 旧审批在 Draft 内容改变后失效；
 - Celery 重复投递不重复写 Evidence/Draft；
+- 重复索引 Job/Celery 投递不在 Milvus 创建重复实体；
+- Milvus 未完成 Strong 回读和附件级对账时附件不能 ready；
+- Milvus 返回错误租户、旧版本、撤回或 hash 不符候选时 PostgreSQL 最终验证全部丢弃；
+- 必需 Collection 不可用时相关工作流阻断，经验 Collection 不可用时只允许显式降级；
+- Collection 重建在 Gold Set/安全/对账通过前不能切换 Alias；
 - Worker crash 从同一 Run checkpoint 恢复；
 - policy gap 不能批准/导出；
 - hard block 无法被普通 Reviewer 豁免；
@@ -2045,6 +2312,22 @@ Knowledge Manager 和 Audit / Risk Reader 需要显式创建或授权。JWT 中�
 - lazy migration 也受并发锁保护；
 - 回滚不能删除已产生的新审计记录。
 
+### 20.6 pgvector 到 Milvus 的开发迁移
+
+现有 pgvector/`pg_trgm` 检索实现只作为迁移期只读 baseline，不是目标 Provider：
+
+1. 先冻结 baseline 数据集、查询集、配置和结果；
+2. 新增 PostgreSQL 权威 chunk/search projection、`search_index_jobs`、Outbox 和 Milvus；
+3. 从 PostgreSQL 构建四个 Milvus Collection family；
+4. 对同一 Gold Set 分别运行旧 Provider 与 Milvus Provider，不混合候选；
+5. 比较硬安全、质量、版本/日期、no-answer、延迟和成本；
+6. 通过门禁后让 Milvus 成为唯一活动 Retrieval Provider；
+7. 退役 pgvector 活动写入、embedding 列、HNSW 和旧 `pg_trgm` 活动检索路径；
+8. PostgreSQL 继续保存权威文本、关系、状态、配置引用和 hash。
+
+迁移期间任何线上请求只能由一个明确 Provider 完整处理，禁止“Milvus 找不到就静默查
+pgvector”。旧 ADR 003 保留为历史决定，并由 Milvus ADR 明确 supersede。
+
 ---
 
 ## 21. 已知不足与扩展点
@@ -2056,7 +2339,7 @@ Knowledge Manager 和 Audit / Risk Reader 需要显式创建或授权。JWT 中�
 3. 不进行实时开放互联网检索，官方资料存在同步延迟；
 4. MCP 只预留适配边界，第一版不实现；
 5. LangGraph Store 不承担核心长期记忆；
-6. 模型、chunk、Top-K、权重和 Worker 数尚需评测/容量测试；
+6. 模型、chunk、Top-K、HNSW/BM25/RRF 参数和 Worker 数尚需评测/容量测试；
 7. 系统输出只能辅助内部员工，不能替代法律意见或最终业务责任；
 8. 未来新环境的生产数据迁移、流量切换和回滚拓扑尚未进入本阶段，必须另行设计和批准。
 
@@ -2067,6 +2350,8 @@ Knowledge Manager 和 Audit / Risk Reader 需要显式创建或授权。JWT 中�
 - `PolicySourceProvider`
 - `CaseSourceProvider`
 - `RetrievalProvider`
+- `SearchIndexWriter`
+- `SearchCollectionAdmin`
 - `RerankerProvider`
 - `ModelProvider`
 - `CheckpointProvider`
@@ -2099,6 +2384,8 @@ apps/
       compliance_service.py
       review_service.py
       outbox_service.py
+      retrieval_service.py
+      search_index_service.py
       historical_experience_service.py
     domain/
       conversations/
@@ -2110,11 +2397,19 @@ apps/
       structured_data/
       delivery/
       policy_sources/
+      retrieval/
+        postgres_baseline.py
+        milvus.py
+      search_index/
+        milvus_writer.py
+        milvus_admin.py
   worker/
     tasks/
       interactive_agent.py
       background_agent.py
       ingestion.py
+      search_index.py
+      search_reconciliation.py
       historical_experience.py
       historical_experience_index.py
       historical_experience_purge.py
@@ -2140,8 +2435,9 @@ apps/
     retrieval/
       chunking.py
       hybrid.py
-      rrf.py
       reranker.py
+      bundles.py
+      context_hydration.py
       evaluation.py
       historical_experience.py
       privacy_evaluation.py
@@ -2169,17 +2465,18 @@ apps/
 1. 领域模型、migration、审计和 Outbox；
 2. Conversation/Turn/Run 锁与 SSE；
 3. 文件状态与执行门禁；
-4. Evidence Ledger 与 Evidence Service；
-5. Draft version / citation / compliance finding；
-6. Tool Gateway、Context Builder、Model Gateway、预算；
-7. Case Facts Agent；
-8. Policy RAG 与 Policy Agent；
-9. Draft、Compliance、Q&A；
-10. Supervisor 图、checkpoint、interrupt、cancel；
-11. 三栏 UI；
-12. 多角色 RBAC、脱敏案例经验领域模型与隐私流水线；
-13. 独立经验索引、Tool Gateway 接入和审核 UI；
-14. 评测、安全、负载、迁移和切换。
+4. `search_index_jobs`、Index Worker、Milvus Collection/Alias 和附件索引对账；
+5. Evidence Ledger 与 Evidence Service；
+6. Draft version / citation / compliance finding；
+7. Tool Gateway、Context Builder、Model Gateway、预算；
+8. Case Facts Agent；
+9. Policy RAG 与 Policy Agent；
+10. Draft、Compliance、Q&A；
+11. Supervisor 图、checkpoint、interrupt、cancel；
+12. 三栏 UI；
+13. 多角色 RBAC、脱敏案例经验领域模型与隐私流水线；
+14. 独立经验索引、Tool Gateway 接入和审核 UI；
+15. 评测、安全、负载、pgvector 退役、迁移和切换。
 
 每一步使用测试驱动或至少先写验收测试，避免先堆 Prompt 再补业务边界。
 
@@ -2234,7 +2531,7 @@ docs/superpowers/specs/2026-07-26-au-finance-complaint-agentic-rag-design.md。
 
 该规范是我们已确认的设计 Source of Truth。先检查当前仓库实现与规范的差距，
 列出：现有可复用能力、需要迁移的旧行为、缺失的数据模型、风险和实施依赖。
-不要猜测未确定参数；Top-K、chunk、RRF 权重、Worker 数和模型选择应进入评测或容量测试。
+不要猜测未确定参数；Top-K、chunk、RRF `k`、Worker 数和模型选择应进入评测或容量测试。
 
 本轮只输出详细、可验证、分阶段的 implementation plan，不修改代码。
 如果代码现状与规范存在会改变产品行为的冲突，先向我确认。
@@ -2304,7 +2601,12 @@ docs/superpowers/specs/2026-07-26-au-finance-complaint-agentic-rag-design.md。
 | 冲突 | 原记录保留，追加 disputed/supersede 关系 |
 | 文件门禁 | 所有当前附件处理完成前不可执行 |
 | 文件上限 | 10 个、20MB/个、100MB/Case、300 页 |
-| RAG | Parent-Child + bounded overlap + hybrid + RRF + cross-encoder |
+| RAG | PostgreSQL 权威 Chunk + Milvus Dense/BM25/RRF + Cross-Encoder + PostgreSQL 最终验证 |
+| Milvus Collection | 四个显式 schema、关闭 dynamic field、tenant partition、稳定 Alias + 版本化物理 Collection |
+| 索引写入 | 权威 Chunk + `search_index_jobs` + Outbox 同事务；专用 Index Worker 幂等 upsert/delete |
+| 一致性 | 第一版 Strong；回读和附件级对账通过后才 ready |
+| 检索上下文 | State 只存 Bundle/引用；Context Builder 注入 PostgreSQL 验证后的正文 |
+| 检索故障 | 必需域安全阻断；经验域显式降级；不静默回退 pgvector |
 | Context | 确定性投影 + schema 摘要 + 最近窗口 + 按需恢复 |
 | Checkpoint | PostgreSQL saver，`thread_id=run_id` |
 | Store | 第一版核心流程不依赖 |
@@ -2333,8 +2635,12 @@ docs/superpowers/specs/2026-07-26-au-finance-complaint-agentic-rag-design.md。
 - child/parent chunk token 数；
 - overlap 精确值；
 - BM25/vector 初始候选数；
-- RRF `k` 和权重；
+- HNSW `M`、`efConstruction`、查询 `ef`；
+- BM25 `k1` 和 `b`；
+- RRF `k`；
 - reranker cutoff；
+- Milvus/PyMilvus 固定兼容版本；
+- Index Worker batch、并发、timeout 和重试参数；
 - 各 Agent token/call/tool/node 预算；
 - 各 Worker pool 数量和 autoscaling 阈值；
 - SSE、交互 Turn 的 SLO；
@@ -2387,7 +2693,7 @@ docs/superpowers/specs/2026-07-26-au-finance-complaint-agentic-rag-design.md。
 | `PrivacyAssessment` | 检测类别、转换方式、风险、残留扫描和结论；不复制被删除的原始值 |
 | `ExperienceApproval` | 隐私审核或知识发布的 append-only 人工决定 |
 | `ExperienceLifecycleEvent` | 生成、拒绝、发布、暂停、撤回、过期和 supersede 事件 |
-| `ExperienceIndexItem` | 已发布版本的 child/parent、embedding 和检索配置引用 |
+| `ExperienceIndexItem` | 已发布版本的权威 chunk、Milvus entity、Collection 和检索配置引用 |
 | `ExperienceUsage` | 某 Run/Turn/Agent 返回、采用和影响过的经验版本 |
 | `ExperienceExclusion` | 重新调查、申诉、诉讼限制、隐私风险或租户规则等排除原因 |
 | `TenantExperienceFeatureConfig` | 租户启用状态、Kill Switch、治理配置和版本化策略 |
@@ -2625,19 +2931,25 @@ NON_AUTHORITATIVE_TENANT_EXPERIENCE
 Knowledge Manager 批准时，Experience Service 在同一 PostgreSQL 事务中：
 
 1. 把版本置为 `indexing_pending`；
-2. 写入 `experience.index_requested` Outbox Event。
+2. 为权威经验 Child 创建 `search_index_jobs`；
+3. 写入对应 `experience.index_requested` Outbox Event。
 
-Dispatcher 将 Outbox 事件至少一次投递到 Celery。Worker 使用：
+Dispatcher 将 Outbox 事件至少一次投递到 Celery，payload 只携带 `job_id`。Index Worker
+加载 PostgreSQL 任务和权威 Chunk，并使用：
 
 ```text
 experience_id + version_id + operation + processing_config_version
 ```
 
-作为幂等键，建立临时索引、执行终检，再由 Service 原子激活新版本。Celery result backend 不是业务真相。
+作为幂等键的一部分，对 `tenant_experience_chunks` 当前物理 Collection 执行确定性
+`entity_id` upsert、Strong 回读和来源级对账，再由 Service 原子激活新版本。Outbox
+只记录投递，`search_index_jobs` 记录实际工作；Celery result backend 不是业务真相。
 
 Worker 使用 lease、heartbeat、重试和 Watchdog。重复投递、Worker crash 或 Dispatcher 在发送后崩溃都不能重复创建版本、审批、活动索引或通知。
 
-撤回时先在数据库立即 `suspended/withdrawn`，检索返回前再次核验活动状态，再通过 Outbox 异步清理 chunk、embedding 和缓存。即使物理清理延迟，Agent 也不能获得结果。
+撤回时先在数据库立即 `suspended/withdrawn`，检索返回前再次核验活动状态，再创建
+DELETE Job/Outbox 异步清理 Milvus entity 和缓存。即使物理清理延迟，Agent 也不能
+获得结果。
 
 Background Task 不得绕过 CAS/version check 静默修改活动经验。隐私规则升级后，普通发现创建复核任务；确定性 Critical 泄漏可通过 Service 自动暂停并记录审计，但重新发布仍需完整双审。
 
