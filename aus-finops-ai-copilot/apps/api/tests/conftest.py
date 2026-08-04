@@ -8,6 +8,7 @@ from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
 import pytest
+from app.security.types import ActorType, AuthorizedActor, HumanRole
 from httpx import ASGITransport, AsyncClient
 from jose import jwt
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
@@ -61,6 +62,31 @@ def jwt_for() -> Callable[[UUID, UUID, datetime], str]:
         )
 
     return issue
+
+
+@pytest.fixture
+def make_actor() -> Callable[..., AuthorizedActor]:
+    """Build an immutable actor without putting business content in test identity state."""
+
+    def build(
+        *,
+        actor_type: ActorType = ActorType.HUMAN,
+        roles: frozenset[HumanRole] = frozenset(),
+        direct_permissions: frozenset[str] = frozenset(),
+    ) -> AuthorizedActor:
+        is_human = actor_type is ActorType.HUMAN
+        return AuthorizedActor(
+            actor_id=uuid4(),
+            actor_type=actor_type,
+            user_id=uuid4() if is_human else None,
+            tenant_id=uuid4(),
+            membership_id=uuid4() if is_human else None,
+            roles=roles,
+            direct_permissions=direct_permissions,
+            correlation_id="test-correlation-id",
+        )
+
+    return build
 
 
 @pytest.fixture
