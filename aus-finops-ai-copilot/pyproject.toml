@@ -27,9 +27,16 @@ ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests", "apps/api/tests", "apps/worker/tests"]
 log_cli = true
 log_cli_level = "INFO"
+markers = [
+    "integration: cross-component tests requiring external infrastructure",
+    "postgres: tests requiring a dedicated PostgreSQL *_test database",
+    "milvus: tests requiring the approved Milvus development stack",
+    "docker: tests requiring a local Docker engine and Compose",
+]
 
 [tool.coverage.run]
 source = ["apps/api/app", "apps/worker/worker", "packages"]

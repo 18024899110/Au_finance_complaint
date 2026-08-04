@@ -1,21 +1,22 @@
 """Regression tests for service-layer bug fixes."""
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from fastapi import HTTPException
-
 from app.schemas.reviews import ReviewActionRequest
 from app.services.case_service import CaseService
 from app.services.document_service import DocumentService
 from app.services.retrieval_service import RetrievalService
 from app.services.review_service import ReviewService
+from fastapi import HTTPException
 
 
 def test_workflow_finalise_uses_defined_final_status_variable():
-    nodes_source = Path(__file__).parents[3].joinpath("packages/graph/nodes.py").read_text()
+    nodes_source = Path(__file__).parents[3].joinpath("packages/graph/nodes.py").read_text(
+        encoding="utf-8"
+    )
 
     assert "fina57l_status" not in nodes_source
     assert 'final_status = "review_required" if state.review_required else "draft_ready"' in nodes_source
@@ -84,8 +85,8 @@ async def test_trigger_workflow_marks_run_failed_when_enqueue_fails(monkeypatch)
     svc.session = fake_session
     svc.case_repo = FakeCaseRepository(fake_case)
 
-    import app.repositories.workflow_repository as workflow_repository
     import app.celery_client as celery_client
+    import app.repositories.workflow_repository as workflow_repository
 
     monkeypatch.setattr(workflow_repository, "WorkflowRunRepository", FakeWorkflowRunRepository)
     monkeypatch.setattr(celery_client, "celery_client", FailingCeleryClient())
@@ -169,8 +170,8 @@ async def test_review_submit_action_continues_workflow(monkeypatch):
         edited_draft=None,
         risk_flags=[],
         escalation_reason=None,
-        created_at=datetime.now(timezone.utc),
-        updated_at=datetime.now(timezone.utc),
+        created_at=datetime.now(UTC),
+        updated_at=datetime.now(UTC),
     )
 
     class FakeReviewRepository:

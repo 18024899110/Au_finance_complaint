@@ -19,14 +19,20 @@ Per-service unit tests live alongside the service code:
 
 ```bash
 # All tests
-pytest
+python -m pytest
 
-# API only
-pytest apps/api/tests/ -v
+# Unit tests without external infrastructure
+python -m pytest -m "not integration and not milvus" -q
 
-# Integration (requires Docker infrastructure)
-pytest tests/integration/ -v --tb=short
+# PostgreSQL integration tests
+python -m pytest -m postgres -q
+
+# Milvus integration tests
+python -m pytest -m milvus -q
 ```
+
+PostgreSQL tests require `TEST_DATABASE_URL`. Its database name must end in `_test`; the test
+harness rejects `copilot`, `finops`, empty names, and every non-test suffix before connecting.
 
 ## Test strategy
 
@@ -34,4 +40,5 @@ pytest tests/integration/ -v --tb=short
 - **Integration tests**: Use real PostgreSQL and Redis from Docker Compose. Slow but authoritative.
 - **Evaluation tests** (Phase 10): Run the full LangGraph workflow against the evaluation dataset. Measures classification accuracy, retrieval relevance, and citation quality.
 
-Note: Integration tests require infrastructure running (`docker compose up -d postgres redis`).
+Note: Integration tests require the relevant Docker Compose services. A skipped infrastructure
+gate is not evidence that a plan passed.
