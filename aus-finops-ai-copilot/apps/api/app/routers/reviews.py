@@ -17,26 +17,17 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
 
-from app.dependencies import get_current_user, get_review_service
+from app.dependencies import get_review_service, require_permission
 from app.schemas.reviews import (
     ReviewActionRequest,
-    ReviewTaskResponse,
     ReviewListResponse,
+    ReviewTaskResponse,
 )
+from app.security.permissions import Permission
+from app.security.types import AuthorizedActor
 from app.services.review_service import ReviewService
 
 router = APIRouter(prefix="/reviews")
-
-REVIEWER_ROLES = {"reviewer", "admin", "compliance_lead"}
-
-
-def _require_reviewer(current_user: dict) -> None:
-    if current_user.get("role") not in REVIEWER_ROLES:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="This action requires REVIEWER, ADMIN, or COMPLIANCE_LEAD role",
-        )
-
 
 @router.get(
     "/queue",
@@ -44,16 +35,15 @@ def _require_reviewer(current_user: dict) -> None:
     summary="Get pending review queue",
 )
 async def get_review_queue(
-    current_user: Annotated[dict, Depends(get_current_user)],
+    actor: Annotated[AuthorizedActor, Depends(require_permission(Permission.REVIEW_READ))],
     review_svc: Annotated[ReviewService, Depends(get_review_service)],
 ) -> ReviewListResponse:
     """
     Returns review tasks pending action, scoped to the authenticated tenant.
     Sorted by SLA priority — highest-risk cases first.
     """
-    _require_reviewer(current_user)
     return await review_svc.get_queue(
-        tenant_id=current_user["tenant_id"],
+        tenant_id=str(actor.tenant_id),
     )
 
 
@@ -64,13 +54,12 @@ async def get_review_queue(
 )
 async def get_review_task(
     task_id: uuid.UUID,
-    current_user: Annotated[dict, Depends(get_current_user)],
+    actor: Annotated[AuthorizedActor, Depends(require_permission(Permission.REVIEW_READ))],
     review_svc: Annotated[ReviewService, Depends(get_review_service)],
 ) -> ReviewTaskResponse:
-    _require_reviewer(current_user)
     task = await review_svc.get_task(
         task_id=task_id,
-        tenant_id=current_user["tenant_id"],
+        tenant_id=str(actor.tenant_id),
     )
     if task is None:
         raise HTTPException(
@@ -88,7 +77,7 @@ async def get_review_task(
 async def submit_review_action(
     task_id: uuid.UUID,
     body: ReviewActionRequest,
-    current_user: Annotated[dict, Depends(get_current_user)],
+    actor: Annotated[AuthorizedActor, Depends(require_permission(Permission.REVIEW_SUBMIT))],
     review_svc: Annotated[ReviewService, Depends(get_review_service)],
 ) -> ReviewTaskResponse:
     """
@@ -101,10 +90,9 @@ async def submit_review_action(
 
     All decisions are persisted as immutable audit events.
     """
-    _require_reviewer(current_user)
     return await review_svc.submit_action(
         task_id=task_id,
-        tenant_id=current_user["tenant_id"],
-        reviewer_id=current_user["user_id"],
+        tenant_id=str(actor.tenant_id),
+        reviewer_id=str(actor.actor_id),
         payload=body,
     )

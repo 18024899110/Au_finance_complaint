@@ -14,15 +14,17 @@ The agent never receives documents outside the caller's permission scope.
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status, Query
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
 
-from app.dependencies import get_current_user, get_document_service, require_roles
+from app.dependencies import get_document_service, require_permission
 from app.schemas.documents import (
-    DocumentResponse,
-    DocumentListResponse,
-    DocumentVersionResponse,
     CaseAttachmentResponse,
+    DocumentListResponse,
+    DocumentResponse,
+    DocumentVersionResponse,
 )
+from app.security.permissions import Permission
+from app.security.types import AuthorizedActor
 from app.services.document_service import DocumentService
 
 router = APIRouter(prefix="/documents")
@@ -45,7 +47,7 @@ async def upload_document(
         str, Form(description="internal | confidential | restricted")
     ] = "internal",
     title: Annotated[str | None, Form()] = None,
-    current_user: Annotated[dict, Depends(require_roles("operator"))] = None,
+    actor: Annotated[AuthorizedActor, Depends(require_permission(Permission.POLICY_UPLOAD))] = None,
     doc_svc: Annotated[DocumentService, Depends(get_document_service)] = None,
 ) -> DocumentResponse:
     """
@@ -60,8 +62,8 @@ async def upload_document(
         product_area=product_area,
         sensitivity=sensitivity,
         title=title,
-        uploader_id=current_user["user_id"],
-        tenant_id=current_user["tenant_id"],
+        uploader_id=str(actor.actor_id),
+        tenant_id=str(actor.tenant_id),
     )
 
 
@@ -72,7 +74,7 @@ async def upload_document(
     summary="List knowledge base documents",
 )
 async def list_documents(
-    current_user: Annotated[dict, Depends(get_current_user)],
+    actor: Annotated[AuthorizedActor, Depends(require_permission(Permission.POLICY_READ))],
     doc_svc: Annotated[DocumentService, Depends(get_document_service)],
     document_type: str | None = Query(None),
     product_area: str | None = Query(None),
@@ -86,7 +88,7 @@ async def list_documents(
     unless they hold the required role.
     """
     return await doc_svc.list_documents(
-        tenant_id=current_user["tenant_id"],
+        tenant_id=str(actor.tenant_id),
         document_type=document_type,
         product_area=product_area,
         ingestion_status=ingestion_status,
@@ -102,12 +104,12 @@ async def list_documents(
 )
 async def get_document(
     document_id: uuid.UUID,
-    current_user: Annotated[dict, Depends(get_current_user)],
+    actor: Annotated[AuthorizedActor, Depends(require_permission(Permission.POLICY_READ))],
     doc_svc: Annotated[DocumentService, Depends(get_document_service)],
 ) -> DocumentResponse:
     doc = await doc_svc.get_document(
         document_id=document_id,
-        tenant_id=current_user["tenant_id"],
+        tenant_id=str(actor.tenant_id),
     )
     if doc is None:
         raise HTTPException(
@@ -124,12 +126,12 @@ async def get_document(
 )
 async def list_document_versions(
     document_id: uuid.UUID,
-    current_user: Annotated[dict, Depends(get_current_user)],
+    actor: Annotated[AuthorizedActor, Depends(require_permission(Permission.POLICY_READ))],
     doc_svc: Annotated[DocumentService, Depends(get_document_service)],
 ) -> list[DocumentVersionResponse]:
     return await doc_svc.list_versions(
         document_id=document_id,
-        tenant_id=current_user["tenant_id"],
+        tenant_id=str(actor.tenant_id),
     )
 
 
@@ -143,7 +145,7 @@ async def attach_case_evidence(
     case_id: uuid.UUID,
     file: Annotated[UploadFile, File()],
     description: Annotated[str | None, Form()] = None,
-    current_user: Annotated[dict, Depends(require_roles("operator"))] = None,
+    actor: Annotated[AuthorizedActor, Depends(require_permission(Permission.ATTACHMENT_UPLOAD))] = None,
     doc_svc: Annotated[DocumentService, Depends(get_document_service)] = None,
 ) -> CaseAttachmentResponse:
     """
@@ -154,6 +156,6 @@ async def attach_case_evidence(
         case_id=case_id,
         file=file,
         description=description,
-        uploader_id=current_user["user_id"],
-        tenant_id=current_user["tenant_id"],
+        uploader_id=str(actor.actor_id),
+        tenant_id=str(actor.tenant_id),
     )

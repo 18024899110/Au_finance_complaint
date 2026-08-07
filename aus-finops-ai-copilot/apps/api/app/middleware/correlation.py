@@ -19,6 +19,7 @@ logger = structlog.get_logger(__name__)
 class CorrelationMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next) -> Response:
         correlation_id = request.headers.get("X-Correlation-ID", str(uuid.uuid4()))
+        request.state.correlation_id = correlation_id
 
         structlog.contextvars.clear_contextvars()
         structlog.contextvars.bind_contextvars(

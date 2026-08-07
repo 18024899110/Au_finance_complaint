@@ -7,14 +7,17 @@ import uuid
 from unittest.mock import AsyncMock
 
 import pytest
-from httpx import AsyncClient, ASGITransport
-
+from app.dependencies import get_authorization_service, get_current_actor, get_workflow_service
 from app.main import app
-from app.dependencies import get_workflow_service
+from app.security.authorization import PermissionDeniedError
+from app.security.permissions import Permission
+from app.security.policy import has_base_permission
+from app.security.types import ActorType, AuthorizedActor, HumanRole
+from httpx import ASGITransport, AsyncClient
 
 # ── Fixtures ──────────────────────────────────────────────────────────────────
 
-AUTH = {"Authorization": "Bearer dev-token"}
+AUTH = {"Authorization": "Bearer test-token"}
 
 RUN_ID = str(uuid.uuid4())
 CASE_ID = str(uuid.uuid4())
@@ -46,8 +49,26 @@ async def client():
 
 @pytest.fixture(autouse=True)
 def reset_overrides():
+    actor = AuthorizedActor(
+        actor_id=uuid.uuid4(),
+        actor_type=ActorType.HUMAN,
+        user_id=uuid.uuid4(),
+        tenant_id=uuid.UUID("00000000-0000-0000-0000-000000000010"),
+        membership_id=uuid.uuid4(),
+        roles=frozenset({HumanRole.COMPLIANCE_REVIEWER}),
+        direct_permissions=frozenset(),
+        correlation_id="test-correlation-id",
+    )
+    app.dependency_overrides[get_current_actor] = lambda: actor
+    app.dependency_overrides[get_authorization_service] = PermissionCheckService
     yield
     app.dependency_overrides.clear()
+
+
+class PermissionCheckService:
+    def require(self, *, actor: AuthorizedActor, permission: Permission, **_: object) -> None:
+        if not has_base_permission(actor, permission):
+            raise PermissionDeniedError("test permission denied")
 
 
 def mock_workflow_service(**method_returns):
@@ -129,7 +150,6 @@ async def test_list_case_runs_returns_list(client: AsyncClient):
 
 @pytest.mark.asyncio
 async def test_continue_run_as_admin_returns_200(client: AsyncClient):
-    # dev-token resolves to admin role
     mock_workflow_service(continue_run={**RUN_RESPONSE, "status": "running"})
     response = await client.post(
         f"/api/v1/workflow/runs/{RUN_ID}/continue", headers=AUTH
@@ -140,15 +160,16 @@ async def test_continue_run_as_admin_returns_200(client: AsyncClient):
 @pytest.mark.asyncio
 async def test_continue_run_as_operator_returns_403(client: AsyncClient):
     """Operators cannot continue a paused workflow — only reviewers/admins can."""
-    from app.dependencies import get_current_user
-
-    operator_user = {
-        "user_id": str(uuid.uuid4()),
-        "tenant_id": "00000000-0000-0000-0000-000000000010",
-        "role": "operator",
-        "email": "operator@example.com",
-    }
-    app.dependency_overrides[get_current_user] = lambda: operator_user
+    app.dependency_overrides[get_current_actor] = lambda: AuthorizedActor(
+        actor_id=uuid.uuid4(),
+        actor_type=ActorType.HUMAN,
+        user_id=uuid.uuid4(),
+        tenant_id=uuid.UUID("00000000-0000-0000-0000-000000000010"),
+        membership_id=uuid.uuid4(),
+        roles=frozenset({HumanRole.CASE_HANDLER}),
+        direct_permissions=frozenset(),
+        correlation_id="test-correlation-id",
+    )
     mock_workflow_service(continue_run=RUN_RESPONSE)
 
     response = await client.post(

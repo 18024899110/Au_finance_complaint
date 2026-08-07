@@ -15,8 +15,10 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
 
-from app.dependencies import get_current_user, get_workflow_service
+from app.dependencies import get_workflow_service, require_permission
 from app.schemas.workflow import WorkflowRunResponse, WorkflowStepResponse
+from app.security.permissions import Permission
+from app.security.types import AuthorizedActor
 from app.services.workflow_service import WorkflowService
 
 router = APIRouter(prefix="/workflow")
@@ -29,7 +31,7 @@ router = APIRouter(prefix="/workflow")
 )
 async def get_run(
     run_id: uuid.UUID,
-    current_user: Annotated[dict, Depends(get_current_user)],
+    actor: Annotated[AuthorizedActor, Depends(require_permission(Permission.CASE_READ))],
     workflow_svc: Annotated[WorkflowService, Depends(get_workflow_service)],
 ) -> WorkflowRunResponse:
     """
@@ -38,7 +40,7 @@ async def get_run(
     """
     run = await workflow_svc.get_run(
         run_id=run_id,
-        tenant_id=current_user["tenant_id"],
+        tenant_id=str(actor.tenant_id),
     )
     if run is None:
         raise HTTPException(
@@ -55,7 +57,7 @@ async def get_run(
 )
 async def get_run_steps(
     run_id: uuid.UUID,
-    current_user: Annotated[dict, Depends(get_current_user)],
+    actor: Annotated[AuthorizedActor, Depends(require_permission(Permission.CASE_READ))],
     workflow_svc: Annotated[WorkflowService, Depends(get_workflow_service)],
 ) -> list[WorkflowStepResponse]:
     """
@@ -65,7 +67,7 @@ async def get_run_steps(
     """
     return await workflow_svc.get_run_steps(
         run_id=run_id,
-        tenant_id=current_user["tenant_id"],
+        tenant_id=str(actor.tenant_id),
     )
 
 
@@ -76,12 +78,12 @@ async def get_run_steps(
 )
 async def list_case_runs(
     case_id: uuid.UUID,
-    current_user: Annotated[dict, Depends(get_current_user)],
+    actor: Annotated[AuthorizedActor, Depends(require_permission(Permission.CASE_READ))],
     workflow_svc: Annotated[WorkflowService, Depends(get_workflow_service)],
 ) -> list[WorkflowRunResponse]:
     return await workflow_svc.list_runs_for_case(
         case_id=case_id,
-        tenant_id=current_user["tenant_id"],
+        tenant_id=str(actor.tenant_id),
     )
 
 
@@ -92,7 +94,7 @@ async def list_case_runs(
 )
 async def continue_run(
     run_id: uuid.UUID,
-    current_user: Annotated[dict, Depends(get_current_user)],
+    actor: Annotated[AuthorizedActor, Depends(require_permission(Permission.REVIEW_SUBMIT))],
     workflow_svc: Annotated[WorkflowService, Depends(get_workflow_service)],
 ) -> WorkflowRunResponse:
     """
@@ -100,13 +102,8 @@ async def continue_run(
     Only callable by users with REVIEWER or ADMIN role.
     The review decision must be recorded before calling this endpoint.
     """
-    if current_user.get("role") not in ("reviewer", "admin", "compliance_lead"):
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Insufficient permissions to continue workflow",
-        )
     return await workflow_svc.continue_run(
         run_id=run_id,
-        tenant_id=current_user["tenant_id"],
-        actor_id=current_user["user_id"],
+        tenant_id=str(actor.tenant_id),
+        actor_id=str(actor.actor_id),
     )

@@ -17,12 +17,14 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query
 
-from app.dependencies import get_current_user, get_retrieval_service, require_roles
+from app.dependencies import get_retrieval_service, require_permission
 from app.schemas.retrieval import (
+    CitationResponse,
     RetrievalRequest,
     RetrievalResponse,
-    CitationResponse,
 )
+from app.security.permissions import Permission
+from app.security.types import AuthorizedActor
 from app.services.retrieval_service import RetrievalService
 
 router = APIRouter(prefix="/retrieval")
@@ -35,7 +37,7 @@ router = APIRouter(prefix="/retrieval")
 )
 async def search_knowledge_base(
     body: RetrievalRequest,
-    current_user: Annotated[dict, Depends(require_roles("operator"))],
+    actor: Annotated[AuthorizedActor, Depends(require_permission(Permission.CASE_READ))],
     retrieval_svc: Annotated[RetrievalService, Depends(get_retrieval_service)],
 ) -> RetrievalResponse:
     """
@@ -49,8 +51,8 @@ async def search_knowledge_base(
         product_area=body.product_area,
         top_k=body.top_k,
         case_id=body.case_id,
-        tenant_id=current_user["tenant_id"],
-        user_id=current_user["user_id"],
+        tenant_id=str(actor.tenant_id),
+        user_id=str(actor.actor_id),
     )
 
 
@@ -61,9 +63,9 @@ async def search_knowledge_base(
 )
 async def get_case_citations(
     case_id: uuid.UUID,
-    current_user: Annotated[dict, Depends(get_current_user)],
+    actor: Annotated[AuthorizedActor, Depends(require_permission(Permission.CASE_READ))],
     retrieval_svc: Annotated[RetrievalService, Depends(get_retrieval_service)],
-    draft_id: uuid.UUID | None = Query(None),
+    draft_id: Annotated[uuid.UUID | None, Query()] = None,
 ) -> list[CitationResponse]:
     """
     Returns citations used in the AI-generated draft for a given case.
@@ -73,5 +75,5 @@ async def get_case_citations(
     return await retrieval_svc.get_citations(
         case_id=case_id,
         draft_id=draft_id,
-        tenant_id=current_user["tenant_id"],
+        tenant_id=str(actor.tenant_id),
     )

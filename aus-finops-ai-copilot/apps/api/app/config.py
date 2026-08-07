@@ -5,7 +5,7 @@ All secrets must be provided via environment variables; no defaults for sensitiv
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field, PostgresDsn, RedisDsn, field_validator
+from pydantic import Field, PostgresDsn, RedisDsn, ValidationInfo, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -28,8 +28,11 @@ class Settings(BaseSettings):
     # ── Security ─────────────────────────────────────────────────────────────
     secret_key: str = Field(..., description="JWT signing secret — must be set in env")
     access_token_expire_minutes: int = 60
-    demo_auth_enabled: bool = False
-    demo_auth_token: str = "dev-token"
+    jwt_algorithm: Literal["HS256"] = "HS256"
+    jwt_issuer: str = "aus-finops-api"
+    jwt_audience: str = "aus-finops-api"
+    local_token_issuer_enabled: bool = False
+    local_token_max_lifetime_minutes: int = Field(default=60, gt=0, le=60)
     allowed_origins: list[str] = [
         "http://localhost:3000",
         "http://localhost:3001",
@@ -79,10 +82,20 @@ class Settings(BaseSettings):
 
     @field_validator("celery_broker_url", mode="before")
     @classmethod
-    def set_celery_broker(cls, v: str | None, info) -> str | None:
+    def set_celery_broker(
+        cls, v: str | None, info: ValidationInfo
+    ) -> str | None:
         if v is None and "redis_url" in info.data:
             return str(info.data["redis_url"])
         return v
+
+    @model_validator(mode="after")
+    def validate_local_token_issuer(self) -> "Settings":
+        if self.environment != "local" and self.local_token_issuer_enabled:
+            raise ValueError("local token issuing is only permitted in the local environment")
+        if self.access_token_expire_minutes > self.local_token_max_lifetime_minutes:
+            raise ValueError("access token lifetime exceeds the configured local maximum")
+        return self
 
     # ── Feature flags ─────────────────────────────────────────────────────────
     pii_redaction_enabled: bool = True
@@ -92,4 +105,4 @@ class Settings(BaseSettings):
 
 @lru_cache
 def get_settings() -> Settings:
-    return Settings()
+    return Settings()  # type: ignore[call-arg]

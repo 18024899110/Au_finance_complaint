@@ -17,17 +17,17 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
-from app.dependencies import get_current_user, get_case_service, require_roles
-# 从dependencies.py中导入get_current_user和get_case_service 属于入口函数
-
+from app.dependencies import get_case_service, require_permission
 from app.schemas.cases import (
     CaseCreateRequest,
-    CaseUpdateRequest,
-    CaseResponse,
-    CaseListResponse,
     CaseEventResponse,
+    CaseListResponse,
+    CaseResponse,
     CaseSummaryResponse,
+    CaseUpdateRequest,
 )
+from app.security.permissions import Permission
+from app.security.types import AuthorizedActor, ResourceType
 from app.services.case_service import CaseService
 
 router = APIRouter(prefix="/cases")
@@ -41,7 +41,7 @@ router = APIRouter(prefix="/cases")
 )
 async def create_case(
     body: CaseCreateRequest,
-    current_user: Annotated[dict, Depends(require_roles("operator"))],
+    actor: Annotated[AuthorizedActor, Depends(require_permission(Permission.CASE_CREATE))],
     case_svc: Annotated[CaseService, Depends(get_case_service)],
 ) -> CaseResponse:
     """
@@ -51,8 +51,8 @@ async def create_case(
     """
     return await case_svc.create_case(
         payload=body,
-        operator_id=current_user["user_id"],
-        tenant_id=current_user["tenant_id"],
+        operator_id=str(actor.actor_id),
+        tenant_id=str(actor.tenant_id),
     )
 
 
@@ -62,12 +62,12 @@ async def create_case(
     summary="List complaint cases with filters",
 )
 async def list_cases(
-    current_user: Annotated[dict, Depends(get_current_user)],
+    actor: Annotated[AuthorizedActor, Depends(require_permission(Permission.CASE_READ))],
     case_svc: Annotated[CaseService, Depends(get_case_service)],
     status_filter: str | None = Query(None, alias="status"),
     priority: str | None = Query(None),
     product_area: str | None = Query(None),
-    assigned_to: uuid.UUID | None = Query(None),
+    assigned_to: Annotated[uuid.UUID | None, Query()] = None,
     page: int = Query(1, ge=1),
     page_size: int = Query(25, ge=1, le=100),
 ) -> CaseListResponse:
@@ -76,7 +76,7 @@ async def list_cases(
     Supports filtering by status, priority, product area, and assignee.
     """
     return await case_svc.list_cases(
-        tenant_id=current_user["tenant_id"],
+        tenant_id=str(actor.tenant_id),
         status_filter=status_filter,
         priority=priority,
         product_area=product_area,
@@ -93,7 +93,9 @@ async def list_cases(
 )
 async def get_case(
     case_id: uuid.UUID,
-    current_user: Annotated[dict, Depends(get_current_user)],
+    actor: Annotated[AuthorizedActor, Depends(require_permission(
+        Permission.CASE_READ, resource_type=ResourceType.CASE, resource_param="case_id"
+    ))],
     case_svc: Annotated[CaseService, Depends(get_case_service)],
 ) -> CaseResponse:
     """
@@ -103,7 +105,7 @@ async def get_case(
     """
     case = await case_svc.get_case(
         case_id=case_id,
-        tenant_id=current_user["tenant_id"],
+        tenant_id=str(actor.tenant_id),
     )
     if case is None:
         raise HTTPException(
@@ -121,7 +123,9 @@ async def get_case(
 async def update_case(
     case_id: uuid.UUID,
     body: CaseUpdateRequest,
-    current_user: Annotated[dict, Depends(require_roles("operator"))],
+    actor: Annotated[AuthorizedActor, Depends(require_permission(
+        Permission.CASE_UPDATE, resource_type=ResourceType.CASE, resource_param="case_id"
+    ))],
     case_svc: Annotated[CaseService, Depends(get_case_service)],
 ) -> CaseResponse:
     """
@@ -130,9 +134,9 @@ async def update_case(
     """
     case = await case_svc.update_case(
         case_id=case_id,
-        tenant_id=current_user["tenant_id"],
+        tenant_id=str(actor.tenant_id),
         payload=body,
-        actor_id=current_user["user_id"],
+        actor_id=str(actor.actor_id),
     )
     if case is None:
         raise HTTPException(
@@ -149,7 +153,9 @@ async def update_case(
 )
 async def get_case_events(
     case_id: uuid.UUID,
-    current_user: Annotated[dict, Depends(get_current_user)],
+    actor: Annotated[AuthorizedActor, Depends(require_permission(
+        Permission.CASE_READ, resource_type=ResourceType.CASE, resource_param="case_id"
+    ))],
     case_svc: Annotated[CaseService, Depends(get_case_service)],
 ) -> list[CaseEventResponse]:
     """
@@ -158,7 +164,7 @@ async def get_case_events(
     """
     return await case_svc.get_case_events(
         case_id=case_id,
-        tenant_id=current_user["tenant_id"],
+        tenant_id=str(actor.tenant_id),
     )
 
 
@@ -170,7 +176,9 @@ async def get_case_events(
 )
 async def trigger_workflow(
     case_id: uuid.UUID,
-    current_user: Annotated[dict, Depends(require_roles("operator"))],
+    actor: Annotated[AuthorizedActor, Depends(require_permission(
+        Permission.CASE_RUN, resource_type=ResourceType.CASE, resource_param="case_id"
+    ))],
     case_svc: Annotated[CaseService, Depends(get_case_service)],
 ) -> CaseSummaryResponse:
     """
@@ -180,6 +188,6 @@ async def trigger_workflow(
     """
     return await case_svc.trigger_workflow(
         case_id=case_id,
-        tenant_id=current_user["tenant_id"],
-        actor_id=current_user["user_id"],
+        tenant_id=str(actor.tenant_id),
+        actor_id=str(actor.actor_id),
     )

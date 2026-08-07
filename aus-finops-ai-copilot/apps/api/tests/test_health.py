@@ -1,12 +1,8 @@
 """Health endpoint tests."""
-from unittest.mock import AsyncMock
-
 import pytest
-from httpx import ASGITransport, AsyncClient
-
 from app.config import get_settings
-from app.dependencies import get_case_service
 from app.main import app
+from httpx import ASGITransport, AsyncClient
 
 
 @pytest.fixture
@@ -48,23 +44,13 @@ async def test_unauthenticated_case_list_returns_403(client: AsyncClient):
 
 
 @pytest.mark.asyncio
-async def test_dev_token_authentication_does_not_require_database(client: AsyncClient):
-    svc = AsyncMock()
-    svc.list_cases.return_value = {
-        "items": [],
-        "total": 0,
-        "page": 1,
-        "page_size": 25,
-        "pages": 0,
-    }
-    app.dependency_overrides[get_case_service] = lambda: svc
-
+async def test_dev_token_is_rejected_in_local_environment(client: AsyncClient):
     response = await client.get(
         "/api/v1/cases",
         headers={"Authorization": "Bearer dev-token"},
     )
 
-    assert response.status_code == 200
+    assert response.status_code == 401
 
 
 @pytest.mark.asyncio
@@ -85,7 +71,7 @@ async def test_dev_token_is_rejected_in_production_without_demo_auth(
 
 
 @pytest.mark.asyncio
-async def test_demo_auth_allows_seeded_admin_in_production_when_explicitly_enabled(
+async def test_demo_auth_configuration_cannot_reenable_dev_token(
     client: AsyncClient,
     monkeypatch: pytest.MonkeyPatch,
 ):
@@ -94,19 +80,9 @@ async def test_demo_auth_allows_seeded_admin_in_production_when_explicitly_enabl
     monkeypatch.setenv("DEMO_AUTH_TOKEN", "dev-token")
     get_settings.cache_clear()
 
-    svc = AsyncMock()
-    svc.list_cases.return_value = {
-        "items": [],
-        "total": 0,
-        "page": 1,
-        "page_size": 25,
-        "pages": 0,
-    }
-    app.dependency_overrides[get_case_service] = lambda: svc
-
     response = await client.get(
         "/api/v1/cases",
         headers={"Authorization": "Bearer dev-token"},
     )
 
-    assert response.status_code == 200
+    assert response.status_code == 401

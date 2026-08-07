@@ -8,14 +8,17 @@ import uuid
 from unittest.mock import AsyncMock
 
 import pytest
-from httpx import AsyncClient, ASGITransport
-
+from app.dependencies import get_authorization_service, get_case_service, get_current_actor
 from app.main import app
-from app.dependencies import get_case_service, get_current_user
+from app.security.authorization import PermissionDeniedError
+from app.security.permissions import Permission
+from app.security.policy import has_base_permission
+from app.security.types import ActorType, AuthorizedActor, HumanRole
+from httpx import ASGITransport, AsyncClient
 
 # ── Shared fixtures ───────────────────────────────────────────────────────────
 
-AUTH = {"Authorization": "Bearer dev-token"}
+AUTH = {"Authorization": "Bearer test-token"}
 
 CASE_ID = str(uuid.uuid4())
 
@@ -52,8 +55,26 @@ async def client():
 
 @pytest.fixture(autouse=True)
 def reset_overrides():
+    actor = AuthorizedActor(
+        actor_id=uuid.uuid4(),
+        actor_type=ActorType.HUMAN,
+        user_id=uuid.uuid4(),
+        tenant_id=uuid.UUID("00000000-0000-0000-0000-000000000010"),
+        membership_id=uuid.uuid4(),
+        roles=frozenset({HumanRole.CASE_HANDLER}),
+        direct_permissions=frozenset(),
+        correlation_id="test-correlation-id",
+    )
+    app.dependency_overrides[get_current_actor] = lambda: actor
+    app.dependency_overrides[get_authorization_service] = PermissionCheckService
     yield
     app.dependency_overrides.clear()
+
+
+class PermissionCheckService:
+    def require(self, *, actor: AuthorizedActor, permission: Permission, **_: object) -> None:
+        if not has_base_permission(actor, permission):
+            raise PermissionDeniedError("test permission denied")
 
 
 def mock_case_service(**method_returns):
@@ -69,12 +90,14 @@ def mock_case_service(**method_returns):
 
 @pytest.mark.asyncio
 async def test_list_cases_no_auth_returns_401(client: AsyncClient):
+    app.dependency_overrides.pop(get_current_actor)
     response = await client.get("/api/v1/cases")
     assert response.status_code == 403  # HTTPBearer raises 403 when no token
 
 
 @pytest.mark.asyncio
 async def test_list_cases_invalid_token_returns_401(client: AsyncClient):
+    app.dependency_overrides.pop(get_current_actor)
     response = await client.get(
         "/api/v1/cases",
         headers={"Authorization": "Bearer not-a-real-token"},
@@ -147,12 +170,16 @@ async def test_create_case_returns_201(client: AsyncClient):
 
 @pytest.mark.asyncio
 async def test_create_case_as_viewer_returns_403(client: AsyncClient):
-    app.dependency_overrides[get_current_user] = lambda: {
-        "user_id": str(uuid.uuid4()),
-        "tenant_id": "00000000-0000-0000-0000-000000000010",
-        "role": "viewer",
-        "email": "viewer@example.com",
-    }
+    app.dependency_overrides[get_current_actor] = lambda: AuthorizedActor(
+        actor_id=uuid.uuid4(),
+        actor_type=ActorType.HUMAN,
+        user_id=uuid.uuid4(),
+        tenant_id=uuid.UUID("00000000-0000-0000-0000-000000000010"),
+        membership_id=uuid.uuid4(),
+        roles=frozenset(),
+        direct_permissions=frozenset(),
+        correlation_id="test-correlation-id",
+    )
     mock_case_service(create_case=CASE_RESPONSE)
     payload = {
         "complaint_text": "Charged incorrect fee on my home loan.",
@@ -191,12 +218,16 @@ async def test_update_case_returns_200(client: AsyncClient):
 
 @pytest.mark.asyncio
 async def test_update_case_as_viewer_returns_403(client: AsyncClient):
-    app.dependency_overrides[get_current_user] = lambda: {
-        "user_id": str(uuid.uuid4()),
-        "tenant_id": "00000000-0000-0000-0000-000000000010",
-        "role": "viewer",
-        "email": "viewer@example.com",
-    }
+    app.dependency_overrides[get_current_actor] = lambda: AuthorizedActor(
+        actor_id=uuid.uuid4(),
+        actor_type=ActorType.HUMAN,
+        user_id=uuid.uuid4(),
+        tenant_id=uuid.UUID("00000000-0000-0000-0000-000000000010"),
+        membership_id=uuid.uuid4(),
+        roles=frozenset(),
+        direct_permissions=frozenset(),
+        correlation_id="test-correlation-id",
+    )
     mock_case_service(update_case=CASE_RESPONSE)
 
     response = await client.patch(

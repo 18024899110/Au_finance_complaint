@@ -9,9 +9,7 @@ from pathlib import Path
 
 import pytest
 from app.config import Settings
-from app.dependencies import _role_rank, get_current_user
-from fastapi import HTTPException
-from fastapi.security import HTTPAuthorizationCredentials
+from app.security.authentication import AuthenticationError, authenticate_bearer_token
 from pydantic import ValidationError
 
 from tests._support import require_safe_test_database_url
@@ -39,38 +37,31 @@ def test_database_fixture_accepts_explicit_test_database() -> None:
     assert require_safe_test_database_url(database_url) == database_url
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="legacy migration gap: rank-based admin inherits Case access",
-)
-def test_role_hierarchy_allows_admin_case_access_is_a_migration_gap() -> None:
-    assert _role_rank("admin") == -1
+def test_role_hierarchy_is_removed() -> None:
+    import app.dependencies as dependencies
+
+    assert not hasattr(dependencies, "_ROLE_HIERARCHY")
+    assert not hasattr(dependencies, "require_roles")
 
 
-@pytest.mark.asyncio
-@pytest.mark.xfail(
-    strict=True,
-    reason="legacy migration gap: universal local token bypasses actor lookup",
-)
-async def test_universal_dev_token_bypasses_database_is_a_migration_gap() -> None:
-    credentials = HTTPAuthorizationCredentials(scheme="Bearer", credentials="dev-token")
+def test_universal_dev_token_cannot_establish_identity() -> None:
+    settings = Settings(
+        _env_file=None,
+        secret_key="production-test-secret-key-at-least-32-characters",
+        database_url="postgresql+asyncpg://postgres:postgres@127.0.0.1:5432/finops_test",
+        redis_url="redis://127.0.0.1:6379/15",
+    )
 
-    with pytest.raises(HTTPException) as denied:
-        await get_current_user(credentials)
-
-    assert denied.value.status_code == 401
+    with pytest.raises(AuthenticationError):
+        authenticate_bearer_token("dev-token", settings)
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="legacy migration gap: production can enable demo authentication",
-)
-def test_production_demo_auth_can_be_enabled_is_a_migration_gap() -> None:
+def test_production_rejects_local_token_issuer() -> None:
     with pytest.raises(ValidationError):
         Settings(
             _env_file=None,
             environment="production",
-            demo_auth_enabled=True,
+            local_token_issuer_enabled=True,
             secret_key="production-test-secret-key-at-least-32-characters",
             database_url="postgresql+asyncpg://postgres:postgres@127.0.0.1:5432/finops_test",
             redis_url="redis://127.0.0.1:6379/15",
