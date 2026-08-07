@@ -5,12 +5,17 @@ In a real bank deployment, each business unit or regulated entity
 would be a separate tenant. Data never crosses tenant boundaries.
 """
 import uuid
+from typing import TYPE_CHECKING
 
-from sqlalchemy import String, Boolean, Text
+from sqlalchemy import Boolean, String, Text
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, TimestampMixin
+
+if TYPE_CHECKING:
+    from app.models.case import Case
+    from app.models.document import Document
 
 
 class Tenant(Base, TimestampMixin):
@@ -26,7 +31,6 @@ class Tenant(Base, TimestampMixin):
     config: Mapped[str | None] = mapped_column(Text)          # JSON config blob
 
     # Relationships
-    users: Mapped[list["User"]] = relationship("User", back_populates="tenant")
     cases: Mapped[list["Case"]] = relationship("Case", back_populates="tenant")
     documents: Mapped[list["Document"]] = relationship("Document", back_populates="tenant")
 

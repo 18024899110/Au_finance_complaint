@@ -10,16 +10,13 @@ Roles:
 Phase 9 will add JWT integration and password hashing.
 """
 import uuid
-from typing import TYPE_CHECKING
 
-from sqlalchemy import String, Boolean, ForeignKey, Enum as SAEnum
+from sqlalchemy import Boolean, String
+from sqlalchemy import Enum as SAEnum
 from sqlalchemy.dialects.postgresql import UUID
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base, TimestampMixin
-
-if TYPE_CHECKING:
-    from app.models.tenant import Tenant
 
 
 class UserRole(str):
@@ -35,23 +32,16 @@ class User(Base, TimestampMixin):
     user_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
     )
-    tenant_id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("tenants.tenant_id", ondelete="CASCADE"),
-        nullable=False, index=True
-    )
+    legacy_tenant_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
     email: Mapped[str] = mapped_column(String(255), nullable=False, unique=True, index=True)
     full_name: Mapped[str] = mapped_column(String(255), nullable=False)
-    role: Mapped[str] = mapped_column(
+    legacy_role: Mapped[str | None] = mapped_column(
         SAEnum("operator", "reviewer", "admin", "compliance_lead", name="user_role_enum"),
-        nullable=False,
-        default="operator",
+        nullable=True,
     )
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     # Hashed password — populated in Phase 9
     hashed_password: Mapped[str | None] = mapped_column(String(255))
 
-    # Relationships
-    tenant: Mapped["Tenant"] = relationship("Tenant", back_populates="users")
-
     def __repr__(self) -> str:
-        return f"<User {self.email} role={self.role}>"
+        return f"<User {self.email}>"
