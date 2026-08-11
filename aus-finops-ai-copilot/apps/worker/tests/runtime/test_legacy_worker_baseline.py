@@ -38,10 +38,6 @@ def test_worker_crash_resumes_the_same_run() -> None:
     assert "resume_from_checkpoint" in source
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="legacy migration gap: Celery result backend is still configured as business state",
-)
 def test_celery_result_backend_is_not_configured() -> None:
     app = create_celery_app()
     assert app.conf.result_backend is None

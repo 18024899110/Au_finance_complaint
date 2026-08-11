@@ -11,9 +11,8 @@ Retries are idempotent — tasks check database state before re-processing.
 """
 import os
 
-from celery import Celery
-from celery.signals import setup_logging
 import structlog
+from celery import Celery
 
 logger = structlog.get_logger(__name__)
 
@@ -24,7 +23,6 @@ def create_celery_app() -> Celery:
     app = Celery(
         "finops-worker",
         broker=REDIS_URL,
-        backend=REDIS_URL,
     )
 
     app.conf.update(
@@ -39,8 +37,10 @@ def create_celery_app() -> Celery:
         task_routes={
             "worker.tasks.ingestion.*": {"queue": "ingestion"},
             "worker.tasks.workflow.*":  {"queue": "workflow"},
+            "worker.tasks.agent.*": {"queue": "agent_interactive"},
             "worker.tasks.evaluation.*": {"queue": "evaluation"},
         },
+        task_annotations={"worker.tasks.agent.execute_run": {"ignore_result": True}},
         # Reliability
         task_acks_late=True,
         task_reject_on_worker_lost=True,
@@ -58,5 +58,5 @@ celery_app = create_celery_app()
 # Explicitly import task modules so Celery registers them at startup.
 # autodiscover_tasks(["worker.tasks"]) looks for worker.tasks.tasks which
 # doesn't exist — explicit imports are the reliable alternative.
-import worker.tasks.workflow   # noqa: E402, F401
 import worker.tasks.ingestion  # noqa: E402, F401
+import worker.tasks.workflow  # noqa: E402, F401

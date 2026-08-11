@@ -6,7 +6,7 @@ from collections.abc import Sequence
 from datetime import datetime
 
 from packages.schemas.runtime_types import OutboxStatus
-from sqlalchemy import and_, func, or_, select
+from sqlalchemy import and_, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.runtime import OutboxEvent
@@ -56,5 +56,87 @@ class OutboxRepository:
             event.lease_owner = dispatcher_id
             event.lease_expires_at = lease_until
             event.dispatch_attempts += 1
+            event.version += 1
         await self.session.flush()
         return events
+
+    async def mark_dispatched(
+        self,
+        *,
+        event_id: object,
+        dispatcher_id: str,
+        expected_version: int,
+        now: datetime,
+    ) -> bool:
+        return await self._update_leased_event(
+            event_id=event_id,
+            dispatcher_id=dispatcher_id,
+            expected_version=expected_version,
+            values={
+                "status": OutboxStatus.DISPATCHED.value,
+                "dispatched_at": now,
+                "lease_owner": None,
+                "lease_expires_at": None,
+                "last_error_code": None,
+            },
+        )
+
+    async def reschedule_after_broker_failure(
+        self,
+        *,
+        event_id: object,
+        dispatcher_id: str,
+        expected_version: int,
+        available_at: datetime,
+    ) -> bool:
+        return await self._update_leased_event(
+            event_id=event_id,
+            dispatcher_id=dispatcher_id,
+            expected_version=expected_version,
+            values={
+                "status": OutboxStatus.PENDING.value,
+                "available_at": available_at,
+                "lease_owner": None,
+                "lease_expires_at": None,
+                "last_error_code": "broker_send_failed",
+            },
+        )
+
+    async def dead_letter_unknown_event(
+        self,
+        *,
+        event_id: object,
+        dispatcher_id: str,
+        expected_version: int,
+    ) -> bool:
+        return await self._update_leased_event(
+            event_id=event_id,
+            dispatcher_id=dispatcher_id,
+            expected_version=expected_version,
+            values={
+                "status": OutboxStatus.DEAD_LETTER.value,
+                "lease_owner": None,
+                "lease_expires_at": None,
+                "last_error_code": "unsupported_outbox_event_type",
+            },
+        )
+
+    async def _update_leased_event(
+        self,
+        *,
+        event_id: object,
+        dispatcher_id: str,
+        expected_version: int,
+        values: dict[str, object],
+    ) -> bool:
+        result = await self.session.execute(
+            update(OutboxEvent)
+            .where(
+                OutboxEvent.outbox_event_id == event_id,
+                OutboxEvent.status == OutboxStatus.LEASED.value,
+                OutboxEvent.lease_owner == dispatcher_id,
+                OutboxEvent.version == expected_version,
+            )
+            .values(**values, version=expected_version + 1)
+        )
+        return result.rowcount == 1
