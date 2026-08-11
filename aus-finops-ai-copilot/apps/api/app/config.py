@@ -33,6 +33,9 @@ class Settings(BaseSettings):
     jwt_audience: str = "aus-finops-api"
     local_token_issuer_enabled: bool = False
     local_token_max_lifetime_minutes: int = Field(default=60, gt=0, le=60)
+    message_cipher_provider: Literal["local"] | None = None
+    message_cipher_local_keyring: dict[str, str] = Field(default_factory=dict)
+    message_cipher_active_key_version: str | None = None
     allowed_origins: list[str] = [
         "http://localhost:3000",
         "http://localhost:3001",
@@ -90,9 +93,15 @@ class Settings(BaseSettings):
         return v
 
     @model_validator(mode="after")
-    def validate_local_token_issuer(self) -> "Settings":
+    def validate_local_security_providers(self) -> "Settings":
         if self.environment != "local" and self.local_token_issuer_enabled:
             raise ValueError("local token issuing is only permitted in the local environment")
+        if self.environment != "local" and self.message_cipher_provider == "local":
+            raise ValueError("local message cipher is only permitted in the local environment")
+        if self.environment != "local" and self.message_cipher_local_keyring:
+            raise ValueError("local message cipher keys are only permitted in the local environment")
+        if self.message_cipher_provider == "local" and self.message_cipher_active_key_version is None:
+            raise ValueError("local message cipher requires an active key version")
         if self.access_token_expire_minutes > self.local_token_max_lifetime_minutes:
             raise ValueError("access token lifetime exceeds the configured local maximum")
         return self
