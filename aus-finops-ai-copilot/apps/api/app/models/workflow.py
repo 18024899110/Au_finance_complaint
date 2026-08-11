@@ -8,8 +8,10 @@ These records power the Audit / Run Trace View in the frontend
 and provide the ground truth for LangSmith comparison.
 """
 import uuid
+
+# New runtime writes use Conversation, Turn, and AgentRun models; this module is legacy-only.
 from datetime import datetime
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from sqlalchemy import Boolean, ForeignKey, Index, Integer, String, Text
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB, UUID
@@ -48,7 +50,7 @@ class WorkflowRun(Base, TimestampMixin):
     completed_at: Mapped[datetime | None] = mapped_column()
 
     # AI outputs (summary — full state in workflow_steps)
-    risk_flags: Mapped[list | None] = mapped_column(ARRAY(String))
+    risk_flags: Mapped[list[str] | None] = mapped_column(ARRAY(String))
     review_required: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     final_status: Mapped[str | None] = mapped_column(String(50))
     error_message: Mapped[str | None] = mapped_column(Text)
@@ -58,7 +60,7 @@ class WorkflowRun(Base, TimestampMixin):
     langsmith_trace_url: Mapped[str | None] = mapped_column(String(500))
 
     # Full workflow state snapshot (last known state)
-    state_snapshot: Mapped[dict | None] = mapped_column(JSONB)
+    state_snapshot: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
 
     # Relationships
     case: Mapped["Case"] = relationship("Case", back_populates="workflow_runs")
@@ -92,11 +94,11 @@ class WorkflowStep(Base):
     )
 
     # Input/output snapshots (partial state diffs, not full state)
-    input_snapshot: Mapped[dict | None] = mapped_column(JSONB)
-    output_snapshot: Mapped[dict | None] = mapped_column(JSONB)
+    input_snapshot: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    output_snapshot: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
 
     # Tool calls made within this node
-    tool_calls: Mapped[list | None] = mapped_column(JSONB)
+    tool_calls: Mapped[list[dict[str, Any]] | None] = mapped_column(JSONB)
 
     started_at: Mapped[datetime | None] = mapped_column()
     completed_at: Mapped[datetime | None] = mapped_column()
