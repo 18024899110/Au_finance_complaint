@@ -1,0 +1,1024 @@
+<testsuites id="" name="" tests="24" failures="22" skipped="0" errors="0" time="32.85531400000001">
+<testsuite name="accessibility-safety.spec.ts" timestamp="2026-08-31T13:04:51.079Z" hostname="desktop-chromium" tests="5" failures="5" skipped="0" time="38.804" errors="0">
+<testcase name="unauthenticated accessibility safety › /cases has no automatically detectable WCAG violations in its fail-closed state" classname="accessibility-safety.spec.ts" time="7.73">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\accessibility-safety-unaut-985b2-ns-in-its-fail-closed-state-desktop-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\accessibility-safety-unaut-985b2-ns-in-its-fail-closed-state-desktop-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [desktop-chromium] › accessibility-safety.spec.ts:14:9 › unauthenticated accessibility safety › /cases has no automatically detectable WCAG violations in its fail-closed state 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('web_session_bridge_not_configured')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByText('web_session_bridge_not_configured')
+        - waiting for "http://127.0.0.1:3001/login" navigation to finish...
+        - navigated to "http://127.0.0.1:3001/login"
+
+
+      14 |     test(`${path} has no automatically detectable WCAG violations in its fail-closed state`, async ({ page }) => {
+      15 |       await page.goto(path);
+    > 16 |       await expect(page.getByText("web_session_bridge_not_configured", { exact: false })).toBeVisible();
+         |                                                                                           ^
+      17 |
+      18 |       const results = await new AxeBuilder({ page })
+      19 |         .disableRules(["color-contrast"])
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\tests\e2e\web\browser\accessibility-safety.spec.ts:16:91
+
+    Error Context: ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-985b2-ns-in-its-fail-closed-state-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-985b2-ns-in-its-fail-closed-state-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-985b2-ns-in-its-fail-closed-state-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="unauthenticated accessibility safety › /reviews has no automatically detectable WCAG violations in its fail-closed state" classname="accessibility-safety.spec.ts" time="7.818">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\accessibility-safety-unaut-769ad-ns-in-its-fail-closed-state-desktop-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\accessibility-safety-unaut-769ad-ns-in-its-fail-closed-state-desktop-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [desktop-chromium] › accessibility-safety.spec.ts:14:9 › unauthenticated accessibility safety › /reviews has no automatically detectable WCAG violations in its fail-closed state 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('web_session_bridge_not_configured')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByText('web_session_bridge_not_configured')
+        - waiting for "http://127.0.0.1:3001/login" navigation to finish...
+        - navigated to "http://127.0.0.1:3001/login"
+
+
+      14 |     test(`${path} has no automatically detectable WCAG violations in its fail-closed state`, async ({ page }) => {
+      15 |       await page.goto(path);
+    > 16 |       await expect(page.getByText("web_session_bridge_not_configured", { exact: false })).toBeVisible();
+         |                                                                                           ^
+      17 |
+      18 |       const results = await new AxeBuilder({ page })
+      19 |         .disableRules(["color-contrast"])
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\tests\e2e\web\browser\accessibility-safety.spec.ts:16:91
+
+    Error Context: ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-769ad-ns-in-its-fail-closed-state-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-769ad-ns-in-its-fail-closed-state-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-769ad-ns-in-its-fail-closed-state-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="unauthenticated accessibility safety › /knowledge has no automatically detectable WCAG violations in its fail-closed state" classname="accessibility-safety.spec.ts" time="7.817">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\accessibility-safety-unaut-2c121-ns-in-its-fail-closed-state-desktop-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\accessibility-safety-unaut-2c121-ns-in-its-fail-closed-state-desktop-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [desktop-chromium] › accessibility-safety.spec.ts:14:9 › unauthenticated accessibility safety › /knowledge has no automatically detectable WCAG violations in its fail-closed state 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('web_session_bridge_not_configured')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByText('web_session_bridge_not_configured')
+        - waiting for "http://127.0.0.1:3001/login" navigation to finish...
+        - navigated to "http://127.0.0.1:3001/login"
+
+
+      14 |     test(`${path} has no automatically detectable WCAG violations in its fail-closed state`, async ({ page }) => {
+      15 |       await page.goto(path);
+    > 16 |       await expect(page.getByText("web_session_bridge_not_configured", { exact: false })).toBeVisible();
+         |                                                                                           ^
+      17 |
+      18 |       const results = await new AxeBuilder({ page })
+      19 |         .disableRules(["color-contrast"])
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\tests\e2e\web\browser\accessibility-safety.spec.ts:16:91
+
+    Error Context: ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-2c121-ns-in-its-fail-closed-state-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-2c121-ns-in-its-fail-closed-state-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-2c121-ns-in-its-fail-closed-state-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="unauthenticated accessibility safety › /admin/official-sources has no automatically detectable WCAG violations in its fail-closed state" classname="accessibility-safety.spec.ts" time="7.704">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\accessibility-safety-unaut-90ed4-ns-in-its-fail-closed-state-desktop-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\accessibility-safety-unaut-90ed4-ns-in-its-fail-closed-state-desktop-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [desktop-chromium] › accessibility-safety.spec.ts:14:9 › unauthenticated accessibility safety › /admin/official-sources has no automatically detectable WCAG violations in its fail-closed state 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('web_session_bridge_not_configured')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByText('web_session_bridge_not_configured')
+        - waiting for "http://127.0.0.1:3001/login" navigation to finish...
+        - navigated to "http://127.0.0.1:3001/login"
+
+
+      14 |     test(`${path} has no automatically detectable WCAG violations in its fail-closed state`, async ({ page }) => {
+      15 |       await page.goto(path);
+    > 16 |       await expect(page.getByText("web_session_bridge_not_configured", { exact: false })).toBeVisible();
+         |                                                                                           ^
+      17 |
+      18 |       const results = await new AxeBuilder({ page })
+      19 |         .disableRules(["color-contrast"])
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\tests\e2e\web\browser\accessibility-safety.spec.ts:16:91
+
+    Error Context: ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-90ed4-ns-in-its-fail-closed-state-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-90ed4-ns-in-its-fail-closed-state-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-90ed4-ns-in-its-fail-closed-state-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="unauthenticated accessibility safety › /audit has no automatically detectable WCAG violations in its fail-closed state" classname="accessibility-safety.spec.ts" time="7.735">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\accessibility-safety-unaut-7d4e2-ns-in-its-fail-closed-state-desktop-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\accessibility-safety-unaut-7d4e2-ns-in-its-fail-closed-state-desktop-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [desktop-chromium] › accessibility-safety.spec.ts:14:9 › unauthenticated accessibility safety › /audit has no automatically detectable WCAG violations in its fail-closed state 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('web_session_bridge_not_configured')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByText('web_session_bridge_not_configured')
+        - waiting for "http://127.0.0.1:3001/login" navigation to finish...
+        - navigated to "http://127.0.0.1:3001/login"
+
+
+      14 |     test(`${path} has no automatically detectable WCAG violations in its fail-closed state`, async ({ page }) => {
+      15 |       await page.goto(path);
+    > 16 |       await expect(page.getByText("web_session_bridge_not_configured", { exact: false })).toBeVisible();
+         |                                                                                           ^
+      17 |
+      18 |       const results = await new AxeBuilder({ page })
+      19 |         .disableRules(["color-contrast"])
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\tests\e2e\web\browser\accessibility-safety.spec.ts:16:91
+
+    Error Context: ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-7d4e2-ns-in-its-fail-closed-state-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-7d4e2-ns-in-its-fail-closed-state-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-7d4e2-ns-in-its-fail-closed-state-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+<testsuite name="unauthenticated-safety.spec.ts" timestamp="2026-08-31T13:04:51.079Z" hostname="desktop-chromium" tests="7" failures="6" skipped="0" time="43.447" errors="0">
+<testcase name="unauthenticated browser safety › /cases fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="7.683">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-99d72-sed-without-a-local-session-desktop-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-99d72-sed-without-a-local-session-desktop-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [desktop-chromium] › unauthenticated-safety.spec.ts:13:9 › unauthenticated browser safety › /cases fails closed without a local session 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('web_session_bridge_not_configured')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByText('web_session_bridge_not_configured')
+        - waiting for "http://127.0.0.1:3001/login" navigation to finish...
+        - navigated to "http://127.0.0.1:3001/login"
+
+
+      18 |
+      19 |       await page.goto(path);
+    > 20 |       await expect(page.getByText("web_session_bridge_not_configured", { exact: false })).toBeVisible();
+         |                                                                                           ^
+      21 |       expect(consoleErrors).toEqual([]);
+      22 |     });
+      23 |   }
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\tests\e2e\web\browser\unauthenticated-safety.spec.ts:20:91
+
+    Error Context: ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-99d72-sed-without-a-local-session-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-99d72-sed-without-a-local-session-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-99d72-sed-without-a-local-session-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="unauthenticated browser safety › /reviews fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="7.701">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-216fd-sed-without-a-local-session-desktop-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-216fd-sed-without-a-local-session-desktop-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [desktop-chromium] › unauthenticated-safety.spec.ts:13:9 › unauthenticated browser safety › /reviews fails closed without a local session 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('web_session_bridge_not_configured')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByText('web_session_bridge_not_configured')
+        - waiting for "http://127.0.0.1:3001/login" navigation to finish...
+        - navigated to "http://127.0.0.1:3001/login"
+
+
+      18 |
+      19 |       await page.goto(path);
+    > 20 |       await expect(page.getByText("web_session_bridge_not_configured", { exact: false })).toBeVisible();
+         |                                                                                           ^
+      21 |       expect(consoleErrors).toEqual([]);
+      22 |     });
+      23 |   }
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\tests\e2e\web\browser\unauthenticated-safety.spec.ts:20:91
+
+    Error Context: ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-216fd-sed-without-a-local-session-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-216fd-sed-without-a-local-session-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-216fd-sed-without-a-local-session-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="unauthenticated browser safety › /knowledge fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="7.697">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-bf590-sed-without-a-local-session-desktop-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-bf590-sed-without-a-local-session-desktop-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [desktop-chromium] › unauthenticated-safety.spec.ts:13:9 › unauthenticated browser safety › /knowledge fails closed without a local session 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('web_session_bridge_not_configured')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByText('web_session_bridge_not_configured')
+        - waiting for "http://127.0.0.1:3001/login" navigation to finish...
+        - navigated to "http://127.0.0.1:3001/login"
+
+
+      18 |
+      19 |       await page.goto(path);
+    > 20 |       await expect(page.getByText("web_session_bridge_not_configured", { exact: false })).toBeVisible();
+         |                                                                                           ^
+      21 |       expect(consoleErrors).toEqual([]);
+      22 |     });
+      23 |   }
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\tests\e2e\web\browser\unauthenticated-safety.spec.ts:20:91
+
+    Error Context: ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-bf590-sed-without-a-local-session-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-bf590-sed-without-a-local-session-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-bf590-sed-without-a-local-session-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="unauthenticated browser safety › /admin/official-sources fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="6.74">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-ea10e-sed-without-a-local-session-desktop-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-ea10e-sed-without-a-local-session-desktop-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [desktop-chromium] › unauthenticated-safety.spec.ts:13:9 › unauthenticated browser safety › /admin/official-sources fails closed without a local session 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('web_session_bridge_not_configured')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByText('web_session_bridge_not_configured')
+        - waiting for "http://127.0.0.1:3001/login" navigation to finish...
+        - navigated to "http://127.0.0.1:3001/login"
+
+
+      18 |
+      19 |       await page.goto(path);
+    > 20 |       await expect(page.getByText("web_session_bridge_not_configured", { exact: false })).toBeVisible();
+         |                                                                                           ^
+      21 |       expect(consoleErrors).toEqual([]);
+      22 |     });
+      23 |   }
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\tests\e2e\web\browser\unauthenticated-safety.spec.ts:20:91
+
+    Error Context: ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-ea10e-sed-without-a-local-session-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-ea10e-sed-without-a-local-session-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-ea10e-sed-without-a-local-session-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="unauthenticated browser safety › /audit fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="6.719">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-292f9-sed-without-a-local-session-desktop-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-292f9-sed-without-a-local-session-desktop-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [desktop-chromium] › unauthenticated-safety.spec.ts:13:9 › unauthenticated browser safety › /audit fails closed without a local session 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('web_session_bridge_not_configured')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByText('web_session_bridge_not_configured')
+        - waiting for "http://127.0.0.1:3001/login" navigation to finish...
+        - navigated to "http://127.0.0.1:3001/login"
+
+
+      18 |
+      19 |       await page.goto(path);
+    > 20 |       await expect(page.getByText("web_session_bridge_not_configured", { exact: false })).toBeVisible();
+         |                                                                                           ^
+      21 |       expect(consoleErrors).toEqual([]);
+      22 |     });
+      23 |   }
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\tests\e2e\web\browser\unauthenticated-safety.spec.ts:20:91
+
+    Error Context: ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-292f9-sed-without-a-local-session-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-292f9-sed-without-a-local-session-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-292f9-sed-without-a-local-session-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="unauthenticated browser safety › protected BFF reads and mutations authenticate before dispatch" classname="unauthenticated-safety.spec.ts" time="0.124">
+</testcase>
+<testcase name="unauthenticated browser safety › mobile layout has no horizontal overflow" classname="unauthenticated-safety.spec.ts" time="6.783">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-889b5--has-no-horizontal-overflow-desktop-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-889b5--has-no-horizontal-overflow-desktop-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [desktop-chromium] › unauthenticated-safety.spec.ts:35:7 › unauthenticated browser safety › mobile layout has no horizontal overflow 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('web_session_bridge_not_configured')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByText('web_session_bridge_not_configured')
+        - waiting for "http://127.0.0.1:3001/login" navigation to finish...
+        - navigated to "http://127.0.0.1:3001/login"
+
+
+      35 |   test("mobile layout has no horizontal overflow", async ({ page }) => {
+      36 |     await page.goto("/cases");
+    > 37 |     await expect(page.getByText("web_session_bridge_not_configured", { exact: false })).toBeVisible();
+         |                                                                                         ^
+      38 |     const dimensions = await page.evaluate(() => ({
+      39 |       clientWidth: document.documentElement.clientWidth,
+      40 |       scrollWidth: document.documentElement.scrollWidth,
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\tests\e2e\web\browser\unauthenticated-safety.spec.ts:37:89
+
+    Error Context: ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-889b5--has-no-horizontal-overflow-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-889b5--has-no-horizontal-overflow-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-889b5--has-no-horizontal-overflow-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+<testsuite name="accessibility-safety.spec.ts" timestamp="2026-08-31T13:04:51.079Z" hostname="mobile-chromium" tests="5" failures="5" skipped="0" time="32.308" errors="0">
+<testcase name="unauthenticated accessibility safety › /cases has no automatically detectable WCAG violations in its fail-closed state" classname="accessibility-safety.spec.ts" time="6.625">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\accessibility-safety-unaut-985b2-ns-in-its-fail-closed-state-mobile-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\accessibility-safety-unaut-985b2-ns-in-its-fail-closed-state-mobile-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [mobile-chromium] › accessibility-safety.spec.ts:14:9 › unauthenticated accessibility safety › /cases has no automatically detectable WCAG violations in its fail-closed state 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('web_session_bridge_not_configured')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByText('web_session_bridge_not_configured')
+        - waiting for "http://127.0.0.1:3001/login" navigation to finish...
+        - navigated to "http://127.0.0.1:3001/login"
+
+
+      14 |     test(`${path} has no automatically detectable WCAG violations in its fail-closed state`, async ({ page }) => {
+      15 |       await page.goto(path);
+    > 16 |       await expect(page.getByText("web_session_bridge_not_configured", { exact: false })).toBeVisible();
+         |                                                                                           ^
+      17 |
+      18 |       const results = await new AxeBuilder({ page })
+      19 |         .disableRules(["color-contrast"])
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\tests\e2e\web\browser\accessibility-safety.spec.ts:16:91
+
+    Error Context: ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-985b2-ns-in-its-fail-closed-state-mobile-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-985b2-ns-in-its-fail-closed-state-mobile-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-985b2-ns-in-its-fail-closed-state-mobile-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="unauthenticated accessibility safety › /reviews has no automatically detectable WCAG violations in its fail-closed state" classname="accessibility-safety.spec.ts" time="6.603">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\accessibility-safety-unaut-769ad-ns-in-its-fail-closed-state-mobile-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\accessibility-safety-unaut-769ad-ns-in-its-fail-closed-state-mobile-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [mobile-chromium] › accessibility-safety.spec.ts:14:9 › unauthenticated accessibility safety › /reviews has no automatically detectable WCAG violations in its fail-closed state 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('web_session_bridge_not_configured')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByText('web_session_bridge_not_configured')
+        - waiting for "http://127.0.0.1:3001/login" navigation to finish...
+        - navigated to "http://127.0.0.1:3001/login"
+
+
+      14 |     test(`${path} has no automatically detectable WCAG violations in its fail-closed state`, async ({ page }) => {
+      15 |       await page.goto(path);
+    > 16 |       await expect(page.getByText("web_session_bridge_not_configured", { exact: false })).toBeVisible();
+         |                                                                                           ^
+      17 |
+      18 |       const results = await new AxeBuilder({ page })
+      19 |         .disableRules(["color-contrast"])
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\tests\e2e\web\browser\accessibility-safety.spec.ts:16:91
+
+    Error Context: ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-769ad-ns-in-its-fail-closed-state-mobile-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-769ad-ns-in-its-fail-closed-state-mobile-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-769ad-ns-in-its-fail-closed-state-mobile-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="unauthenticated accessibility safety › /knowledge has no automatically detectable WCAG violations in its fail-closed state" classname="accessibility-safety.spec.ts" time="6.531">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\accessibility-safety-unaut-2c121-ns-in-its-fail-closed-state-mobile-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\accessibility-safety-unaut-2c121-ns-in-its-fail-closed-state-mobile-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [mobile-chromium] › accessibility-safety.spec.ts:14:9 › unauthenticated accessibility safety › /knowledge has no automatically detectable WCAG violations in its fail-closed state 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('web_session_bridge_not_configured')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByText('web_session_bridge_not_configured')
+        - waiting for "http://127.0.0.1:3001/login" navigation to finish...
+        - navigated to "http://127.0.0.1:3001/login"
+
+
+      14 |     test(`${path} has no automatically detectable WCAG violations in its fail-closed state`, async ({ page }) => {
+      15 |       await page.goto(path);
+    > 16 |       await expect(page.getByText("web_session_bridge_not_configured", { exact: false })).toBeVisible();
+         |                                                                                           ^
+      17 |
+      18 |       const results = await new AxeBuilder({ page })
+      19 |         .disableRules(["color-contrast"])
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\tests\e2e\web\browser\accessibility-safety.spec.ts:16:91
+
+    Error Context: ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-2c121-ns-in-its-fail-closed-state-mobile-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-2c121-ns-in-its-fail-closed-state-mobile-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-2c121-ns-in-its-fail-closed-state-mobile-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="unauthenticated accessibility safety › /admin/official-sources has no automatically detectable WCAG violations in its fail-closed state" classname="accessibility-safety.spec.ts" time="6.511">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\accessibility-safety-unaut-90ed4-ns-in-its-fail-closed-state-mobile-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\accessibility-safety-unaut-90ed4-ns-in-its-fail-closed-state-mobile-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [mobile-chromium] › accessibility-safety.spec.ts:14:9 › unauthenticated accessibility safety › /admin/official-sources has no automatically detectable WCAG violations in its fail-closed state 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('web_session_bridge_not_configured')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByText('web_session_bridge_not_configured')
+        - waiting for "http://127.0.0.1:3001/login" navigation to finish...
+        - navigated to "http://127.0.0.1:3001/login"
+
+
+      14 |     test(`${path} has no automatically detectable WCAG violations in its fail-closed state`, async ({ page }) => {
+      15 |       await page.goto(path);
+    > 16 |       await expect(page.getByText("web_session_bridge_not_configured", { exact: false })).toBeVisible();
+         |                                                                                           ^
+      17 |
+      18 |       const results = await new AxeBuilder({ page })
+      19 |         .disableRules(["color-contrast"])
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\tests\e2e\web\browser\accessibility-safety.spec.ts:16:91
+
+    Error Context: ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-90ed4-ns-in-its-fail-closed-state-mobile-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-90ed4-ns-in-its-fail-closed-state-mobile-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-90ed4-ns-in-its-fail-closed-state-mobile-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="unauthenticated accessibility safety › /audit has no automatically detectable WCAG violations in its fail-closed state" classname="accessibility-safety.spec.ts" time="6.038">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\accessibility-safety-unaut-7d4e2-ns-in-its-fail-closed-state-mobile-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\accessibility-safety-unaut-7d4e2-ns-in-its-fail-closed-state-mobile-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [mobile-chromium] › accessibility-safety.spec.ts:14:9 › unauthenticated accessibility safety › /audit has no automatically detectable WCAG violations in its fail-closed state 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('web_session_bridge_not_configured')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByText('web_session_bridge_not_configured')
+
+
+      14 |     test(`${path} has no automatically detectable WCAG violations in its fail-closed state`, async ({ page }) => {
+      15 |       await page.goto(path);
+    > 16 |       await expect(page.getByText("web_session_bridge_not_configured", { exact: false })).toBeVisible();
+         |                                                                                           ^
+      17 |
+      18 |       const results = await new AxeBuilder({ page })
+      19 |         .disableRules(["color-contrast"])
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\tests\e2e\web\browser\accessibility-safety.spec.ts:16:91
+
+    Error Context: ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-7d4e2-ns-in-its-fail-closed-state-mobile-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-7d4e2-ns-in-its-fail-closed-state-mobile-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\..\..\apps\web\test-results\accessibility-safety-unaut-7d4e2-ns-in-its-fail-closed-state-mobile-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+<testsuite name="unauthenticated-safety.spec.ts" timestamp="2026-08-31T13:04:51.079Z" hostname="mobile-chromium" tests="7" failures="6" skipped="0" time="38.533" errors="0">
+<testcase name="unauthenticated browser safety › /cases fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="6.481">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-99d72-sed-without-a-local-session-mobile-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-99d72-sed-without-a-local-session-mobile-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [mobile-chromium] › unauthenticated-safety.spec.ts:13:9 › unauthenticated browser safety › /cases fails closed without a local session 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('web_session_bridge_not_configured')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByText('web_session_bridge_not_configured')
+        - waiting for navigation to finish...
+        - navigated to "http://127.0.0.1:3001/login"
+
+
+      18 |
+      19 |       await page.goto(path);
+    > 20 |       await expect(page.getByText("web_session_bridge_not_configured", { exact: false })).toBeVisible();
+         |                                                                                           ^
+      21 |       expect(consoleErrors).toEqual([]);
+      22 |     });
+      23 |   }
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\tests\e2e\web\browser\unauthenticated-safety.spec.ts:20:91
+
+    Error Context: ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-99d72-sed-without-a-local-session-mobile-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-99d72-sed-without-a-local-session-mobile-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-99d72-sed-without-a-local-session-mobile-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="unauthenticated browser safety › /reviews fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="6.457">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-216fd-sed-without-a-local-session-mobile-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-216fd-sed-without-a-local-session-mobile-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [mobile-chromium] › unauthenticated-safety.spec.ts:13:9 › unauthenticated browser safety › /reviews fails closed without a local session 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('web_session_bridge_not_configured')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByText('web_session_bridge_not_configured')
+        - waiting for "http://127.0.0.1:3001/login" navigation to finish...
+        - navigated to "http://127.0.0.1:3001/login"
+
+
+      18 |
+      19 |       await page.goto(path);
+    > 20 |       await expect(page.getByText("web_session_bridge_not_configured", { exact: false })).toBeVisible();
+         |                                                                                           ^
+      21 |       expect(consoleErrors).toEqual([]);
+      22 |     });
+      23 |   }
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\tests\e2e\web\browser\unauthenticated-safety.spec.ts:20:91
+
+    Error Context: ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-216fd-sed-without-a-local-session-mobile-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-216fd-sed-without-a-local-session-mobile-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-216fd-sed-without-a-local-session-mobile-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="unauthenticated browser safety › /knowledge fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="6.386">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-bf590-sed-without-a-local-session-mobile-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-bf590-sed-without-a-local-session-mobile-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [mobile-chromium] › unauthenticated-safety.spec.ts:13:9 › unauthenticated browser safety › /knowledge fails closed without a local session 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('web_session_bridge_not_configured')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByText('web_session_bridge_not_configured')
+        - waiting for "http://127.0.0.1:3001/login" navigation to finish...
+        - navigated to "http://127.0.0.1:3001/login"
+
+
+      18 |
+      19 |       await page.goto(path);
+    > 20 |       await expect(page.getByText("web_session_bridge_not_configured", { exact: false })).toBeVisible();
+         |                                                                                           ^
+      21 |       expect(consoleErrors).toEqual([]);
+      22 |     });
+      23 |   }
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\tests\e2e\web\browser\unauthenticated-safety.spec.ts:20:91
+
+    Error Context: ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-bf590-sed-without-a-local-session-mobile-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-bf590-sed-without-a-local-session-mobile-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-bf590-sed-without-a-local-session-mobile-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="unauthenticated browser safety › /admin/official-sources fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="6.414">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-ea10e-sed-without-a-local-session-mobile-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-ea10e-sed-without-a-local-session-mobile-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [mobile-chromium] › unauthenticated-safety.spec.ts:13:9 › unauthenticated browser safety › /admin/official-sources fails closed without a local session 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('web_session_bridge_not_configured')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByText('web_session_bridge_not_configured')
+        - waiting for "http://127.0.0.1:3001/login" navigation to finish...
+        - navigated to "http://127.0.0.1:3001/login"
+
+
+      18 |
+      19 |       await page.goto(path);
+    > 20 |       await expect(page.getByText("web_session_bridge_not_configured", { exact: false })).toBeVisible();
+         |                                                                                           ^
+      21 |       expect(consoleErrors).toEqual([]);
+      22 |     });
+      23 |   }
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\tests\e2e\web\browser\unauthenticated-safety.spec.ts:20:91
+
+    Error Context: ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-ea10e-sed-without-a-local-session-mobile-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-ea10e-sed-without-a-local-session-mobile-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-ea10e-sed-without-a-local-session-mobile-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="unauthenticated browser safety › /audit fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="6.432">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-292f9-sed-without-a-local-session-mobile-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-292f9-sed-without-a-local-session-mobile-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [mobile-chromium] › unauthenticated-safety.spec.ts:13:9 › unauthenticated browser safety › /audit fails closed without a local session 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('web_session_bridge_not_configured')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByText('web_session_bridge_not_configured')
+        - waiting for "http://127.0.0.1:3001/login" navigation to finish...
+        - navigated to "http://127.0.0.1:3001/login"
+
+
+      18 |
+      19 |       await page.goto(path);
+    > 20 |       await expect(page.getByText("web_session_bridge_not_configured", { exact: false })).toBeVisible();
+         |                                                                                           ^
+      21 |       expect(consoleErrors).toEqual([]);
+      22 |     });
+      23 |   }
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\tests\e2e\web\browser\unauthenticated-safety.spec.ts:20:91
+
+    Error Context: ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-292f9-sed-without-a-local-session-mobile-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-292f9-sed-without-a-local-session-mobile-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-292f9-sed-without-a-local-session-mobile-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="unauthenticated browser safety › protected BFF reads and mutations authenticate before dispatch" classname="unauthenticated-safety.spec.ts" time="0.107">
+</testcase>
+<testcase name="unauthenticated browser safety › mobile layout has no horizontal overflow" classname="unauthenticated-safety.spec.ts" time="6.256">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-889b5--has-no-horizontal-overflow-mobile-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-889b5--has-no-horizontal-overflow-mobile-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [mobile-chromium] › unauthenticated-safety.spec.ts:35:7 › unauthenticated browser safety › mobile layout has no horizontal overflow 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('web_session_bridge_not_configured')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByText('web_session_bridge_not_configured')
+        - waiting for "http://127.0.0.1:3001/login" navigation to finish...
+        - navigated to "http://127.0.0.1:3001/login"
+
+
+      35 |   test("mobile layout has no horizontal overflow", async ({ page }) => {
+      36 |     await page.goto("/cases");
+    > 37 |     await expect(page.getByText("web_session_bridge_not_configured", { exact: false })).toBeVisible();
+         |                                                                                         ^
+      38 |     const dimensions = await page.evaluate(() => ({
+      39 |       clientWidth: document.documentElement.clientWidth,
+      40 |       scrollWidth: document.documentElement.scrollWidth,
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\tests\e2e\web\browser\unauthenticated-safety.spec.ts:37:89
+
+    Error Context: ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-889b5--has-no-horizontal-overflow-mobile-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-889b5--has-no-horizontal-overflow-mobile-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\..\..\apps\web\test-results\unauthenticated-safety-una-889b5--has-no-horizontal-overflow-mobile-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+</testsuites>

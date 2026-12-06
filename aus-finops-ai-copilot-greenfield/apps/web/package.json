@@ -1,0 +1,33 @@
+{
+  "name": "aus-finops-ai-copilot-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint .",
+    "test:contracts": "tsx --test ../../tests/contracts/web/navigation.test.ts ../../tests/contracts/web/bff-policy.test.ts ../../tests/contracts/web/api-client.test.ts ../../tests/contracts/web/sse-parser.test.ts ../../tests/contracts/web/draft-panel.test.ts",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "next": "15.5.23",
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
+    "@eslint/eslintrc": "3.3.1",
+    "@playwright/test": "1.62.1",
+    "@types/node": "22.15.30",
+    "@types/react": "19.1.8",
+    "@types/react-dom": "19.1.6",
+    "eslint": "9.34.0",
+    "eslint-config-next": "15.5.23",
+    "eslint-plugin-react-hooks": "5.2.0",
+    "tsx": "4.20.3",
+    "typescript": "5.8.3"
+  }
+}

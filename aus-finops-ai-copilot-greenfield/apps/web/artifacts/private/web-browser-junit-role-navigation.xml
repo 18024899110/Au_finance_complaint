@@ -1,0 +1,446 @@
+<testsuites id="" name="" tests="10" failures="10" skipped="0" errors="0" time="64.794889">
+<testsuite name="role-navigation.spec.ts" timestamp="2026-08-24T00:56:37.534Z" hostname="desktop-chromium" tests="5" failures="5" skipped="0" time="28.483" errors="0">
+<testcase name="session-projection navigation › case_handler sees only its capability-derived navigation" classname="role-navigation.spec.ts" time="6.228">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\role-navigation-session-pr-69ced-pability-derived-navigation-desktop-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\role-navigation-session-pr-69ced-pability-derived-navigation-desktop-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [desktop-chromium] › role-navigation.spec.ts:47:5 › session-projection navigation › case_handler sees only its capability-derived navigation 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('navigation', { name: '主导航' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByRole('navigation', { name: '主导航' })
+
+
+      61 |       await page.goto("/");
+      62 |       const navigation = page.getByRole("navigation", { name: "主导航" });
+    > 63 |       await expect(navigation).toBeVisible();
+         |                                ^
+      64 |       for (const label of scenario.visible) {
+      65 |         await expect(navigation.getByRole("link", { name: label })).toBeVisible();
+      66 |       }
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\apps\web\tests\browser\role-navigation.spec.ts:63:32
+
+    Error Context: ..\..\test-results\role-navigation-session-pr-69ced-pability-derived-navigation-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\role-navigation-session-pr-69ced-pability-derived-navigation-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\role-navigation-session-pr-69ced-pability-derived-navigation-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="session-projection navigation › compliance_reviewer sees only its capability-derived navigation" classname="role-navigation.spec.ts" time="5.545">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\role-navigation-session-pr-b47ab-pability-derived-navigation-desktop-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\role-navigation-session-pr-b47ab-pability-derived-navigation-desktop-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [desktop-chromium] › role-navigation.spec.ts:47:5 › session-projection navigation › compliance_reviewer sees only its capability-derived navigation 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('navigation', { name: '主导航' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByRole('navigation', { name: '主导航' })
+
+
+      61 |       await page.goto("/");
+      62 |       const navigation = page.getByRole("navigation", { name: "主导航" });
+    > 63 |       await expect(navigation).toBeVisible();
+         |                                ^
+      64 |       for (const label of scenario.visible) {
+      65 |         await expect(navigation.getByRole("link", { name: label })).toBeVisible();
+      66 |       }
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\apps\web\tests\browser\role-navigation.spec.ts:63:32
+
+    Error Context: ..\..\test-results\role-navigation-session-pr-b47ab-pability-derived-navigation-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\role-navigation-session-pr-b47ab-pability-derived-navigation-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\role-navigation-session-pr-b47ab-pability-derived-navigation-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="session-projection navigation › knowledge_manager sees only its capability-derived navigation" classname="role-navigation.spec.ts" time="5.559">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\role-navigation-session-pr-2831a-pability-derived-navigation-desktop-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\role-navigation-session-pr-2831a-pability-derived-navigation-desktop-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [desktop-chromium] › role-navigation.spec.ts:47:5 › session-projection navigation › knowledge_manager sees only its capability-derived navigation 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('navigation', { name: '主导航' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByRole('navigation', { name: '主导航' })
+
+
+      61 |       await page.goto("/");
+      62 |       const navigation = page.getByRole("navigation", { name: "主导航" });
+    > 63 |       await expect(navigation).toBeVisible();
+         |                                ^
+      64 |       for (const label of scenario.visible) {
+      65 |         await expect(navigation.getByRole("link", { name: label })).toBeVisible();
+      66 |       }
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\apps\web\tests\browser\role-navigation.spec.ts:63:32
+
+    Error Context: ..\..\test-results\role-navigation-session-pr-2831a-pability-derived-navigation-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\role-navigation-session-pr-2831a-pability-derived-navigation-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\role-navigation-session-pr-2831a-pability-derived-navigation-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="session-projection navigation › system_administrator sees only its capability-derived navigation" classname="role-navigation.spec.ts" time="5.57">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\role-navigation-session-pr-64ec5-pability-derived-navigation-desktop-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\role-navigation-session-pr-64ec5-pability-derived-navigation-desktop-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [desktop-chromium] › role-navigation.spec.ts:47:5 › session-projection navigation › system_administrator sees only its capability-derived navigation 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('navigation', { name: '主导航' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByRole('navigation', { name: '主导航' })
+
+
+      61 |       await page.goto("/");
+      62 |       const navigation = page.getByRole("navigation", { name: "主导航" });
+    > 63 |       await expect(navigation).toBeVisible();
+         |                                ^
+      64 |       for (const label of scenario.visible) {
+      65 |         await expect(navigation.getByRole("link", { name: label })).toBeVisible();
+      66 |       }
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\apps\web\tests\browser\role-navigation.spec.ts:63:32
+
+    Error Context: ..\..\test-results\role-navigation-session-pr-64ec5-pability-derived-navigation-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\role-navigation-session-pr-64ec5-pability-derived-navigation-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\role-navigation-session-pr-64ec5-pability-derived-navigation-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="session-projection navigation › audit_risk_reader sees only its capability-derived navigation" classname="role-navigation.spec.ts" time="5.581">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\role-navigation-session-pr-47198-pability-derived-navigation-desktop-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\role-navigation-session-pr-47198-pability-derived-navigation-desktop-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [desktop-chromium] › role-navigation.spec.ts:47:5 › session-projection navigation › audit_risk_reader sees only its capability-derived navigation 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('navigation', { name: '主导航' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByRole('navigation', { name: '主导航' })
+
+
+      61 |       await page.goto("/");
+      62 |       const navigation = page.getByRole("navigation", { name: "主导航" });
+    > 63 |       await expect(navigation).toBeVisible();
+         |                                ^
+      64 |       for (const label of scenario.visible) {
+      65 |         await expect(navigation.getByRole("link", { name: label })).toBeVisible();
+      66 |       }
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\apps\web\tests\browser\role-navigation.spec.ts:63:32
+
+    Error Context: ..\..\test-results\role-navigation-session-pr-47198-pability-derived-navigation-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\role-navigation-session-pr-47198-pability-derived-navigation-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\role-navigation-session-pr-47198-pability-derived-navigation-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+<testsuite name="role-navigation.spec.ts" timestamp="2026-08-24T00:56:37.534Z" hostname="mobile-chromium" tests="5" failures="5" skipped="0" time="27.857" errors="0">
+<testcase name="session-projection navigation › case_handler sees only its capability-derived navigation" classname="role-navigation.spec.ts" time="5.579">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\role-navigation-session-pr-69ced-pability-derived-navigation-mobile-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\role-navigation-session-pr-69ced-pability-derived-navigation-mobile-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [mobile-chromium] › role-navigation.spec.ts:47:5 › session-projection navigation › case_handler sees only its capability-derived navigation 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('navigation', { name: '主导航' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByRole('navigation', { name: '主导航' })
+
+
+      61 |       await page.goto("/");
+      62 |       const navigation = page.getByRole("navigation", { name: "主导航" });
+    > 63 |       await expect(navigation).toBeVisible();
+         |                                ^
+      64 |       for (const label of scenario.visible) {
+      65 |         await expect(navigation.getByRole("link", { name: label })).toBeVisible();
+      66 |       }
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\apps\web\tests\browser\role-navigation.spec.ts:63:32
+
+    Error Context: ..\..\test-results\role-navigation-session-pr-69ced-pability-derived-navigation-mobile-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\role-navigation-session-pr-69ced-pability-derived-navigation-mobile-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\role-navigation-session-pr-69ced-pability-derived-navigation-mobile-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="session-projection navigation › compliance_reviewer sees only its capability-derived navigation" classname="role-navigation.spec.ts" time="5.555">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\role-navigation-session-pr-b47ab-pability-derived-navigation-mobile-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\role-navigation-session-pr-b47ab-pability-derived-navigation-mobile-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [mobile-chromium] › role-navigation.spec.ts:47:5 › session-projection navigation › compliance_reviewer sees only its capability-derived navigation 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('navigation', { name: '主导航' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByRole('navigation', { name: '主导航' })
+
+
+      61 |       await page.goto("/");
+      62 |       const navigation = page.getByRole("navigation", { name: "主导航" });
+    > 63 |       await expect(navigation).toBeVisible();
+         |                                ^
+      64 |       for (const label of scenario.visible) {
+      65 |         await expect(navigation.getByRole("link", { name: label })).toBeVisible();
+      66 |       }
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\apps\web\tests\browser\role-navigation.spec.ts:63:32
+
+    Error Context: ..\..\test-results\role-navigation-session-pr-b47ab-pability-derived-navigation-mobile-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\role-navigation-session-pr-b47ab-pability-derived-navigation-mobile-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\role-navigation-session-pr-b47ab-pability-derived-navigation-mobile-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="session-projection navigation › knowledge_manager sees only its capability-derived navigation" classname="role-navigation.spec.ts" time="5.578">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\role-navigation-session-pr-2831a-pability-derived-navigation-mobile-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\role-navigation-session-pr-2831a-pability-derived-navigation-mobile-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [mobile-chromium] › role-navigation.spec.ts:47:5 › session-projection navigation › knowledge_manager sees only its capability-derived navigation 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('navigation', { name: '主导航' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByRole('navigation', { name: '主导航' })
+
+
+      61 |       await page.goto("/");
+      62 |       const navigation = page.getByRole("navigation", { name: "主导航" });
+    > 63 |       await expect(navigation).toBeVisible();
+         |                                ^
+      64 |       for (const label of scenario.visible) {
+      65 |         await expect(navigation.getByRole("link", { name: label })).toBeVisible();
+      66 |       }
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\apps\web\tests\browser\role-navigation.spec.ts:63:32
+
+    Error Context: ..\..\test-results\role-navigation-session-pr-2831a-pability-derived-navigation-mobile-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\role-navigation-session-pr-2831a-pability-derived-navigation-mobile-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\role-navigation-session-pr-2831a-pability-derived-navigation-mobile-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="session-projection navigation › system_administrator sees only its capability-derived navigation" classname="role-navigation.spec.ts" time="5.573">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\role-navigation-session-pr-64ec5-pability-derived-navigation-mobile-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\role-navigation-session-pr-64ec5-pability-derived-navigation-mobile-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [mobile-chromium] › role-navigation.spec.ts:47:5 › session-projection navigation › system_administrator sees only its capability-derived navigation 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('navigation', { name: '主导航' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByRole('navigation', { name: '主导航' })
+
+
+      61 |       await page.goto("/");
+      62 |       const navigation = page.getByRole("navigation", { name: "主导航" });
+    > 63 |       await expect(navigation).toBeVisible();
+         |                                ^
+      64 |       for (const label of scenario.visible) {
+      65 |         await expect(navigation.getByRole("link", { name: label })).toBeVisible();
+      66 |       }
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\apps\web\tests\browser\role-navigation.spec.ts:63:32
+
+    Error Context: ..\..\test-results\role-navigation-session-pr-64ec5-pability-derived-navigation-mobile-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\role-navigation-session-pr-64ec5-pability-derived-navigation-mobile-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\role-navigation-session-pr-64ec5-pability-derived-navigation-mobile-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="session-projection navigation › audit_risk_reader sees only its capability-derived navigation" classname="role-navigation.spec.ts" time="5.572">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\role-navigation-session-pr-47198-pability-derived-navigation-mobile-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\role-navigation-session-pr-47198-pability-derived-navigation-mobile-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [mobile-chromium] › role-navigation.spec.ts:47:5 › session-projection navigation › audit_risk_reader sees only its capability-derived navigation 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('navigation', { name: '主导航' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByRole('navigation', { name: '主导航' })
+
+
+      61 |       await page.goto("/");
+      62 |       const navigation = page.getByRole("navigation", { name: "主导航" });
+    > 63 |       await expect(navigation).toBeVisible();
+         |                                ^
+      64 |       for (const label of scenario.visible) {
+      65 |         await expect(navigation.getByRole("link", { name: label })).toBeVisible();
+      66 |       }
+        at C:\Users\Admin（无密码）\Documents\au_case\aus-finops-ai-copilot-greenfield\apps\web\tests\browser\role-navigation.spec.ts:63:32
+
+    Error Context: ..\..\test-results\role-navigation-session-pr-47198-pability-derived-navigation-mobile-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\role-navigation-session-pr-47198-pability-derived-navigation-mobile-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\role-navigation-session-pr-47198-pability-derived-navigation-mobile-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+</testsuites>

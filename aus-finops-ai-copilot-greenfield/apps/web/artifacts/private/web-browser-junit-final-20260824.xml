@@ -1,0 +1,58 @@
+<testsuites id="" name="" tests="24" failures="0" skipped="0" errors="0" time="11.723232">
+<testsuite name="accessibility-safety.spec.ts" timestamp="2026-08-24T01:04:14.603Z" hostname="desktop-chromium" tests="5" failures="0" skipped="0" time="14.047" errors="0">
+<testcase name="unauthenticated accessibility safety › /cases has no automatically detectable WCAG violations in its fail-closed state" classname="accessibility-safety.spec.ts" time="2.794">
+</testcase>
+<testcase name="unauthenticated accessibility safety › /reviews has no automatically detectable WCAG violations in its fail-closed state" classname="accessibility-safety.spec.ts" time="2.857">
+</testcase>
+<testcase name="unauthenticated accessibility safety › /knowledge has no automatically detectable WCAG violations in its fail-closed state" classname="accessibility-safety.spec.ts" time="2.825">
+</testcase>
+<testcase name="unauthenticated accessibility safety › /admin/official-sources has no automatically detectable WCAG violations in its fail-closed state" classname="accessibility-safety.spec.ts" time="2.832">
+</testcase>
+<testcase name="unauthenticated accessibility safety › /audit has no automatically detectable WCAG violations in its fail-closed state" classname="accessibility-safety.spec.ts" time="2.739">
+</testcase>
+</testsuite>
+<testsuite name="unauthenticated-safety.spec.ts" timestamp="2026-08-24T01:04:14.603Z" hostname="desktop-chromium" tests="7" failures="0" skipped="0" time="16.941" errors="0">
+<testcase name="unauthenticated browser safety › /cases fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="2.209">
+</testcase>
+<testcase name="unauthenticated browser safety › /reviews fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="2.278">
+</testcase>
+<testcase name="unauthenticated browser safety › /knowledge fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="2.335">
+</testcase>
+<testcase name="unauthenticated browser safety › /admin/official-sources fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="2.898">
+</testcase>
+<testcase name="unauthenticated browser safety › /audit fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="2.867">
+</testcase>
+<testcase name="unauthenticated browser safety › protected BFF reads and mutations authenticate before dispatch" classname="unauthenticated-safety.spec.ts" time="1.956">
+</testcase>
+<testcase name="unauthenticated browser safety › mobile layout has no horizontal overflow" classname="unauthenticated-safety.spec.ts" time="2.398">
+</testcase>
+</testsuite>
+<testsuite name="accessibility-safety.spec.ts" timestamp="2026-08-24T01:04:14.603Z" hostname="mobile-chromium" tests="5" failures="0" skipped="0" time="10.206" errors="0">
+<testcase name="unauthenticated accessibility safety › /cases has no automatically detectable WCAG violations in its fail-closed state" classname="accessibility-safety.spec.ts" time="2.023">
+</testcase>
+<testcase name="unauthenticated accessibility safety › /reviews has no automatically detectable WCAG violations in its fail-closed state" classname="accessibility-safety.spec.ts" time="2.062">
+</testcase>
+<testcase name="unauthenticated accessibility safety › /knowledge has no automatically detectable WCAG violations in its fail-closed state" classname="accessibility-safety.spec.ts" time="2.031">
+</testcase>
+<testcase name="unauthenticated accessibility safety › /admin/official-sources has no automatically detectable WCAG violations in its fail-closed state" classname="accessibility-safety.spec.ts" time="1.946">
+</testcase>
+<testcase name="unauthenticated accessibility safety › /audit has no automatically detectable WCAG violations in its fail-closed state" classname="accessibility-safety.spec.ts" time="2.144">
+</testcase>
+</testsuite>
+<testsuite name="unauthenticated-safety.spec.ts" timestamp="2026-08-24T01:04:14.603Z" hostname="mobile-chromium" tests="7" failures="0" skipped="0" time="7.772" errors="0">
+<testcase name="unauthenticated browser safety › /cases fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="1.086">
+</testcase>
+<testcase name="unauthenticated browser safety › /reviews fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="1.078">
+</testcase>
+<testcase name="unauthenticated browser safety › /knowledge fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="1.081">
+</testcase>
+<testcase name="unauthenticated browser safety › /admin/official-sources fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="1.4">
+</testcase>
+<testcase name="unauthenticated browser safety › /audit fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="1.497">
+</testcase>
+<testcase name="unauthenticated browser safety › protected BFF reads and mutations authenticate before dispatch" classname="unauthenticated-safety.spec.ts" time="0.136">
+</testcase>
+<testcase name="unauthenticated browser safety › mobile layout has no horizontal overflow" classname="unauthenticated-safety.spec.ts" time="1.494">
+</testcase>
+</testsuite>
+</testsuites>

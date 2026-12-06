@@ -1,0 +1,406 @@
+<testsuites id="" name="" tests="14" failures="0" skipped="0" errors="12" time="5.028707000000001">
+<testsuite name="unauthenticated-safety.spec.ts" timestamp="2026-08-22T12:59:25.290Z" hostname="desktop-chromium" tests="7" failures="0" skipped="0" time="1.109" errors="6">
+<testcase name="unauthenticated browser safety › /cases fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="0.002">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-99d72-sed-without-a-local-session-desktop-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-99d72-sed-without-a-local-session-desktop-chromium\trace.zip]]
+]]>
+</system-out>
+<error message="browserType.launch: Executable doesn&apos;t exist at C:\Users\Admin（无密码）\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe" type="Error">
+<![CDATA[  [desktop-chromium] › unauthenticated-safety.spec.ts:13:5 › unauthenticated browser safety › /cases fails closed without a local session 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Admin（无密码）\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\..\test-results\unauthenticated-safety-una-99d72-sed-without-a-local-session-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\unauthenticated-safety-una-99d72-sed-without-a-local-session-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\unauthenticated-safety-una-99d72-sed-without-a-local-session-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="unauthenticated browser safety › /reviews fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="0.001">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-216fd-sed-without-a-local-session-desktop-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-216fd-sed-without-a-local-session-desktop-chromium\trace.zip]]
+]]>
+</system-out>
+<error message="browserType.launch: Executable doesn&apos;t exist at C:\Users\Admin（无密码）\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe" type="Error">
+<![CDATA[  [desktop-chromium] › unauthenticated-safety.spec.ts:13:5 › unauthenticated browser safety › /reviews fails closed without a local session 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Admin（无密码）\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\..\test-results\unauthenticated-safety-una-216fd-sed-without-a-local-session-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\unauthenticated-safety-una-216fd-sed-without-a-local-session-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\unauthenticated-safety-una-216fd-sed-without-a-local-session-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="unauthenticated browser safety › /knowledge fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="0.001">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-bf590-sed-without-a-local-session-desktop-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-bf590-sed-without-a-local-session-desktop-chromium\trace.zip]]
+]]>
+</system-out>
+<error message="browserType.launch: Executable doesn&apos;t exist at C:\Users\Admin（无密码）\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe" type="Error">
+<![CDATA[  [desktop-chromium] › unauthenticated-safety.spec.ts:13:5 › unauthenticated browser safety › /knowledge fails closed without a local session 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Admin（无密码）\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\..\test-results\unauthenticated-safety-una-bf590-sed-without-a-local-session-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\unauthenticated-safety-una-bf590-sed-without-a-local-session-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\unauthenticated-safety-una-bf590-sed-without-a-local-session-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="unauthenticated browser safety › /admin/official-sources fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="0.001">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-ea10e-sed-without-a-local-session-desktop-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-ea10e-sed-without-a-local-session-desktop-chromium\trace.zip]]
+]]>
+</system-out>
+<error message="browserType.launch: Executable doesn&apos;t exist at C:\Users\Admin（无密码）\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe" type="Error">
+<![CDATA[  [desktop-chromium] › unauthenticated-safety.spec.ts:13:5 › unauthenticated browser safety › /admin/official-sources fails closed without a local session 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Admin（无密码）\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\..\test-results\unauthenticated-safety-una-ea10e-sed-without-a-local-session-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\unauthenticated-safety-una-ea10e-sed-without-a-local-session-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\unauthenticated-safety-una-ea10e-sed-without-a-local-session-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="unauthenticated browser safety › /audit fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="0.001">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-292f9-sed-without-a-local-session-desktop-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-292f9-sed-without-a-local-session-desktop-chromium\trace.zip]]
+]]>
+</system-out>
+<error message="browserType.launch: Executable doesn&apos;t exist at C:\Users\Admin（无密码）\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe" type="Error">
+<![CDATA[  [desktop-chromium] › unauthenticated-safety.spec.ts:13:5 › unauthenticated browser safety › /audit fails closed without a local session 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Admin（无密码）\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\..\test-results\unauthenticated-safety-una-292f9-sed-without-a-local-session-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\unauthenticated-safety-una-292f9-sed-without-a-local-session-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\unauthenticated-safety-una-292f9-sed-without-a-local-session-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="unauthenticated browser safety › protected BFF reads and mutations authenticate before dispatch" classname="unauthenticated-safety.spec.ts" time="1.101">
+</testcase>
+<testcase name="unauthenticated browser safety › mobile layout has no horizontal overflow" classname="unauthenticated-safety.spec.ts" time="0.002">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-889b5--has-no-horizontal-overflow-desktop-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-889b5--has-no-horizontal-overflow-desktop-chromium\trace.zip]]
+]]>
+</system-out>
+<error message="browserType.launch: Executable doesn&apos;t exist at C:\Users\Admin（无密码）\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe" type="Error">
+<![CDATA[  [desktop-chromium] › unauthenticated-safety.spec.ts:35:3 › unauthenticated browser safety › mobile layout has no horizontal overflow 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Admin（无密码）\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\..\test-results\unauthenticated-safety-una-889b5--has-no-horizontal-overflow-desktop-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\unauthenticated-safety-una-889b5--has-no-horizontal-overflow-desktop-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\unauthenticated-safety-una-889b5--has-no-horizontal-overflow-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="unauthenticated-safety.spec.ts" timestamp="2026-08-22T12:59:25.290Z" hostname="mobile-chromium" tests="7" failures="0" skipped="0" time="0.648" errors="6">
+<testcase name="unauthenticated browser safety › /cases fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="0.002">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-99d72-sed-without-a-local-session-mobile-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-99d72-sed-without-a-local-session-mobile-chromium\trace.zip]]
+]]>
+</system-out>
+<error message="browserType.launch: Executable doesn&apos;t exist at C:\Users\Admin（无密码）\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe" type="Error">
+<![CDATA[  [mobile-chromium] › unauthenticated-safety.spec.ts:13:5 › unauthenticated browser safety › /cases fails closed without a local session 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Admin（无密码）\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\..\test-results\unauthenticated-safety-una-99d72-sed-without-a-local-session-mobile-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\unauthenticated-safety-una-99d72-sed-without-a-local-session-mobile-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\unauthenticated-safety-una-99d72-sed-without-a-local-session-mobile-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="unauthenticated browser safety › /reviews fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="0.002">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-216fd-sed-without-a-local-session-mobile-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-216fd-sed-without-a-local-session-mobile-chromium\trace.zip]]
+]]>
+</system-out>
+<error message="browserType.launch: Executable doesn&apos;t exist at C:\Users\Admin（无密码）\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe" type="Error">
+<![CDATA[  [mobile-chromium] › unauthenticated-safety.spec.ts:13:5 › unauthenticated browser safety › /reviews fails closed without a local session 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Admin（无密码）\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\..\test-results\unauthenticated-safety-una-216fd-sed-without-a-local-session-mobile-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\unauthenticated-safety-una-216fd-sed-without-a-local-session-mobile-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\unauthenticated-safety-una-216fd-sed-without-a-local-session-mobile-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="unauthenticated browser safety › /knowledge fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="0.002">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-bf590-sed-without-a-local-session-mobile-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-bf590-sed-without-a-local-session-mobile-chromium\trace.zip]]
+]]>
+</system-out>
+<error message="browserType.launch: Executable doesn&apos;t exist at C:\Users\Admin（无密码）\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe" type="Error">
+<![CDATA[  [mobile-chromium] › unauthenticated-safety.spec.ts:13:5 › unauthenticated browser safety › /knowledge fails closed without a local session 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Admin（无密码）\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\..\test-results\unauthenticated-safety-una-bf590-sed-without-a-local-session-mobile-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\unauthenticated-safety-una-bf590-sed-without-a-local-session-mobile-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\unauthenticated-safety-una-bf590-sed-without-a-local-session-mobile-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="unauthenticated browser safety › /admin/official-sources fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="0.002">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-ea10e-sed-without-a-local-session-mobile-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-ea10e-sed-without-a-local-session-mobile-chromium\trace.zip]]
+]]>
+</system-out>
+<error message="browserType.launch: Executable doesn&apos;t exist at C:\Users\Admin（无密码）\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe" type="Error">
+<![CDATA[  [mobile-chromium] › unauthenticated-safety.spec.ts:13:5 › unauthenticated browser safety › /admin/official-sources fails closed without a local session 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Admin（无密码）\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\..\test-results\unauthenticated-safety-una-ea10e-sed-without-a-local-session-mobile-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\unauthenticated-safety-una-ea10e-sed-without-a-local-session-mobile-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\unauthenticated-safety-una-ea10e-sed-without-a-local-session-mobile-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="unauthenticated browser safety › /audit fails closed without a local session" classname="unauthenticated-safety.spec.ts" time="0.001">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-292f9-sed-without-a-local-session-mobile-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-292f9-sed-without-a-local-session-mobile-chromium\trace.zip]]
+]]>
+</system-out>
+<error message="browserType.launch: Executable doesn&apos;t exist at C:\Users\Admin（无密码）\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe" type="Error">
+<![CDATA[  [mobile-chromium] › unauthenticated-safety.spec.ts:13:5 › unauthenticated browser safety › /audit fails closed without a local session 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Admin（无密码）\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\..\test-results\unauthenticated-safety-una-292f9-sed-without-a-local-session-mobile-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\unauthenticated-safety-una-292f9-sed-without-a-local-session-mobile-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\unauthenticated-safety-una-292f9-sed-without-a-local-session-mobile-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="unauthenticated browser safety › protected BFF reads and mutations authenticate before dispatch" classname="unauthenticated-safety.spec.ts" time="0.638">
+</testcase>
+<testcase name="unauthenticated browser safety › mobile layout has no horizontal overflow" classname="unauthenticated-safety.spec.ts" time="0.001">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-889b5--has-no-horizontal-overflow-mobile-chromium\error-context.md]]
+
+[[ATTACHMENT|..\..\test-results\unauthenticated-safety-una-889b5--has-no-horizontal-overflow-mobile-chromium\trace.zip]]
+]]>
+</system-out>
+<error message="browserType.launch: Executable doesn&apos;t exist at C:\Users\Admin（无密码）\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe" type="Error">
+<![CDATA[  [mobile-chromium] › unauthenticated-safety.spec.ts:35:3 › unauthenticated browser safety › mobile layout has no horizontal overflow 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Admin（无密码）\AppData\Local\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\..\test-results\unauthenticated-safety-una-889b5--has-no-horizontal-overflow-mobile-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test-results\unauthenticated-safety-una-889b5--has-no-horizontal-overflow-mobile-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\..\test-results\unauthenticated-safety-una-889b5--has-no-horizontal-overflow-mobile-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+</testsuites>

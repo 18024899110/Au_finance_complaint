@@ -1,0 +1,58 @@
+<testsuites id="" name="" tests="24" failures="0" skipped="0" errors="0" time="17.518417000000003">
+<testsuite name="accessibility-safety.spec.ts" timestamp="2026-08-31T13:07:27.278Z" hostname="desktop-chromium" tests="5" failures="0" skipped="0" time="33.081" errors="0">
+<testcase name="unauthenticated accessibility safety › /cases has no automatically detectable WCAG violations on login redirect" classname="accessibility-safety.spec.ts" time="6.672">
+</testcase>
+<testcase name="unauthenticated accessibility safety › /reviews has no automatically detectable WCAG violations on login redirect" classname="accessibility-safety.spec.ts" time="6.654">
+</testcase>
+<testcase name="unauthenticated accessibility safety › /knowledge has no automatically detectable WCAG violations on login redirect" classname="accessibility-safety.spec.ts" time="6.544">
+</testcase>
+<testcase name="unauthenticated accessibility safety › /admin/official-sources has no automatically detectable WCAG violations on login redirect" classname="accessibility-safety.spec.ts" time="6.601">
+</testcase>
+<testcase name="unauthenticated accessibility safety › /audit has no automatically detectable WCAG violations on login redirect" classname="accessibility-safety.spec.ts" time="6.61">
+</testcase>
+</testsuite>
+<testsuite name="unauthenticated-safety.spec.ts" timestamp="2026-08-31T13:07:27.278Z" hostname="desktop-chromium" tests="7" failures="0" skipped="0" time="22.356" errors="0">
+<testcase name="unauthenticated browser safety › /cases redirects to login without a local session" classname="unauthenticated-safety.spec.ts" time="5.709">
+</testcase>
+<testcase name="unauthenticated browser safety › /reviews redirects to login without a local session" classname="unauthenticated-safety.spec.ts" time="5.695">
+</testcase>
+<testcase name="unauthenticated browser safety › /knowledge redirects to login without a local session" classname="unauthenticated-safety.spec.ts" time="5.732">
+</testcase>
+<testcase name="unauthenticated browser safety › /admin/official-sources redirects to login without a local session" classname="unauthenticated-safety.spec.ts" time="1.694">
+</testcase>
+<testcase name="unauthenticated browser safety › /audit redirects to login without a local session" classname="unauthenticated-safety.spec.ts" time="1.679">
+</testcase>
+<testcase name="unauthenticated browser safety › protected BFF reads and mutations authenticate before dispatch" classname="unauthenticated-safety.spec.ts" time="0.268">
+</testcase>
+<testcase name="unauthenticated browser safety › mobile layout has no horizontal overflow" classname="unauthenticated-safety.spec.ts" time="1.579">
+</testcase>
+</testsuite>
+<testsuite name="accessibility-safety.spec.ts" timestamp="2026-08-31T13:07:27.278Z" hostname="mobile-chromium" tests="5" failures="0" skipped="0" time="13.294" errors="0">
+<testcase name="unauthenticated accessibility safety › /cases has no automatically detectable WCAG violations on login redirect" classname="accessibility-safety.spec.ts" time="2.755">
+</testcase>
+<testcase name="unauthenticated accessibility safety › /reviews has no automatically detectable WCAG violations on login redirect" classname="accessibility-safety.spec.ts" time="2.809">
+</testcase>
+<testcase name="unauthenticated accessibility safety › /knowledge has no automatically detectable WCAG violations on login redirect" classname="accessibility-safety.spec.ts" time="2.569">
+</testcase>
+<testcase name="unauthenticated accessibility safety › /admin/official-sources has no automatically detectable WCAG violations on login redirect" classname="accessibility-safety.spec.ts" time="2.555">
+</testcase>
+<testcase name="unauthenticated accessibility safety › /audit has no automatically detectable WCAG violations on login redirect" classname="accessibility-safety.spec.ts" time="2.606">
+</testcase>
+</testsuite>
+<testsuite name="unauthenticated-safety.spec.ts" timestamp="2026-08-31T13:07:27.278Z" hostname="mobile-chromium" tests="7" failures="0" skipped="0" time="11.059" errors="0">
+<testcase name="unauthenticated browser safety › /cases redirects to login without a local session" classname="unauthenticated-safety.spec.ts" time="1.796">
+</testcase>
+<testcase name="unauthenticated browser safety › /reviews redirects to login without a local session" classname="unauthenticated-safety.spec.ts" time="2.143">
+</testcase>
+<testcase name="unauthenticated browser safety › /knowledge redirects to login without a local session" classname="unauthenticated-safety.spec.ts" time="2.307">
+</testcase>
+<testcase name="unauthenticated browser safety › /admin/official-sources redirects to login without a local session" classname="unauthenticated-safety.spec.ts" time="1.444">
+</testcase>
+<testcase name="unauthenticated browser safety › /audit redirects to login without a local session" classname="unauthenticated-safety.spec.ts" time="1.349">
+</testcase>
+<testcase name="unauthenticated browser safety › protected BFF reads and mutations authenticate before dispatch" classname="unauthenticated-safety.spec.ts" time="0.642">
+</testcase>
+<testcase name="unauthenticated browser safety › mobile layout has no horizontal overflow" classname="unauthenticated-safety.spec.ts" time="1.378">
+</testcase>
+</testsuite>
+</testsuites>
