@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest-basetemp-*/
+.test-tmp*/
+.mypy_cache/
+.ruff_cache/
+.docker-sandbox/
+*.egg-info/
+.coverage
+htmlcov/
+.env
+node_modules/
+.next*/
+dist/
+coverage/
+# Private artifacts stay local except the published evaluation and test reports.
+artifacts/private/*
+!artifacts/private/*.json
+!artifacts/private/*.xml
+!artifacts/private/*.md
+artifacts/private/local_*.json

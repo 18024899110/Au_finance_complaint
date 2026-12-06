@@ -1,0 +1,17 @@
+{
+  "schema_version": "1",
+  "seed": 20260729,
+  "candidate_space": {
+    "outbox_batch_size": [5, 10, 20],
+    "dispatcher_lease_seconds": [15, 30, 60],
+    "run_lease_seconds": [30, 60, 90],
+    "heartbeat_seconds": [5, 10, 15],
+    "watchdog_scan_seconds": [5, 10, 30],
+    "sse_poll_milliseconds": [100, 250, 500],
+    "sse_keepalive_seconds": [10, 15, 30],
+    "max_transient_retries": [2, 3, 4],
+    "retry_backoff_base_seconds": [1, 2, 5],
+    "retry_backoff_cap_seconds": [30, 60, 120],
+    "max_message_bytes": [16384, 32768, 65536]
+  }
+}

@@ -1,0 +1,1 @@
+"""Shared experiment protocol tests."""

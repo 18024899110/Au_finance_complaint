@@ -1,0 +1,11 @@
+services:
+  # The export request path needs only the API, PostgreSQL, and Redis.  Keep unrelated
+  # infrastructure out of this acceptance environment without altering normal Compose.
+  application-minio:
+    profiles: ["e2e-excluded"]
+  milvus-etcd:
+    profiles: ["e2e-excluded"]
+  milvus-minio:
+    profiles: ["e2e-excluded"]
+  milvus:
+    profiles: ["e2e-excluded"]

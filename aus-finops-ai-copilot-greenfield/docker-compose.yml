@@ -1,0 +1,373 @@
+name: aus-finops-ai-copilot-greenfield
+
+x-worker-common: &worker-common
+  image: aus-finops-ai-copilot-greenfield-worker
+  build:
+    context: .
+    dockerfile: apps/worker/Dockerfile
+  environment:
+    DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+    REDIS_URL: redis://redis:6379/0
+    OFFICIAL_SYNC_ETAG_FERNET_KEY: ${OFFICIAL_SYNC_ETAG_FERNET_KEY:?set OFFICIAL_SYNC_ETAG_FERNET_KEY in local .env}
+    OFFICIAL_SYNC_ETAG_KEY_REF: ${OFFICIAL_SYNC_ETAG_KEY_REF:?set OFFICIAL_SYNC_ETAG_KEY_REF in local .env}
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+  networks: [application-network]
+  profiles: ["runtime"]
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    profiles: ["api"]
+    environment:
+      APP_ENV: development
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in local .env}
+      DEVELOPMENT_ACCOUNT_AUTH_ENABLED: ${DEVELOPMENT_ACCOUNT_AUTH_ENABLED:-false}
+      DEVELOPMENT_AUTH_PEPPER: ${DEVELOPMENT_AUTH_PEPPER:-}
+      DEVELOPMENT_SESSION_IDLE_SECONDS: ${DEVELOPMENT_SESSION_IDLE_SECONDS:-43200}
+      DEVELOPMENT_SESSION_ABSOLUTE_SECONDS: ${DEVELOPMENT_SESSION_ABSOLUTE_SECONDS:-2592000}
+      DEVELOPMENT_INVITATION_LIFETIME_SECONDS: ${DEVELOPMENT_INVITATION_LIFETIME_SECONDS:-604800}
+      DEVELOPMENT_INVITATION_MAX_USES: ${DEVELOPMENT_INVITATION_MAX_USES:-1}
+      DEVELOPMENT_LOGIN_MAX_FAILURES: ${DEVELOPMENT_LOGIN_MAX_FAILURES:-5}
+      DEVELOPMENT_LOGIN_LOCK_SECONDS: ${DEVELOPMENT_LOGIN_LOCK_SECONDS:-900}
+      WEB_SESSION_ABSOLUTE_SECONDS: ${WEB_SESSION_ABSOLUTE_SECONDS:-2592000}
+      REDIS_URL: redis://redis:6379/0
+      APPLICATION_S3_ENDPOINT_URL: http://application-minio:9000
+      APPLICATION_S3_BUCKET: ${APPLICATION_S3_BUCKET:-case-attachments}
+      APPLICATION_S3_ACCESS_KEY_ID: ${APPLICATION_S3_ACCESS_KEY_ID:-}
+      APPLICATION_S3_SECRET_ACCESS_KEY: ${APPLICATION_S3_SECRET_ACCESS_KEY:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks: [application-network]
+    ports:
+      - "127.0.0.1:${API_HOST_PORT:-8001}:8000"
+    healthcheck:
+      test:
+        ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  postgres:
+    image: postgres:16.8-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in local .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in local .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in local .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [application-network]
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--save", "60", "1", "--loglevel", "warning"]
+    volumes:
+      - redis_data:/data
+    ports:
+      - "127.0.0.1:${REDIS_HOST_PORT:-6380}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    networks: [application-network]
+
+  outbox-dispatcher:
+    <<: *worker-common
+    command: ["python", "-m", "apps.worker.worker.processes", "outbox-dispatcher"]
+
+  run-watchdog:
+    <<: *worker-common
+    command: ["python", "-m", "apps.worker.worker.processes", "run-watchdog"]
+
+  agent-interactive-worker:
+    <<: *worker-common
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      REDIS_URL: redis://redis:6379/0
+      CHECKPOINTER_WORKER_DATABASE_URL: ${CHECKPOINTER_WORKER_DATABASE_URL:?set CHECKPOINTER_WORKER_DATABASE_URL in local .env}
+    command: ["python", "-m", "apps.worker.worker.processes", "agent-interactive", "--queue", "agent_interactive"]
+
+  agent-background-worker:
+    <<: *worker-common
+    command: ["python", "-m", "apps.worker.worker.processes", "agent-background", "--queue", "agent_background"]
+
+  attachment-processing-worker:
+    <<: *worker-common
+    profiles: ["attachment-processing"]
+    user: "10001:10001"
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=128m
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      REDIS_URL: redis://redis:6379/0
+      ATTACHMENT_PROCESSING_WORKER_ID: ${ATTACHMENT_PROCESSING_WORKER_ID:-attachment-processing-worker}
+      ATTACHMENT_PROCESSING_S3_ENDPOINT_URL: http://application-minio:9000
+      ATTACHMENT_PROCESSING_S3_BUCKET: ${APPLICATION_S3_BUCKET:-case-attachments}
+      ATTACHMENT_PROCESSING_S3_ACCESS_KEY_ID: ${ATTACHMENT_PROCESSING_S3_ACCESS_KEY_ID:-}
+      ATTACHMENT_PROCESSING_S3_SECRET_ACCESS_KEY: ${ATTACHMENT_PROCESSING_S3_SECRET_ACCESS_KEY:-}
+      ATTACHMENT_PROCESSING_WORK_ROOT: /work
+      ATTACHMENT_PROCESSING_CLAMAV_HOST: clamav
+      ATTACHMENT_PROCESSING_CLAMAV_PORT: "3310"
+      ATTACHMENT_PROCESSING_SANITIZER_BASE_URL: http://document-sanitizer:8080
+      ATTACHMENT_PROCESSING_OCR_BASE_URL: http://document-sanitizer:8080
+    command: ["python", "-m", "apps.worker.worker.processes", "attachment-processing"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      application-minio:
+        condition: service_healthy
+      clamav:
+        condition: service_healthy
+      document-sanitizer:
+        condition: service_healthy
+    volumes:
+      - document_sanitizer_work:/work
+    networks: [application-network, document-processing]
+
+  milvus-worker:
+    <<: *worker-common
+    profiles: ["milvus-worker"]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      REDIS_URL: redis://redis:6379/0
+      MILVUS_WORKER_ID: ${MILVUS_WORKER_ID:-milvus-worker}
+      MILVUS_URI: http://milvus:19530
+      MILVUS_WORKER_TOKEN: ${MILVUS_WORKER_TOKEN:-}
+    command: ["python", "-m", "apps.worker.worker.processes", "milvus-worker"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      milvus:
+        condition: service_healthy
+    networks: [application-network, milvus-internal]
+
+  reranker-evaluation:
+    build:
+      context: .
+      dockerfile: services/reranker-evaluation/Dockerfile
+    profiles: ["reranker-evaluation"]
+    gpus: all
+    # The evaluation runner needs only Milvus and the configured embedding endpoint.
+    # It is isolated from the application network and never receives application credentials.
+    networks: [milvus-host]
+    environment:
+      MILVUS_URI: ${MILVUS_EVALUATION_URI:-http://milvus:19530}
+      MILVUS_EVALUATION_ADMIN_TOKEN: ${MILVUS_EVALUATION_ADMIN_TOKEN:-}
+      MILVUS_RETRIEVAL_TOKEN: ${MILVUS_RETRIEVAL_TOKEN:-}
+      DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY:-}
+      DASHSCOPE_BASE_URL: ${DASHSCOPE_BASE_URL:-}
+      DASHSCOPE_EMBEDDING_MODEL: ${DASHSCOPE_EMBEDDING_MODEL:-text-embedding-v4}
+      DASHSCOPE_EMBEDDING_DIMENSION: ${DASHSCOPE_EMBEDDING_DIMENSION:-1024}
+      RERANKER_MODEL_ID: ${RERANKER_MODEL_ID:-}
+      RERANKER_MODEL_PATH: ${RERANKER_MODEL_PATH:-}
+      RERANKER_DEVICE: ${RERANKER_DEVICE:-cuda}
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=128m
+    depends_on:
+      milvus:
+        condition: service_healthy
+
+  application-minio:
+    image: minio/minio:RELEASE.2025-02-18T16-25-55Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?set MINIO_ROOT_USER in local .env}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?set MINIO_ROOT_PASSWORD in local .env}
+    volumes:
+      - application_minio_data:/data
+    ports:
+      - "127.0.0.1:${APPLICATION_MINIO_HOST_PORT:-9010}:9000"
+      - "127.0.0.1:${APPLICATION_MINIO_CONSOLE_HOST_PORT:-9011}:9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [application-network]
+
+  application-minio-bootstrap:
+    image: minio/minio:RELEASE.2025-02-18T16-25-55Z
+    profiles: ["bootstrap"]
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        test -n "$$APPLICATION_S3_ACCESS_KEY_ID"
+        test -n "$$APPLICATION_S3_SECRET_ACCESS_KEY"
+        test -n "$$ATTACHMENT_PROCESSING_S3_ACCESS_KEY_ID"
+        test -n "$$ATTACHMENT_PROCESSING_S3_SECRET_ACCESS_KEY"
+        mc alias set application http://application-minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD"
+        mc mb --ignore-existing application/"$$APPLICATION_S3_BUCKET"
+        mc admin user add application "$$APPLICATION_S3_ACCESS_KEY_ID" "$$APPLICATION_S3_SECRET_ACCESS_KEY"
+        mc admin user add application "$$ATTACHMENT_PROCESSING_S3_ACCESS_KEY_ID" "$$ATTACHMENT_PROCESSING_S3_SECRET_ACCESS_KEY"
+        mc admin policy info application attachment-object-access >/dev/null 2>&1 || mc admin policy create application attachment-object-access /policies/attachment-object-access.json
+        mc admin policy info application attachment-processing-worker-access >/dev/null 2>&1 || mc admin policy create application attachment-processing-worker-access /policies/attachment-processing-worker-access.json
+        mc admin policy attach application attachment-object-access --user "$$APPLICATION_S3_ACCESS_KEY_ID"
+        mc admin policy attach application attachment-processing-worker-access --user "$$ATTACHMENT_PROCESSING_S3_ACCESS_KEY_ID"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?set MINIO_ROOT_USER in local .env}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?set MINIO_ROOT_PASSWORD in local .env}
+      APPLICATION_S3_BUCKET: ${APPLICATION_S3_BUCKET:-case-attachments}
+      APPLICATION_S3_ACCESS_KEY_ID: ${APPLICATION_S3_ACCESS_KEY_ID:-}
+      APPLICATION_S3_SECRET_ACCESS_KEY: ${APPLICATION_S3_SECRET_ACCESS_KEY:-}
+      ATTACHMENT_PROCESSING_S3_ACCESS_KEY_ID: ${ATTACHMENT_PROCESSING_S3_ACCESS_KEY_ID:-}
+      ATTACHMENT_PROCESSING_S3_SECRET_ACCESS_KEY: ${ATTACHMENT_PROCESSING_S3_SECRET_ACCESS_KEY:-}
+    volumes:
+      - ./services/application-minio/policies:/policies:ro
+    depends_on:
+      application-minio:
+        condition: service_healthy
+    networks: [application-network]
+
+  document-sanitizer-work-init:
+    image: python:3.12.13-slim
+    profiles: ["file-safety"]
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - >-
+        mkdir -p /work/inbox /work/outbox /work/jobs /work/.cache /work/.config &&
+        chown -R 10001:10001 /work &&
+        chmod 0700 /work /work/inbox /work/outbox /work/jobs
+    volumes:
+      - document_sanitizer_work:/work
+    networks: [document-processing]
+
+  clamav:
+    image: clamav/clamav:1.4
+    profiles: ["file-safety"]
+    volumes:
+      - clamav_database:/var/lib/clamav
+    mem_limit: 1g
+    cpus: "1.0"
+    networks: [document-processing]
+
+  document-sanitizer:
+    build:
+      context: .
+      dockerfile: services/document-sanitizer/Dockerfile
+    profiles: ["file-safety"]
+    user: "10001:10001"
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=128m
+    volumes:
+      - document_sanitizer_work:/work
+    depends_on:
+      document-sanitizer-work-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    mem_limit: 1g
+    cpus: "1.0"
+    networks: [document-processing]
+
+  milvus-etcd:
+    image: quay.io/coreos/etcd:v3.5.18
+    command: etcd -advertise-client-urls=http://127.0.0.1:2379 -listen-client-urls http://0.0.0.0:2379 --data-dir /etcd
+    volumes:
+      - milvus_etcd_data:/etcd
+    healthcheck:
+      test: ["CMD", "etcdctl", "endpoint", "health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [milvus-internal]
+
+  milvus-minio:
+    image: minio/minio:RELEASE.2025-02-18T16-25-55Z
+    command: minio server /milvus-data
+    environment:
+      MINIO_ROOT_USER: milvus-internal
+      MINIO_ROOT_PASSWORD: ${MILVUS_ROOT_PASSWORD:?set MILVUS_ROOT_PASSWORD in local .env}
+    volumes:
+      - milvus_minio_data:/milvus-data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [milvus-internal]
+
+  milvus:
+    image: milvusdb/milvus:v2.5.5
+    command: ["milvus", "run", "standalone"]
+    environment:
+      ETCD_ENDPOINTS: milvus-etcd:2379
+      MINIO_ADDRESS: milvus-minio:9000
+      MINIO_ACCESS_KEY_ID: milvus-internal
+      MINIO_SECRET_ACCESS_KEY: ${MILVUS_ROOT_PASSWORD:?set MILVUS_ROOT_PASSWORD in local .env}
+      COMMON_SECURITY_AUTHORIZATIONENABLED: "true"
+      COMMON_SECURITY_DEFAULTROOTPASSWORD: ${MILVUS_ROOT_PASSWORD:?set MILVUS_ROOT_PASSWORD in local .env}
+    depends_on:
+      milvus-etcd:
+        condition: service_healthy
+      milvus-minio:
+        condition: service_healthy
+    volumes:
+      - milvus_data:/var/lib/milvus
+    ports:
+      - "127.0.0.1:${MILVUS_HOST_PORT:-19531}:19530"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+    networks: [milvus-internal, milvus-host]
+
+networks:
+  application-network:
+    driver: bridge
+  milvus-internal:
+    driver: bridge
+    internal: true
+  milvus-host:
+    driver: bridge
+  document-processing:
+    driver: bridge
+    internal: true
+
+volumes:
+  postgres_data:
+  redis_data:
+  application_minio_data:
+  milvus_etcd_data:
+  milvus_minio_data:
+  milvus_data:
+  clamav_database:
+  document_sanitizer_work:

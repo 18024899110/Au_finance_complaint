@@ -1,0 +1,17 @@
+.env
+.git
+.venv
+.pytest_cache
+.mypy_cache
+.ruff_cache
+__pycache__
+*.py[cod]
+node_modules
+artifacts/private
+.next
+**/.next
+.test-tmp*
+.pytest-basetemp*
+test-results
+coverage
+htmlcov
