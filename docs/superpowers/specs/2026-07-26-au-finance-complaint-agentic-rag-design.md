@@ -29,13 +29,33 @@
 | System Administrator | 管理租户配置、模型与资源策略、系统级 Kill Switch；无默认业务数据读取权 |
 | Audit / Risk Reader | 按授权只读查看执行记录、证据链、审批和导出历史 |
 
+#### Reviewer 任务分配
+
+Review Task 保存当前 `assigned_to`，它与完成动作的 `reviewer_id` 分离。进入人工审核时，系统只从同租户、active membership、具有 Compliance Reviewer 角色且标记为可接单的人员中，按当前待办数最少、稳定确定性平局规则自动分配。没有候选人员时，任务保持未分配；可接单 Reviewer 可以通过原子条件领取未分配任务，避免并发重复领取。
+
+Reviewer 变为不可接单后不再接收新任务；已分配、未处理任务保留原责任人，由拥有身份管理权限的管理员手动处理。任务分配、领取、重分配和可接单状态变化必须写入审计记录。System Administrator 管理这些身份和分配元数据不授予 Case 正文读取权。
+
 角色不是线性等级。一个用户可以拥有多个角色或独立权限，但资源 scope 和职责分离规则仍必须逐次校验。同一用户即使同时拥有两个角色，也不能完成同一对象的两步四眼审批。
+
+#### 身份、登录与账户治理
+
+未认证访问者首先看到登录页，而不是 Case 工作台。用户可选择登录或注册；登录成功后，服务端根据当前有效身份、Tenant membership、角色、独立权限和资源授权建立受控会话，前端不持有可读的业务访问 token。
+
+第一版开发环境提供受控本地账户认证，未来生产环境必须由企业 OIDC/SAML 身份提供方替换或联邦，不能把开发认证开关或本地 JWT 签发器带入 staging/production。开发环境的正常登录不再要求用户通过脚本取得固定最长 15 分钟的 token；原 `LOCAL_TOKEN_*` bridge 仅作为待退役的开发迁移能力，不能作为正常登录路径、万能身份或生产认证。受控会话在明确退出、账户/成员资格停用、凭据变更或环境会话策略失效时立即终止；具体 idle/absolute session lifetime 是版本化开发安全配置，不以 15 分钟硬编码，也不得在生产环境放宽。
+
+用户注册必须使用由同 Tenant 的 System Administrator 生成的受控 Tenant 邀请码，不能使用永久共享的明文 tenant code。邀请码只显示一次；数据库只保存带独立 salt/pepper 的验证值和不可逆 fingerprint，并记录 Tenant、可用次数、到期时间、撤销状态、创建/使用审计和最小显示标签。注册接口不得通过返回信息泄露 Tenant 是否存在。成功注册仅创建 `case_handler` membership；邀请码不能携带或隐式授予其他角色、独立权限或 Case 资源授权。
+
+System Administrator 是账户与 Tenant 身份治理角色，不是可绕过全部边界的“超级用户”。它可在授权 Tenant 内查询用户和成员资格、创建受控邀请、创建待激活账户、编辑非安全 profile 元数据、发起停用/恢复和权限变更请求；所有动作记录不可变审计。用户与 membership 不做物理删除，以停用/撤销保留审计和历史引用。System Administrator 不因这些能力获得 Case 正文、附件、Evidence、Draft 或政策正文读取权。
+
+普通 `case_handler` 可申请一个或多个额外角色。申请对象固定为目标 membership、当前版本、目标角色集合和理由；提出申请前后的有效角色保持不变。角色、独立权限和资源授权的授予、撤销、恢复仍由两名不同自然人 System Administrator 四眼确认，申请人、发起人和已作出同一请求决定的人均不能完成另一决定。紧急安全停用可由单个有权管理员执行，但恢复和任何授权提升必须重新走完整审批链。Agent、Worker、Service Account 和 bootstrap 脚本均不能审批。
+
+新 Tenant 尚无第二名管理员时，首个 System Administrator 只能经受控部署/开通 bootstrap 创建，并写入不可变 bootstrap 审计事件；普通登录、注册和管理 UI 不提供该绕过入口。一个全球用户身份可以拥有多个 Tenant membership；登录后必须选择一个已授权 Tenant，每个请求和会话只激活一个可信 Tenant scope。
 
 额外高敏或运营权限不新增宽泛角色：
 
 - `case.assign`、`case.reassign`、`case.escalate` 可授予指定高级 Case Handler；
 - `records.legal_hold.issue/release` 可授予指定 Compliance Reviewer；
-- 高敏角色和权限的授予/撤销由两名不同 System Administrator 四眼确认；
+- 第一版所有角色、独立权限和资源授权的授予/撤销均由两名不同 System Administrator 四眼确认；审批请求必须显式设置到期时间，最长有效期为 24 小时；
 - System Administrator 不因管理用户或配置而获得 Case 正文读取权。
 
 ### 1.2 核心业务问题
@@ -148,7 +168,7 @@ flowchart TB
     IAW["Interactive Agent Workers"]
     BAW["Background Agent Workers"]
     ING["Ingestion Workers"]
-    IDX["Search Index Workers"]
+    IDX["Milvus Workers"]
     GRAPH["LangGraph Agent Runtime"]
     SUP["Supervisor Agent"]
     FACT["Case Facts Agent"]
@@ -220,7 +240,8 @@ flowchart TB
 - Tool Gateway：鉴权、参数注入、预算、审计和适配器层；
 - Reranker：相关性排序模型；
 - Retrieval Service：检索 scope、Milvus 查询、PostgreSQL 最终验证和 Retrieval Bundle；
-- Search Index Worker：根据 PostgreSQL 索引任务写入、删除、对账或重建 Milvus 检索副本；
+- Milvus Worker：本项目中根据 PostgreSQL 索引任务写入、删除、对账或重建 Milvus
+  检索副本的 Worker；它不是 Milvus Server；
 - Checkpointer：保存和恢复 LangGraph 状态；
 - Celery Worker：执行任务的进程；
 - PostgreSQL / Redis / 对象存储：基础设施。
@@ -755,8 +776,9 @@ Source、Item、Relation、Citation 和状态始终以 PostgreSQL 领域记录�
 | 字段 | 说明 |
 |---|---|
 | `source_id` | 主键 |
-| `tenant_id` | 租户隔离 |
-| `case_id` | Case 事实来源时必填；全局政策可为空并用 scope 表达 |
+| `scope_kind` | `tenant` 或 `platform`；决定来源及其权威派生记录的归属边界 |
+| `tenant_id` | 当且仅当 `scope_kind=tenant` 时必填；`platform` 时必须为 NULL，不能创建伪租户 |
+| `case_id` | Case 事实来源时必填，且只能使用 `scope_kind=tenant`；平台官方政策必须为空 |
 | `source_kind` | case_field / attachment / human_attestation / internal_policy / official_regulator / future_structured_system |
 | `source_role` | customer / case_handler / case_field / attachment / structured_system / internal_policy / official_regulator |
 | `source_version_id` | 文件或政策的不可变版本 |
@@ -768,6 +790,15 @@ Source、Item、Relation、Citation 和状态始终以 PostgreSQL 领域记录�
 | `created_at` | 创建时间 |
 
 `source_role` 由服务端根据认证身份和来源类型推导，普通 Agent 或用户不能任意改写。
+
+官方来源、官方快照以及其权威来源版本、页、Parent/Child Chunk、Chunk relation、索引
+manifest、`search_index_jobs`、Strong 回读/对账记录和对应 Outbox Event 属于
+`scope_kind=platform` 的平台全局知识域。它们不归属任何客户租户，也不得通过技术或客户
+伪租户实现。只有官方资料可以使用此域；Case 附件、Case 字段、租户内部政策和租户经验
+仍必须为 `scope_kind=tenant`，并继续使用非空 `tenant_id`。平台域不自行授予检索范围：
+官方资料只能在 Tool Gateway 注入的可信 Case scope 下，并由已批准 Official Authority
+Scope 的精确 `source_id`、authority/jurisdiction、版本、有效期、审批/激活状态及
+PostgreSQL 最终核验共同放行。
 
 #### `evidence_items`
 
@@ -983,6 +1014,26 @@ Case 附件、租户政策和官方资料都必须经过：
 
 确定性恶意内容硬拒绝。仅仅“疑似指令性内容”不能简单删除业务证据，应隔离、标注，并由独立 Reviewer 决定是否可在受限环境中作为资料使用。
 
+### 8.3.1 OCR 页级质量记录
+
+每个净化后 PDF 页面只能保存一条不可变 OCR 页级质量记录。该记录至少包含：
+
+- `page_number`；
+- `quality`：`normal` 或 `low_confidence_ocr`；
+- 可选内部汇总 `score`，仅用于诊断和评测，不是业务事实真值或真实性概率；
+- OCR engine/version；
+- preprocessing/config version；
+- 处理时间或对应的处理 manifest 引用。
+
+系统不持久化逐词、逐块或表格单元格级 OCR confidence。`CanonicalPage` 仍保存净化 PDF
+页码、文本结构、标题/段落/表格/单元格 locator 及来源哈希，但不保存带独立 confidence 的
+OCR block。每个 Child/Parent Chunk 从其来源页继承 `extraction_quality`。
+
+`low_confidence_ocr` 页内容仍可检索、作为线索并向人工显示风险；它不能单独验证高重要性
+事实，且 OCR `score` 不能被当作事实真实性概率。附件进入 `ready_with_warning` 时，前端和
+审计必须明确展示该 OCR 风险。页级质量分类、OCR 阈值和预处理配置仍必须通过 Plan 01 统一
+实验协议与 Plan 03 Document/OCR Gold Set 决定；未获批准时相关就绪门禁保持关闭。
+
 ### 8.4 知识库来源
 
 #### 租户内部政策
@@ -996,14 +1047,45 @@ Case 附件、租户政策和官方资料都必须经过：
 - 只有 approved + effective 的版本可检索；
 - 严格 tenant 隔离。
 
+政策版本的人工审批状态与技术激活状态分开保存。Compliance Reviewer 审批完成后立即
+写入不可变 `approval_status=approved` 及审批审计；此时新版本可以仍是
+`activation_status=pending_index`，不能检索。只有该版本的全部权威 Chunk 完成 staged
+索引、Strong 回读和来源级对账后，领域服务才原子切换当前版本并置为
+`activation_status=active`。旧活动版本在切换前继续服务；索引失败不撤销或伪造人工
+审批记录，但新版本保持不可检索并显示明确激活失败/待处理状态。
+
+升级前旧系统中的 `policy`、`product_terms`、`manual` 等知识库文档不继承可信、批准或
+可检索状态，统一迁移为 `legacy_reference/quarantined`，不自动重新处理、不进入 Milvus。
+Knowledge Manager 必须显式发起重新处理；资料完整经过新文件安全流水线、来源版本化和
+不同 Compliance Reviewer 审批后，才可成为 `approved + effective` 的活动政策版本。
+
 #### 官方监管资料
 
 - 由系统后台按白名单来源定时抓取；
+- 第一版提供受控的白名单管理界面，由 System Administrator 管理允许的 HTTPS 域名、
+  路径前缀、每个来源的精确首次抓取 `entrypoint_url` 和同步配置，但该权限不授予政策正文
+  或 Case 正文读取权。后台 Provider 只能从该 URL 开始抓取，不能从 origin 或路径前缀
+  猜测目录、网页、RSS 或 sitemap；
+- 新增、修改或重新启用白名单来源必须由两名不同自然人身份的 System Administrator
+  完成四眼审批；同一用户不能完成两步，Service Account 不能审批；
+- 单个有权限的 System Administrator 可以立即暂停来源；恢复仍需两名不同管理员审批；
 - 保存不可变快照和版本差异；
+- 同步结果与当前快照内容哈希完全相同时只记录同步收据，不创建新的内容版本；
+- 第一版只要官方正文发生变化，就必须由一名有权限的 Compliance Reviewer 人工批准后
+  才能成为可检索快照；自动批准保留版本化策略接口，但默认禁用；
 - 运行时 Agent 不直接浏览实时网页；
-- 小范围低风险变更可按规则自动批准；
+- 未来只有在变化分类、风险阈值、安全回归和业务 UAT 形成版本化证据后，才可启用
+  小范围低风险变更自动批准；
 - 大幅、异常或可疑变更进入人工审核；
-- 作为共享 global corpus，但访问仍通过 Policy Provider。
+- 作为 `scope_kind=platform` 的共享 global corpus；官方来源、快照及其权威索引工作不归属
+  任何客户租户，也不使用伪租户，访问仍通过 Policy Provider 和 Official Authority Scope。
+
+官方资料的检索范围另由全局、版本化的 Official Authority Scope 配置决定。每个
+`product_area + jurisdiction` 映射到一个精确 `source_id` 集合；Policy Provider 只可检索
+这些来源各自 `current`、`approved + active` 的快照版本。Knowledge Manager 提议范围版本，
+不同自然人身份的 Compliance Reviewer 审核批准；配置本身不包含政策正文，也不授予 Case
+读取权。未找到已激活范围配置时，官方资料检索必须返回显式 policy gap，不能扩大到同
+jurisdiction 的全部 authority 或历史 snapshot。
 
 ---
 
@@ -1030,13 +1112,19 @@ Evidence/Policy Evidence，可按需检索脱敏经验。Compliance 不自由搜
 
 `case_attachment_chunks`、`tenant_policy_chunks` 和 `tenant_experience_chunks` 使用
 `tenant_id` Partition Key；当前 Case 检索还必须强制 `case_id`。官方政策是受控共享
-Collection，不使用租户 Partition Key，但必须强制 authority、jurisdiction、批准状态、
-版本和有效日期。Partition Key 是隔离加强和查询优化，不是权限真相；Tool Gateway、
+Collection，不使用租户 Partition Key，但必须强制来自已激活 Official Authority Scope 的
+`source_id/authority`、jurisdiction、当前 approved + active snapshot 版本和有效日期。
+Partition Key 是隔离加强和查询优化，不是权限真相；Tool Gateway、
 Retrieval Service 和 PostgreSQL 最终验证共同执行授权。
 
 Agent 不能通过 query 文本提交或扩大 `tenant_id`、`case_id`、状态或任意过滤表达式。
 Tenant Experience 还必须排除 suspended、withdrawn、expired、excluded 和 superseded
 版本。四个检索域不得混成通用 Collection，也不能退回旧 `historical_case` 通用文档检索。
+
+旧 `POST /retrieval/search` 通用前端接口退出活动路径并返回 `410 Gone`。正式运行时检索
+只能由领域化检索服务接收 Tool Gateway 注入的可信 scope；普通前端不能直接选择
+Collection、tenant、Case、状态过滤或 Top-K。授权员工通过 Case Q&A、Evidence 和政策
+查看界面使用受控结果。检索评测使用独立内部命令/服务身份，不复用公共业务接口。
 
 ### 9.2 Parent-Child 切分
 
@@ -1063,7 +1151,7 @@ Parent-Child 的含义：
 - 表单字段；
 - 邮件头和线程；
 - 页码；
-- OCR 区块与置信度；
+- 页级 OCR 质量分类与可选诊断 score；
 - 政策的生效日期和版本。
 
 Overlap 只在同一逻辑边界内使用，禁止跨章节把不相关内容粘连。Child/Parent token
@@ -1244,6 +1332,13 @@ tenant_policy_chunks   -> tenant_policy_chunks_v1
 完整构建、对账、Gold Set 和安全测试通过后原子切换 Alias；旧版本暂留用于回滚，按受控
 保留策略清理。不同 embedding 配置不得混在同一个物理 Collection。
 
+Alias 激活还必须完成四眼审批：由两名不同自然人身份、持有明确 Collection 激活权限的
+Knowledge Manager 分别提交和批准。同一用户即使拥有多个角色也不能完成两步。
+`svc_milvus_collection_admin`、System Administrator、Worker 或其他 Service Account
+只能执行已经批准的技术切换，不能充当审批人。Knowledge Manager 审核的是签名后的对账、
+Gold Set、硬安全、配置和候选物理 Collection 报告；该权限不自动授予 Case 正文读取权。
+任何硬门禁未通过时，人工审批不能强制切换。
+
 第一版优先让四个 family 共用一个经过评测的 embedding 配置；只有分域评测证明必要时
 才拆分。每个物理 Collection 仍单独记录配置和版本。
 
@@ -1259,6 +1354,22 @@ Service 返回受控 `RetrievalBundle`，至少记录：
 - 被 PostgreSQL 丢弃候选的数量和原因；
 - embedding/retrieval 配置版本；
 - 创建时间和完整性 hash。
+
+第一版 Retrieval Bundle、Run State、checkpoint、普通日志和 trace 都不保存原始 query
+或受控改写后的 query 文本。每个 Bundle 分别保存：
+
+- 原始输入规范化后的租户隔离 HMAC `input_fingerprint`；
+- 每一轮实际送入检索的 `attempt_query_fingerprint`；
+- 由 purpose、可信 scope、适用日期、过滤摘要、配置和 Alias 物理版本生成的结构化
+  `request_signature`；
+- Attempt 父子关系、`original/controlled_rewrite` 类型和无正文 reason code。
+
+查询文本只在本次检索调用的受控内存中使用。HMAC 使用租户派生密钥并保存
+`fingerprint_key_version` 与 `canonicalization_version`；相同语义但不同文本不强行
+共享文本指纹。受控 query rewrite 必须生成新的 Attempt 指纹，并通过同一 Bundle 关联。
+第一版不启用跨请求语义缓存；未来若评估语义缓存，必须重新完成隐私、权限、版本失效、
+正确无答案和检索质量评测。即使精确请求签名相同，也不能跳过 PostgreSQL 当前状态、
+版本、日期、hash 和授权复验。
 
 Milvus Hybrid Search 的标准返回以融合后结果为准。只有实际锁定的 Milvus/PyMilvus
 版本明确提供，或评测诊断模式独立执行单路查询时，才保存单独 Dense/BM25 rank/score；
@@ -1281,7 +1392,7 @@ Child 时，同一个 PostgreSQL SQL 事务必须原子写入：
 
 Outbox 只表示“事件是否已成功投递到 Celery”；`search_index_jobs` 表示“实际索引工作
 做到哪里”。两者不是同一张表。Dispatcher 发送的 Celery payload 只携带 `job_id`，
-Index Worker 再从 PostgreSQL 加载可信任务和 Chunk。
+Milvus Worker 再从 PostgreSQL 加载可信任务和 Chunk。
 
 `search_index_jobs` 至少支持：
 
@@ -1305,7 +1416,7 @@ operation、Collection family/physical version、source version、chunk 和配�
 Gold Set、容量测试和业务 UAT 证明有必要时，才能通过版本化配置调整，并且 PostgreSQL
 最终验证始终保留。
 
-Index Worker `upsert` 后必须使用 Strong 按 `entity_id` 回读，核对至少：
+Milvus Worker `upsert` 后必须使用 Strong 按 `entity_id` 回读，核对至少：
 
 - `chunk_id`；
 - `source_version_id`；
@@ -1313,7 +1424,7 @@ Index Worker `upsert` 后必须使用 Strong 按 `entity_id` 回读，核对至�
 - `embedding_config_version`。
 
 只有任务回读通过才可置为 `completed`。附件的全部权威 Child 都完成 staged 索引，并且
-附件级 count/version/hash reconciliation 通过后，Index Worker 才把整批
+附件级 count/version/hash reconciliation 通过后，Milvus Worker 才把整批
 `index_visibility` 切为 `searchable` 并再次 Strong 验证；随后领域服务才可把附件置为
 `ready`/`ready_with_warning`。少一个 Chunk、版本不一致或永久索引失败都阻止初次工作流。
 
@@ -1358,11 +1469,11 @@ Milvus 使用三个独立 Service Account，并通过 RBAC Role 授权：
 | 运行组件 | Service Account | Milvus Role 与权限 |
 |---|---|---|
 | Retrieval Service | `svc_retrieval_service` | `milvus_retrieval_reader`：Search + Query |
-| Search Index Worker | `svc_search_index_worker` | `milvus_index_writer`：Upsert + Delete + Query；无 Search |
+| Milvus Worker | `svc_milvus_worker` | `milvus_index_writer`：Upsert + Delete + Query；无 Search |
 | Collection 管理工具 | `svc_milvus_collection_admin` | `milvus_admin`：Collection/Index/Alias 管理 |
 
 `milvus_index_writer` 的 Query 只用于写入后按确定性 `entity_id` Strong 回读。代码
-Provider 只暴露 `get_by_entity_ids()`，不向 Index Worker 暴露任意标量查询或向量
+Provider 只暴露 `get_by_entity_ids()`，不向 Milvus Worker 暴露任意标量查询或向量
 Search。RBAC 授权限制到受管物理 Collection；账号与 Role 不是 Worker 本身。
 
 Agent、浏览器、Dispatcher、普通 Ingestion Worker 和前端没有 Milvus 凭证。开发环境
@@ -1926,6 +2037,11 @@ Run 或 Index Job 先写 PostgreSQL不是让 Worker 从 PostgreSQL“当队列�
 - 交互队列保留容量；
 - 业务优先级由服务端规则决定，不能由客户端随意提升；
 - Background 不得静默修改活动 Draft/Evidence/Review，必须 CAS/version check。
+- Case 的 AI 输入使用显式乐观锁：创建时 `version=1`，客户端更新和 Turn 启动必须提供
+  `expected_version` / `case_version`。后端在同一 SQL 事务中锁定已授权的 Case，比较版本并原子增加。不匹配返回
+  `409 case_version_conflict`，不得覆盖更新的 AI 输入。投诉正文、渠道、产品领域、客户引用、脆弱/困难标记、优先级、Agent 写回的
+  元数据及附件隶属或就绪状态均属 AI 输入。被接受的 Run 固化当时的 Case 版本；对同一
+  `client_request_id` 的幂等重试优先返回原 Turn/Run，不因后续 Case 变更被误拒绝。
 
 ### 14.3 Lease、Heartbeat 与 Watchdog
 
@@ -2302,6 +2418,8 @@ Knowledge Manager 和 Audit / Risk Reader 需要显式创建或授权。JWT 中�
 
 现有返回广泛 `admin` 权限的开发 bypass token 不能用于验证新安全模型。开发环境必须提供五类角色、多角色、无权限和跨租户的独立测试身份；bypass 只允许在明确的本地环境启用，不能成为审批或数据 scope 的万能通道。
 
+旧开发专用 `bootstrap_local_operator.py --issue-token` 和 Web Cookie bridge 不构成用户登录或账户治理实现。它们在新开发认证、登录和注册链路验证后退出正常使用路径；不能通过把 JWT 有效期无限延长来替代登录、会话撤销、邀请校验、身份审批或审计。
+
 ### 20.5 数据迁移要求
 
 - migration 可重复执行；
@@ -2465,7 +2583,7 @@ apps/
 1. 领域模型、migration、审计和 Outbox；
 2. Conversation/Turn/Run 锁与 SSE；
 3. 文件状态与执行门禁；
-4. `search_index_jobs`、Index Worker、Milvus Collection/Alias 和附件索引对账；
+4. `search_index_jobs`、Milvus Worker、Milvus Collection/Alias 和附件索引对账；
 5. Evidence Ledger 与 Evidence Service；
 6. Draft version / citation / compliance finding；
 7. Tool Gateway、Context Builder、Model Gateway、预算；
@@ -2479,6 +2597,28 @@ apps/
 15. 评测、安全、负载、pgvector 退役、迁移和切换。
 
 每一步使用测试驱动或至少先写验收测试，避免先堆 Prompt 再补业务边界。
+
+### 23.1 代码风格与可维护性约束
+
+实现代码必须保持简洁、清晰和易读，并减少没有业务价值的冗余：
+
+- 使用准确、稳定的领域命名，使类型、函数、状态和错误代码能够直接表达意图；
+- 函数、类和模块保持单一职责，优先复用已经确认的 Domain Service、Provider、Gateway、
+  schema 和 repository 边界，不为同一语义建立平行实现；
+- 删除无价值的包装层、重复分支、重复转换和只能转发参数的辅助函数；只有在隔离权限、
+  事务、外部依赖、测试替身或未来已确认扩展点时才保留抽象层；
+- 避免过早抽象和为了“少几行”而写晦涩技巧。重复代码与过度抽象都需要在评审中说明；
+- 控制流优先使用清晰的早返回、显式状态和有类型的结果；不要用难以审计的嵌套表达式、
+  隐式副作用或异常吞噬缩短代码；
+- 注释解释“为什么存在该边界、例外或安全规则”，不重复描述代码已经清楚表达的“做什么”；
+- 测试名称、fixture 和断言必须能直接说明业务场景与失败原因，公共构造器只提取稳定且
+  真正重复的设置，不用巨型通用 fixture 隐藏关键输入；
+- 遵循仓库已有 formatter、linter、类型检查和 import 规则，不为个人偏好引入第二套风格；
+- “简洁”不能成为省略认证、租户隔离、审计、状态检查、幂等、事务、错误处理、恢复、
+  隐私保护或测试的理由。安全和业务语义需要的显式代码不是应被删除的冗余。
+
+代码评审必须同时检查正确性、安全边界、可读性和不必要冗余。若减少代码会隐藏领域语义
+或合并不同安全责任，应保留清晰的显式实现。
 
 ---
 
@@ -2603,7 +2743,7 @@ docs/superpowers/specs/2026-07-26-au-finance-complaint-agentic-rag-design.md。
 | 文件上限 | 10 个、20MB/个、100MB/Case、300 页 |
 | RAG | PostgreSQL 权威 Chunk + Milvus Dense/BM25/RRF + Cross-Encoder + PostgreSQL 最终验证 |
 | Milvus Collection | 四个显式 schema、关闭 dynamic field、tenant partition、稳定 Alias + 版本化物理 Collection |
-| 索引写入 | 权威 Chunk + `search_index_jobs` + Outbox 同事务；专用 Index Worker 幂等 upsert/delete |
+| 索引写入 | 权威 Chunk + `search_index_jobs` + Outbox 同事务；专用 Milvus Worker 幂等 upsert/delete |
 | 一致性 | 第一版 Strong；回读和附件级对账通过后才 ready |
 | 检索上下文 | State 只存 Bundle/引用；Context Builder 注入 PostgreSQL 验证后的正文 |
 | 检索故障 | 必需域安全阻断；经验域显式降级；不静默回退 pgvector |
@@ -2640,13 +2780,13 @@ docs/superpowers/specs/2026-07-26-au-finance-complaint-agentic-rag-design.md。
 - RRF `k`；
 - reranker cutoff；
 - Milvus/PyMilvus 固定兼容版本；
-- Index Worker batch、并发、timeout 和重试参数；
+- Milvus Worker batch、并发、timeout 和重试参数；
 - 各 Agent token/call/tool/node 预算；
 - 各 Worker pool 数量和 autoscaling 阈值；
 - SSE、交互 Turn 的 SLO；
 - 业务质量门槛；
 - 数据保留期；
-- 自动批准官方资料小变更的阈值；
+- 未来若启用官方资料小变更自动批准时的阈值（第一版明确 `disabled_by_design`）；
 - tenant 默认 quota；
 - 隐私实体检测方案、召回/误报门槛和重新识别风险阈值；
 - 金额、日期、地点、年龄等准标识符的泛化粒度；
@@ -2657,6 +2797,35 @@ docs/superpowers/specs/2026-07-26-au-finance-complaint-agentic-rag-design.md。
 - 每租户经验记录、索引容量、后台并发和成本 quota。
 
 这些参数应进入版本化配置、评测报告和容量测试报告，而不是散落在 Prompt 或代码常量中。
+
+### 27.1 统一实验决定协议
+
+所有用于选择上述参数的实验必须遵守同一套版本化协议，不能只记录最终分数：
+
+- 在运行前登记参数键、候选搜索空间、适用能力、主要/次要指标、强制安全门禁、业务切片、
+  停止条件、平局规则和审批责任；看过最终留出集结果后不得扩大搜索空间继续调参；
+- 数据集必须区分调参与开发集、锁定留出集、硬安全/攻击集、容量集和业务 UAT 集；同一
+  Case、附件、来源版本或其派生 Chunk 不得跨调参与留出边界，避免来源级数据泄漏；
+- 数据清单必须记录权利/治理依据、数据版本、来源分组、随机种子、文件哈希和批准有效期；
+  锁定留出集一旦被用于调参即失效，必须生成新版本；
+- 确定性候选必须证明相同代码、数据、配置和语料哈希可复现有序结果；随机性模型必须先以
+  预实验估计方差，再在候选清单中固定重复次数、采样参数、汇总统计和置信区间方法；
+- 延迟和容量实验必须预先登记预热、冷/热路径、重复次数、负载形状、资源上限、停止条件和
+  异常运行处理，不能从一次本地运行推导 SLO；
+- 需要人工标签的高风险语义样本必须使用版本化评分规则、记录标注者角色和分歧；同一人
+  不能既修改待评候选又单独裁决其争议标签，裁决结果必须追加记录而非覆盖原标签；
+- 报告必须同时给出总体指标、关键切片、方差/区间、错误与缺失样本、延迟、资源和成本；
+  硬安全、法律、隐私或数据处理失败直接淘汰候选，不能由平均质量分抵消；
+- 只有满足全部硬门禁、已批准业务门槛和 SLO 的候选才进入质量/延迟/成本/复杂度的
+  Pareto 比较；选择与拒绝理由都必须绑定数据集、代码、环境和配置哈希；
+- 实验报告不能自行批准或启用配置。参数决定、领域四眼审批、UAT、Alias 切换和最终开发
+  启用仍走各自确定性门禁；证据缺失、过期或依赖变化时，相应能力保持关闭；
+- 模型、Prompt、embedding、reranker、Chunk、检索参数、OCR/文档分类器、隐私组件或
+  关键依赖改变时，必须按影响范围重跑评测；数据分布或风险假设漂移时必须生成新报告。
+
+第一版官方资料正文变化仍全部要求 Compliance Reviewer 人工批准。因此“官方小变更自动
+批准阈值”在第一版登记为明确禁用，而不是等待一个数值或使用默认值；未来若要启用，必须
+先新增变化分类 Gold Set、漏判/绕过攻击测试、业务 UAT 和单独批准的设计变更。
 
 ---
 
@@ -2934,7 +3103,7 @@ Knowledge Manager 批准时，Experience Service 在同一 PostgreSQL 事务中�
 2. 为权威经验 Child 创建 `search_index_jobs`；
 3. 写入对应 `experience.index_requested` Outbox Event。
 
-Dispatcher 将 Outbox 事件至少一次投递到 Celery，payload 只携带 `job_id`。Index Worker
+Dispatcher 将 Outbox 事件至少一次投递到 Celery，payload 只携带 `job_id`。Milvus Worker
 加载 PostgreSQL 任务和权威 Chunk，并使用：
 
 ```text

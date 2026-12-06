@@ -7,9 +7,9 @@
 
 **日期：** 2026-07-27
 
-**最后修订：** 2026-07-28
+**最后修订：** 2026-07-31
 
-**状态：** 待用户审核
+**状态：** 九份逐文件计划及最终跨计划一致性审查已完成，等待用户最终实施批准
 
 **设计基线：**
 `docs/superpowers/specs/2026-07-26-au-finance-complaint-agentic-rag-design.md`
@@ -52,7 +52,7 @@ Web
 PostgreSQL 同一事务（权威 Chunk + search_index_jobs + Outbox）
   → Outbox Dispatcher
   → Celery task(job_id)
-  → Search Index Worker（lease + idempotency + upsert/delete）
+  → Milvus Worker（本项目索引写入进程；lease + idempotency + upsert/delete）
   → Milvus Strong 回读
   → 来源级 count/version/hash 对账
   → ready / Alias 切换门禁
@@ -155,7 +155,7 @@ Worker 数和门槛不在本路线图中预设，必须由版本化评测或容�
 | Evidence | 只有检索 chunk 和旧 citation | Evidence Source/Item/Relation/Draft Citation 与 Evidence Service |
 | 附件 | `pending/processing/indexed/failed`；无安全扫描/OCR 质量/页数总门禁 | 完整文件状态机、硬限额、安全处理、`ready` 门禁和来源版本 |
 | RAG | pgvector/`pg_trgm` 混合搜索但 tenant 粗粒度；固定 `_RRF_K=60`、`_TOP_K=15`；无真正 reranker | PostgreSQL 权威 Chunk + 四个 Milvus Collection family + Dense/BM25/RRF + Cross-Encoder + PostgreSQL 最终验证 |
-| 索引可靠性 | ingestion 直接写 PostgreSQL embedding；无独立任务、回读、对账或 Alias | 权威 Chunk + `search_index_jobs` + Outbox 同事务；专用 Index Worker、Strong 回读、来源对账、版本 Alias |
+| 索引可靠性 | ingestion 直接写 PostgreSQL embedding；无独立任务、回读、对账或 Alias | 权威 Chunk + `search_index_jobs` + Outbox 同事务；专用 Milvus Worker、Strong 回读、来源对账、版本 Alias |
 | Draft/Compliance | Draft 存在 Run snapshot/Case 可变字段；引用用临时 UUID；ReviewTask 可变 | 不可变 Draft Version、完整 Citation、Finding、版本绑定审批和导出门禁 |
 | 历史经验 | 通用 `historical_case` 文档可进入活动 chunks | 先隔离旧类型；独立 Experience 领域、隐私双审、索引、撤回和使用记录 |
 | Web | Case 详情单页 + 5 秒轮询；无长期对话、Draft Version、SSE 和角色工作区 | 三栏 Agent Workspace、SSE 恢复、编辑锁、审批/经验审核专用界面 |
@@ -188,12 +188,12 @@ Worker 数和门槛不在本路线图中预设，必须由版本化评测或容�
 1. `docs/superpowers/plans/2026-07-27-01-platform-security-foundation.md`
 2. `docs/superpowers/plans/2026-07-27-02-conversation-reliable-runtime.md`
 3. `docs/superpowers/plans/2026-07-27-03-attachment-evidence-ledger.md`
-4. `docs/superpowers/plans/2026-07-27-04-policy-knowledge-retrieval.md`
-5. `docs/superpowers/plans/2026-07-27-05-agent-harness-six-agent-workflow.md`
+4. `docs/superpowers/plans/2026-07-30-04-policy-knowledge-hybrid-retrieval.md`
+5. `docs/superpowers/plans/2026-07-30-05-agent-harness-six-agent-workflow.md`
 6. `docs/superpowers/plans/2026-07-27-06-draft-citation-compliance-export.md`
 7. `docs/superpowers/plans/2026-07-27-07-tenant-historical-experience.md`
 8. `docs/superpowers/plans/2026-07-27-08-web-workspaces-review-ui.md`
-9. `docs/superpowers/plans/2026-07-27-09-system-validation-dev-enablement.md`
+9. `docs/superpowers/plans/2026-07-31-09-system-validation-controlled-development-enablement.md`
 
 依赖关系：
 
@@ -230,6 +230,7 @@ RBAC 被放在第一份计划，而不是设计规范第 23 节建议顺序的�
 - 建立统一 authorization policy/service 和 route dependency；
 - 建立审计 actor 类型，禁止 Agent/Worker/Service Account 充当审批人；
 - 建立配置版本和 Kill Switch 基础；
+- 建立跨计划统一实验协议、来源分组的锁定留出隔离、试验/统计/人工标注和候选选择契约；
 - 统一根 Compose 为开发基线，加入 `milvus-standalone`、`milvus-etcd` 和独立
   `milvus-minio`，不与业务附件 MinIO 共用；
 - 建立 Retrieval/Index/Admin 三个 Service Account 和 Milvus RBAC Role；Index Role
@@ -243,6 +244,7 @@ RBAC 被放在第一份计划，而不是设计规范第 23 节建议顺序的�
 - 同一用户不能完成同一对象双审；
 - 本地依赖可从干净环境重复安装；
 - Docker/WSL2/CPU/内存/磁盘前置检查有明确结果，Milvus 健康检查和最小权限可验证；
+- 后续领域评测可绑定同一协议、数据/配置哈希和非自批准报告格式；
 - 当前旧测试在迁移适配后有明确通过或被新测试替代的证据。
 
 ### Plan 02：Conversation 与可靠运行时
@@ -274,15 +276,33 @@ lease/heartbeat/watchdog、SSE event 和 PostgreSQL Checkpointer。
 **目标：** 建立附件安全状态机、硬限额、权威 Child/Parent、Milvus 索引就绪门禁、
 Evidence 四类核心表与 `EvidenceService`。
 
+**已确认实现选择（2026-07-29）：**
+
+- 开发环境实现真实、可运行的本地开源文件安全与 OCR 流水线：ClamAV daemon 执行
+  恶意软件扫描；独立无网络净化容器执行文档栅格化和安全 PDF 重建；Tesseract/OCRmyPDF
+  执行 OCR 并保存页级质量结果。所有组件通过 Provider contract 隔离，依赖不可用时
+  fail closed，不使用假 Provider 冒充已接入；具体 OCR 质量门槛仍由版本化测试确定。
+- 文件页数以安全净化后的标准 PDF 为统一口径：PDF/DOCX/TXT 都按净化或转换后的实际
+  PDF 页数计算，JPG/PNG 每个图像页面计一页；该页码同时用于 300 页硬上限、OCR 结果、
+  权威 Chunk locator、Citation 和人工查看。
+- 新附件净化后若会使当前 Case 的活动附件总页数超过 300 页，只拒绝该新附件并记录
+  确定性限额原因，不把它加入活动附件集合；原有附件及其就绪状态不受污染。
+- 升级前已存在且没有新安全处理证明的附件只迁移为 `legacy_reference`，不自动建立
+  Milvus 索引、不进入 Evidence，也不由 migration 自动投递重处理任务；授权用户明确
+  触发后必须完整通过新流水线，才创建新的活动 Source Version 并获得就绪资格。
+- 原“Search Index Worker”统一改名为“Milvus Worker”。它是本项目负责 Milvus
+  索引写入、删除、Strong 回读和对账的 Worker，不是 Milvus Server。
+
 **主要范围：**
 
 - 文件数量、单文件、总大小和总页数平台硬上限；
 - uploaded/scanning/parsing/ocr/indexing/ready/warning/quarantine/failure 状态机；
 - MIME/签名、安全扫描/CDR/隐藏内容/Prompt Injection/OCR 质量 contract；
+- 版本化 Document/OCR Gold Set、页级质量/表格/locator/可疑内容指标和签名报告；不要求逐词、逐块或单元格 confidence 持久化；
 - Case Source 全量扫描 contract；
 - PostgreSQL `canonical_text/search_text`、Child/Parent/邻居关系和 search hash；
 - `search_index_jobs` 与权威 Chunk/Outbox 同事务；
-- 专用 Index Worker 的 UPSERT/DELETE/REINDEX/RECONCILE、唯一幂等键、lease、
+- 专用 Milvus Worker 的 UPSERT/DELETE/REINDEX/RECONCILE、唯一幂等键、lease、
   heartbeat、确定性 `entity_id` 和 Milvus upsert；
 - `case_attachment_chunks` 显式 schema、`tenant_id` Partition Key、强制 `case_id`；
 - staged/searchable visibility、Strong 回读和附件级 count/version/hash 对账后才允许 ready；
@@ -297,6 +317,7 @@ Evidence 四类核心表与 `EvidenceService`。
 - 重复索引投递不创建重复 Milvus entity，永久失败时附件保持不可启动；
 - 少一个 Chunk、错误版本、hash 不一致或 Strong 回读失败时附件不能 ready；
 - low-confidence OCR 不能单独验证高重要性事实；
+- OCR 与可疑内容阈值有绑定统一实验协议、锁定留出集和实际引擎/配置哈希的报告；
 - 冲突 Evidence 不覆盖旧记录；
 - Agent 无法直接更新 Evidence 状态；
 - 重复 ingestion 不重复创建活动来源或 Evidence。
@@ -309,14 +330,31 @@ Milvus Parent-Child Hybrid Retrieval，并完成 pgvector baseline 双跑。
 **主要范围：**
 
 - Knowledge Manager 上传、不同 Compliance Reviewer 批准；
+- 政策 `approval_status` 与 `activation_status` 分离；人工审批立即审计，新版本完成
+  staged 索引、Strong 回读和来源对账后才原子激活，旧活动版本在此前继续服务；
+- 旧 `policy`、`product_terms`、`manual` 文档统一迁移为
+  `legacy_reference/quarantined`，不自动重新处理或索引；Knowledge Manager 显式发起
+  新流水线处理并由不同 Compliance Reviewer 批准后才可检索；
+- 官方来源白名单通过管理界面由 System Administrator 维护；新增、修改和重新启用需要
+  两名不同 System Administrator 四眼审批，单个授权管理员可以立即暂停，且白名单权限
+  不授予政策正文或 Case 正文读取权；
+- 官方同步内容哈希相同只记录同步收据；第一版任何正文变化都需 Compliance Reviewer
+  人工批准，自动批准策略接口保留但默认禁用，未来只能根据版本化评测与 UAT 开启；
 - approved + effective + tenant/date/version 强制过滤；
 - 官方白名单同步 Provider 与不可变快照；
 - `case_attachment_chunks`、`tenant_policy_chunks`、`official_policy_chunks`
   稳定 Alias、版本化物理 Collection、显式 schema、关闭 dynamic field；
 - `SearchCollectionAdmin`、Alias 构建/对账/切换/回滚和 Collection 健康门禁；
+- Alias 激活由两名不同、明确持有 Collection 激活权限的 Knowledge Manager 四眼审批；
+  Collection Admin Service Account 只执行，System Administrator/Worker 不充当审批人，
+  且人工审批不能覆盖对账、Gold Set 或硬安全失败；
 - Milvus Dense HNSW、内置 BM25 Sparse、原生 RRF、Cross-Encoder、覆盖/多样性检查；
 - Retrieval Service 返回候选 ID/分数，PostgreSQL 最终验证后扩展 Parent/邻居；
+- 旧 `POST /retrieval/search` 返回 `410 Gone`；普通前端无通用搜索能力，正式检索只由
+  领域化服务接收 Tool Gateway 可信 scope，评测使用独立内部命令；
 - Retrieval Bundle 审计、有限补取、Context Builder hydration contract；
+- Bundle 不保存原始/改写 query 文本；保存租户隔离的输入/Attempt HMAC fingerprint、
+  结构化 request signature、Attempt 父子关系和改写 reason；第一版不启用跨请求语义缓存；
 - policy applicability date、两轮检索上限、policy gap；
 - 固定 Gold Set 上 pgvector baseline 与 Milvus 独立双跑，不混合候选；
 - no-answer、tenant isolation、版本/日期、OCR、安全、延迟和成本回归评测。
@@ -370,6 +408,8 @@ Model Gateway 和确定性预算替换旧单体 graph。
 - 人工编辑创建新版本；
 - 每次 Draft 改变后完整 Citation 和 Compliance；
 - Finding severity floor、reviewable 与不可豁免 hard block；
+- 版本化 Draft/Compliance Gold Set、支持/不支持 claim、Citation、政策有效性、Finding、
+  修复漂移指标和独立签名报告；
 - 审批绑定 version/hash/actor/权限/理由；
 - 未批准内容的复制、下载、导出后端门禁；
 - DOCX/PDF export artifact、审计和 `DeliveryProvider` disabled adapter。
@@ -378,6 +418,7 @@ Model Gateway 和确定性预算替换旧单体 graph。
 
 - unsupported claim、policy gap、hard block 阻止批准/导出；
 - Draft 任何改变使旧审批失效；
+- Draft/Compliance 语义质量报告绑定准确 Plan 05/06 配置、统一实验协议和业务 UAT；
 - 同一提交者不能批准自己的 Draft；
 - 只有 passed + 当前审批 + 当前 snapshot 的版本可导出；
 - 不存在自动发送给投诉人的实现。
@@ -395,7 +436,7 @@ Compliance/Knowledge 双审、独立索引和受限 Tool Gateway 检索。
 - 临时加密假名映射的隔离和删除；
 - `tenant_experience_chunks` 显式 schema、tenant Partition Key、版本 Alias 和
   `NON_AUTHORITATIVE_TENANT_EXPERIENCE` context；
-- Experience Version + `search_index_jobs` + Outbox 同事务，Index Worker Strong
+- Experience Version + `search_index_jobs` + Outbox 同事务，Milvus Worker Strong
   回读和来源对账后才能 `published + active`；
 - 只有 Q&A/Draft 可检索，Compliance 只读本 Run 已用项；
 - Facts/Policy 明确拒绝；
@@ -474,21 +515,29 @@ Compliance/Knowledge 双审、独立索引和受限 Tool Gateway 检索。
 这些参数不在逐文件计划中写死。子计划必须实现配置、实验和报告结构，并在对应阶段由用户
 审核证据：
 
+Plan 01 先建立所有后续评测共用的实验协议：来源分组的 tuning/locked-holdout/硬安全/
+容量/UAT 数据角色、预注册候选空间与主次指标、随机性试验和置信区间、延迟预热与重复、
+人工标签分歧裁决、硬门禁以及 Pareto/平局规则。Plan 03–07 生产领域报告，Plan 09 只汇总
+并验证这些早期证据，不在最后阶段重新定义实验方法。
+
 | 参数组 | 由哪份计划建立实验 | 证据要求 |
 |---|---|---|
 | LLM primary/fallback | Plan 05 | Agent contract、schema 成功率、事实/政策质量、延迟、成本、安全失败 |
 | embedding/维度/reranker | Plan 04 | 检索 Gold Set 的 Recall/Precision/MRR/nDCG、no-answer、版本日期、延迟成本 |
 | child/parent/overlap | Plan 04 | 条款、定义/例外、表格、OCR、边界污染对比 |
+| OCR 页级质量与可疑文档分类阈值 | Plan 03 | 页级质量分类、页面/表格/定位准确率、CER/WER、可选诊断 score 校准、低质量页与 Prompt Injection 切片、硬安全；不持久化逐词/逐块/单元格 confidence |
 | Dense/BM25 Top-K、HNSW/BM25、RRF `k`、cutoff | Plan 04 | 同一版本数据集上的参数扫描和回归报告 |
 | Milvus/PyMilvus 版本、batch/timeout/concurrency | Plan 01、03、04、09 | 官方兼容矩阵、契约测试、容量、故障恢复和资源报告 |
 | Agent token/call/tool/node/wall-time | Plan 05、09 | 正确性、预算耗尽行为、延迟和成本 |
 | Worker pool/autoscaling | Plan 02、09 | 交互/后台/ingestion 容量、租户公平、积压恢复 |
 | SLO/业务质量门槛 | Plan 09 | 旧系统 baseline、业务 UAT、风险分层 |
+| Draft/Compliance 语义质量 | Plan 06、09 | 支持/不支持 claim、Citation、有效政策、Finding 严重度、修复漂移、人工 UAT |
 | retention/quota | Plan 01、09 | 隐私/法务/容量决策和 legal hold 行为 |
 | 隐私检测与风险阈值 | Plan 07 | 人工标注澳洲金融隐私集的召回、误报、重新识别和语义保真 |
 | 准标识符泛化 | Plan 07 | 隐私风险与业务语义保真的对比 |
 | 假名映射时限/重扫周期 | Plan 07、09 | 治理要求、恢复测试、存储风险 |
 | 候选等待期/经验容量/多样性 | Plan 07、09 | Gold Set、正确无答案、成本、租户容量和 UAT |
+| 官方资料小变更自动批准 | V1 禁用 | 记录 `disabled_by_design`；未来需单独设计、变化 Gold Set、漏判/绕过测试和 Reviewer UAT |
 
 若证据尚未达到用户认可的门槛，对应功能保持关闭；不得用“常见默认值”代替决定。
 
@@ -508,6 +557,8 @@ Compliance/Knowledge 双审、独立索引和受限 Tool Gateway 检索。
 8. 兼容层和旧入口退出条件；
 9. 每个小批次的提交建议；
 10. 阶段退出门禁、仍未实现项和下一阶段依赖。
+11. 代码风格检查：准确领域命名、单一职责、复用既有边界、清理无价值包装/重复分支，
+    同时证明没有以“简洁”为由省略安全、事务、审计、恢复或测试语义。
 
 不得出现没有行为定义的占位符或省略式任务。确实尚未确定的数值必须改写为具体评测任务
 和功能关闭条件。
@@ -553,7 +604,7 @@ Compliance/Knowledge 双审、独立索引和受限 Tool Gateway 检索。
 
 - 在当前 workspace 创建新 schema migration、代码、测试、合成数据和开发配置；
 - 对本地/隔离开发数据库进行可重建、可重复的 migration 演练；
-- 在本地 Compose 运行 Milvus Standalone、独立 etcd/Milvus MinIO 和专用 Index Worker；
+- 在本地 Compose 运行 Milvus Standalone、独立 etcd/Milvus MinIO 和专用 Milvus Worker；
 - 使用合成数据或治理批准的测试样本做隐私、检索、安全和 UAT；
 - 以 feature flag 默认关闭方式逐步接入新路径；
 - 在开发环境演练 Kill Switch、恢复和兼容迁移。
