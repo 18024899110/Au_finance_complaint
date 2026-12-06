@@ -32,6 +32,8 @@ dist/
 build/
 .next/
 **/.next/
+**/.next-*/
+.next-dev/
 *.tsbuildinfo
 .turbo/
 .pytest_cache/
@@ -45,6 +47,11 @@ logs/
 Thumbs.db
 .idea/
 .vscode/
+.mypy_cache/
+.ruff_cache/
+
+# Legacy encoding backups (kept locally only)
+*.legacy-mixed-encoding.bak
 
 # Local assistant/tooling state
 .agents/
