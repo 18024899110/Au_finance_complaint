@@ -1,0 +1,15 @@
+{
+  "schema_version": "source-review-receipt-v1",
+  "dataset_id": "retrieval-gold-v3-public-candidate",
+  "dataset_version": "v3",
+  "source_register": "artifacts/goldset/retrieval/v3/sources.json",
+  "source_register_sha256": "b42ff06b81b91679985d60ab3e27b4ab1e9edf346865bbbf5d183e6c1b575184",
+  "reviewed_at_utc": "2026-08-31T14:18:43Z",
+  "reviewer_ref": "user-confirmed-2026-08-31",
+  "decision": "approved_for_development_evaluation_only",
+  "scope": "public-source-rights-and-excerpt-accuracy",
+  "production_knowledge_approval": false,
+  "locked_holdout_candidate_approval": false,
+  "activation_eligible": false,
+  "notes": "User confirmed the registered public-law sources and excerpts for evaluation use. This receipt does not approve production knowledge, runtime retrieval, Milvus Alias activation, or locked-holdout candidate configuration."
+}

@@ -1,0 +1,27 @@
+{
+  "artifact_id": "plan01-parameter-space-v2",
+  "status": "pre_registered_evaluation_only",
+  "fixed_model_baseline_ref": {
+    "artifact_id": "plan01-fixed-model-baseline-v2",
+    "sha256": "28b024e25ea020560dd4d8a21d09b18319a397c71238f3f4d0d45661dcc08d67"
+  },
+  "bounded_parameter_candidates": {
+    "child_chunk_size": [256, 512],
+    "parent_chunk_size": [1024, 2048],
+    "overlap": [32, 64],
+    "dense_limit": [20, 50],
+    "bm25_limit": [20, 50],
+    "fused_limit": [20, 50],
+    "rrf_k": [20, 60],
+    "rerank_limit": [10, 20],
+    "hnsw_m": [16, 32],
+    "hnsw_ef_construction": [100, 200],
+    "hnsw_ef_search": [64, 128],
+    "reranker_cutoff": [0.2, 0.4, 0.6],
+    "ocr_page_quality_threshold": [0.7, 0.8, 0.9],
+    "ocr_suspicious_content_threshold": [0.7, 0.8, 0.9]
+  },
+  "selection_rule": "evaluate_registered_parameters_under_the_fixed_model_baseline; do_not_activate_from_this_artifact",
+  "fallback": "disabled_by_design",
+  "parameter_space_sha256": "f6a215bd088bb4b8bfc6276b7fcebfea1938cebff2ccf8a4d30a4f657a5963da"
+}

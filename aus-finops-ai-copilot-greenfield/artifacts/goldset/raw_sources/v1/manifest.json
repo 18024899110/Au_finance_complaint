@@ -1,0 +1,77 @@
+{
+  "manifest_schema_version": "1",
+  "bundle_id": "public-evaluation-raw-sources",
+  "version": "v1",
+  "retrieved_at_utc": "2026-08-31T18:08:15Z",
+  "scope": "evaluation_only",
+  "rights_review_status": "candidate_for_manual_review",
+  "production_knowledge_approval": false,
+  "sources": [
+    {
+      "source_id": "oaic-app-guidelines-chapter-3",
+      "url": "https://www.oaic.gov.au/__data/assets/pdf_file/0032/263777/12-May-Consolidated-APP-Guidelines-Updated-Chapter-3.pdf",
+      "filename": "oaic-app-guidelines-chapter-3.pdf",
+      "publisher": "Office of the Australian Information Commissioner",
+      "content_type": "application/pdf",
+      "public_use_basis": "OAIC publication; retain attribution and stated Creative Commons exceptions",
+      "roles": [
+        "document_ocr",
+        "retrieval"
+      ],
+      "retrieved_at_utc": "2026-08-31T18:08:15Z",
+      "http_content_type": "application/pdf",
+      "sha256": "7756860a0ec74fd597511c1ee0516182e0bfaa90e347bce92d04069b96d29d48",
+      "byte_length": 2893932,
+      "path": "oaic-app-guidelines-chapter-3.pdf"
+    },
+    {
+      "source_id": "privacy-act-1988-latest",
+      "url": "https://www.legislation.gov.au/C2004A03712/latest/text",
+      "filename": "privacy-act-1988-latest.html",
+      "publisher": "Federal Register of Legislation",
+      "content_type": "text/html",
+      "public_use_basis": "Australian Government public legislation register; attribution retained",
+      "roles": [
+        "retrieval"
+      ],
+      "retrieved_at_utc": "2026-08-31T18:08:15Z",
+      "http_content_type": "text/html",
+      "sha256": "a3ec0a2c8464bca03d47e6c43a91fee93ca17621eb704cf3b226615ab81326a4",
+      "byte_length": 299781,
+      "path": "privacy-act-1988-latest.html"
+    },
+    {
+      "source_id": "corporations-act-2001-latest",
+      "url": "https://www.legislation.gov.au/C2004A00818/latest/text",
+      "filename": "corporations-act-2001-latest.html",
+      "publisher": "Federal Register of Legislation",
+      "content_type": "text/html",
+      "public_use_basis": "Australian Government public legislation register; attribution retained",
+      "roles": [
+        "retrieval"
+      ],
+      "retrieved_at_utc": "2026-08-31T18:08:15Z",
+      "http_content_type": "text/html",
+      "sha256": "4b0e0376ecc26c1c3b96a30446273c87718a73b0bb729d648132622b4e37d7e3",
+      "byte_length": 2830702,
+      "path": "corporations-act-2001-latest.html"
+    },
+    {
+      "source_id": "oaic-app-guidelines-web",
+      "url": "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines",
+      "filename": "oaic-app-guidelines.html",
+      "publisher": "Office of the Australian Information Commissioner",
+      "content_type": "text/html",
+      "public_use_basis": "OAIC public guidance page; retain attribution",
+      "roles": [
+        "retrieval"
+      ],
+      "retrieved_at_utc": "2026-08-31T18:08:15Z",
+      "http_content_type": "text/html",
+      "sha256": "63899029052915c8f110a61b89247a8b6cb54fc28336365690481bd3c52c679c",
+      "byte_length": 73725,
+      "path": "oaic-app-guidelines.html"
+    }
+  ],
+  "manifest_sha256": "4ef280d3edf1d2c7192fe1234bae9f4d42630fcb931791e087ef90e3db7fdadc"
+}

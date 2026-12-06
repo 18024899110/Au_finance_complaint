@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ExperimentProtocol",
+  "description": "Content-free, versioned contract for governed evaluation experiments.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol_version", "protocol_hash", "parameter_keys", "approved_candidate_space_ref", "split_manifest_ref", "grouping_keys", "primary_metrics", "secondary_metrics", "required_slices", "hard_gate_ids", "trial_policy", "latency_policy", "labeling_policy", "selection_policy"],
+  "properties": {
+    "protocol_version": {"type": "string", "minLength": 1},
+    "protocol_hash": {"$ref": "#/$defs/sha256"},
+    "parameter_keys": {"$ref": "#/$defs/strings"},
+    "approved_candidate_space_ref": {"$ref": "#/$defs/artifact"},
+    "split_manifest_ref": {"$ref": "#/$defs/artifact"},
+    "grouping_keys": {"$ref": "#/$defs/strings"},
+    "primary_metrics": {"$ref": "#/$defs/strings"},
+    "secondary_metrics": {"$ref": "#/$defs/strings"},
+    "required_slices": {"$ref": "#/$defs/strings"},
+    "hard_gate_ids": {"$ref": "#/$defs/strings"},
+    "trial_policy": {"$ref": "#/$defs/trial"},
+    "latency_policy": {"$ref": "#/$defs/latency"},
+    "labeling_policy": {"$ref": "#/$defs/labeling"},
+    "selection_policy": {"$ref": "#/$defs/selection"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "strings": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "artifact": {"type": "object", "additionalProperties": false, "required": ["artifact_id", "sha256"], "properties": {"artifact_id": {"type": "string", "minLength": 1}, "sha256": {"$ref": "#/$defs/sha256"}}},
+    "trial": {"type": "object", "additionalProperties": false, "required": ["deterministic", "pilot_variance_ref", "repetitions", "seeds", "sampling_parameters", "summary_statistics", "confidence_interval_method"], "properties": {"deterministic": {"type": "boolean"}, "pilot_variance_ref": {"anyOf": [{"$ref": "#/$defs/artifact"}, {"type": "null"}]}, "repetitions": {"type": "integer", "minimum": 1}, "seeds": {"type": "array", "minItems": 1, "items": {"type": "integer"}}, "sampling_parameters": {"type": "object"}, "summary_statistics": {"$ref": "#/$defs/strings"}, "confidence_interval_method": {"type": ["string", "null"]}}},
+    "latency": {"type": "object", "additionalProperties": false, "required": ["warmup_runs", "measured_runs", "measure_cold_path", "measure_warm_path", "workload_shape_ref", "resource_ceiling_ref", "stop_conditions", "invalid_run_reason_codes"], "properties": {"warmup_runs": {"type": "integer", "minimum": 0}, "measured_runs": {"type": "integer", "minimum": 1}, "measure_cold_path": {"type": "boolean"}, "measure_warm_path": {"type": "boolean"}, "workload_shape_ref": {"$ref": "#/$defs/artifact"}, "resource_ceiling_ref": {"$ref": "#/$defs/artifact"}, "stop_conditions": {"$ref": "#/$defs/strings"}, "invalid_run_reason_codes": {"$ref": "#/$defs/strings"}}},
+    "labeling": {"type": "object", "additionalProperties": false, "required": ["rubric_ref", "required_labeler_roles", "independent_judgment_required", "adjudication_policy_ref", "agreement_metric"], "properties": {"rubric_ref": {"$ref": "#/$defs/artifact"}, "required_labeler_roles": {"$ref": "#/$defs/strings"}, "independent_judgment_required": {"type": "boolean"}, "adjudication_policy_ref": {"$ref": "#/$defs/artifact"}, "agreement_metric": {"type": "string", "minLength": 1}}},
+    "selection": {"type": "object", "additionalProperties": false, "required": ["stopping_rule", "eligibility_gate_ids", "tie_break_order", "pareto_dimensions", "rejection_reason_codes"], "properties": {"stopping_rule": {"type": "string", "minLength": 1}, "eligibility_gate_ids": {"$ref": "#/$defs/strings"}, "tie_break_order": {"$ref": "#/$defs/strings"}, "pareto_dimensions": {"$ref": "#/$defs/strings"}, "rejection_reason_codes": {"$ref": "#/$defs/strings"}}}
+  }
+}

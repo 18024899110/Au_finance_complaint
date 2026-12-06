@@ -1,0 +1,9 @@
+{
+  "dataset_id": "document-ocr-v1",
+  "version": "v1",
+  "governance_basis": "synthetic test data only; no customer documents",
+  "pages_file": "pages.jsonl",
+  "pages_sha256": "189009695d95e74a897c2b28b326ea4e3c1b77e4e67b9431e11ddb1186655eff",
+  "experiment_protocol_sha256": "7743d4726de08d777ccfb9a544d029379f7c0d4ddaa85f33595eea97853cfabc",
+  "dataset_sha256": "5fbfde97ef0cc053a1a59c06d568848afb878fd7c0aa599e5a35d76dad9f81b1"
+}

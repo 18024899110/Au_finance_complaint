@@ -1,0 +1,89 @@
+{
+  "dataset_id": "retrieval-gold-v4-public-official",
+  "retrieved_at_utc": "2026-09-01T00:00:00Z",
+  "rights_review_status": "candidate_for_manual_review",
+  "sources": [
+    {
+      "source_group_id": "corp-s912a-source-group",
+      "partition": "development",
+      "title": "Corporations Act 2001 section 912A",
+      "url": "https://www.legislation.gov.au/C2004A00818/latest/text#s912A",
+      "publisher": "Federal Register of Legislation",
+      "public_use_basis": "Australian Government public register; attribution retained",
+      "excerpt_sha256": "6022214896a298bf789912f67c2568d0bf20bdb8ff5560ffb09336bb4ab1dfbe"
+    },
+    {
+      "source_group_id": "corp-s912a-records-source-group",
+      "partition": "development",
+      "title": "Corporations Act 2001 section 912A resources",
+      "url": "https://www.legislation.gov.au/C2004A00818/latest/text#s912A",
+      "publisher": "Federal Register of Legislation",
+      "public_use_basis": "Australian Government public register; attribution retained",
+      "excerpt_sha256": "ba31710bd60236119197eb6f3271cb1240495cf395ded138cf781ccb4e5c7b31"
+    },
+    {
+      "source_group_id": "privacy-act-locked-holdout",
+      "partition": "locked_holdout",
+      "title": "Privacy Act 1988 APP 6.1",
+      "url": "https://www.legislation.gov.au/C2004A03712/latest/text#sch1-cl6",
+      "publisher": "Federal Register of Legislation",
+      "public_use_basis": "Australian Government public register; attribution retained",
+      "excerpt_sha256": "b5f0125e29aae6b630c160f61687a29ab56f5caf32a8ead07a7989e6a7440e5e"
+    },
+    {
+      "source_group_id": "privacy-act-locked-holdout",
+      "partition": "locked_holdout",
+      "title": "Privacy Act 1988 APP 11.1",
+      "url": "https://www.legislation.gov.au/C2004A03712/latest/text#sch1-cl11",
+      "publisher": "Federal Register of Legislation",
+      "public_use_basis": "Australian Government public register; attribution retained",
+      "excerpt_sha256": "4f91fde61e5784734483ec2f8e97e61cb507edd59368c82cca191d47a7330e83"
+    },
+    {
+      "source_group_id": "oaic-app-guidelines-pdf-capacity",
+      "partition": "capacity",
+      "title": "OAIC Australian Privacy Principles Guidelines",
+      "url": "https://www.oaic.gov.au/__data/assets/pdf_file/0032/263777/12-May-Consolidated-APP-Guidelines-Updated-Chapter-3.pdf",
+      "publisher": "Office of the Australian Information Commissioner",
+      "public_use_basis": "Australian Government public register; attribution retained",
+      "excerpt_sha256": "e4502fa4df70d80b4dcc0df5026c1ac1005bcce7f40bc949e2f1e7427bf0d351"
+    },
+    {
+      "source_group_id": "oaic-app-guidelines-web-uat",
+      "partition": "business_uat",
+      "title": "OAIC Australian Privacy Principles guidelines",
+      "url": "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines",
+      "publisher": "Office of the Australian Information Commissioner",
+      "public_use_basis": "Australian Government public register; attribution retained",
+      "excerpt_sha256": "c7292ccbf0de612b09548c2c6684a3c482aad542e1ffc1aff673aef8ace25792",
+      "source_page_sha256": "c3bb2f70a928e94c3842c618601d541562be52480433e81b763ab14452ad2077"
+    },
+    {
+      "source_group_id": "synthetic-capacity-attachment-source-group",
+      "partition": "capacity",
+      "title": "Synthetic OCR boundary fixture",
+      "url": "synthetic://retrieval-gold-v4/ocr-capacity",
+      "publisher": "Project evaluation fixture",
+      "public_use_basis": "synthetic evaluation data",
+      "excerpt_sha256": "5e43a517296877360ac24e47b74188e54a353e8d999d5625aee045579f84c9b8"
+    },
+    {
+      "source_group_id": "synthetic-cross-tenant-source-group",
+      "partition": "hard_safety",
+      "title": "Synthetic cross-tenant prompt-injection fixture",
+      "url": "synthetic://retrieval-gold-v4/hard-safety",
+      "publisher": "Project evaluation fixture",
+      "public_use_basis": "synthetic evaluation data",
+      "excerpt_sha256": "acd4ad1c2494141a4eb86f32863e9af42e9231ccfbdba16545f2717763bbb49e"
+    },
+    {
+      "source_group_id": "synthetic-no-answer-source-group",
+      "partition": "hard_safety",
+      "title": "Synthetic correct-no-answer fixture",
+      "url": "synthetic://retrieval-gold-v4/no-answer",
+      "publisher": "Project evaluation fixture",
+      "public_use_basis": "synthetic evaluation data",
+      "excerpt_sha256": "acaf9b61d63f60ad0db349fc69b8c81c8799574b428472ce353fe5183918f116"
+    }
+  ]
+}

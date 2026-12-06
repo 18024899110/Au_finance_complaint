@@ -1,0 +1,36 @@
+{
+  "schema_version": "export-renderer-candidate-v1",
+  "evaluated_at": "2026-08-18T03:10:00Z",
+  "host_architecture": "linux/amd64 via Docker Desktop Linux engine",
+  "candidates": [
+    {
+      "candidate_id": "gotenberg-8.36.0-libreoffice",
+      "image": "gotenberg/gotenberg:8.36.0-libreoffice",
+      "immutable_reference": "gotenberg/gotenberg@sha256:88f9cc4a8b9468443220a0b945174c794880c1b6d3d583efba6e2319e509ac92",
+      "image_id": "sha256:88f9cc4a8b9468443220a0b945174c794880c1b6d3d583efba6e2319e509ac92",
+      "image_size_bytes": 437032086,
+      "renderer": "Gotenberg LibreOffice PDF engine",
+      "renderer_version": "8.36.0",
+      "office_version": "LibreOffice 26.2.5.2 620(Build:2)",
+      "font_manifest_hash": "30cabd5829763e80df83835e958a6c2d0500c19ac93b1ab114ba905cde332b81",
+      "runtime_checks": {
+        "docker_pull": "passed",
+        "immutable_digest_inspection": "passed",
+        "no_network_container_start": "passed",
+        "container_proxy_environment": "absent",
+        "cve_scan": "blocked_requires_docker_scout_or_equivalent_scanner_login",
+        "docx_pdf_fidelity_matrix": "pending_implementation_and_approval",
+        "deterministic_repeat_conversion": "failed_creation_date_and_pdf_id_changed",
+        "trivy_follow_up_2026_08_22": "blocked_vulnerability_db_download_did_not_complete",
+        "trivy_offline_follow_up_2026_08_22": "blocked_first_run_database_missing",
+        "qpdf_deterministic_id_follow_up_2026_08_22": "failed_normalized_outputs_still_differ"
+      },
+      "license_evidence": [
+        "Gotenberg repository LICENSE: MIT",
+        "LibreOffice package copyright: MPL-2.0 with bundled third-party license notices"
+      ],
+      "approval_status": "pending_security_scan_and_user_approval",
+      "activation_eligible": false
+    }
+  ]
+}

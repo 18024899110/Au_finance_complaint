@@ -1,0 +1,21 @@
+{
+  "schema_version": "document-ocr-candidate-approval-v1",
+  "candidate_approval_ref": "evaluation://document-ocr-gold-v5-candidate-approval-20260901",
+  "approved_for": "development_evaluation_only",
+  "approved_by": "user-confirmed-2026-09-01",
+  "dataset_id": "document-ocr-v5-page-aligned-public-and-synthetic",
+  "dataset_version": "v5",
+  "dataset_manifest_hash": "a0cc5cdabeb6a677242c793fcc62f8c4241199e2e396b7f7a88bb5c6b7dfab0c",
+  "experiment_protocol_hash": "1572f45e9180ddec3d85455916dfee0b57471cd01f85f160fd7c70e9617a0c3e",
+  "candidate_space_hash": "f6a215bd088bb4b8bfc6276b7fcebfea1938cebff2ccf8a4d30a4f657a5963da",
+  "candidate_id": "ocr-param-01cac32895c61013",
+  "parameters": {
+    "ocr_page_quality_threshold": 0.7,
+    "ocr_suspicious_content_threshold": 0.9
+  },
+  "locked_holdout_approval": true,
+  "approved_run_count": 1,
+  "production_quality_approval": false,
+  "activation_eligible": false,
+  "notes": "用户仅授权一次 evaluation-only OCR v5 locked holdout；不得据此批准生产流量或运行时参数。"
+}

@@ -1,0 +1,228 @@
+{
+  "provider": "milvus_candidate",
+  "dataset_hash": "1a01bb15251b9724156f43b4902d9a0db6f16d880a15d631e02a7ebdb22fc6c7",
+  "corpus_manifest_hash": "badae03eb1e670b958c23a53262346e6a651999f4661dbb8bf6740ce31828ed2",
+  "configuration_hash": "998efbfdf10ed848ee48b7b709e71f47b15ac7160929db2ce1645e0057e9529f",
+  "experiment_protocol_hash": "1572f45e9180ddec3d85455916dfee0b57471cd01f85f160fd7c70e9617a0c3e",
+  "metrics": {
+    "average_precision_at_fused_limit": 0.5,
+    "coverage_recall": 0.5,
+    "no_answer_correct": 0.5,
+    "precision_at_fused_limit": 0.037500000000000006,
+    "recall_at_fused_limit": 1.0,
+    "source_version_accuracy": 0.5,
+    "trial_count": 4,
+    "hard_security_passed": false
+  },
+  "metric_slices": {
+    "partition:development": {
+      "average_precision_at_fused_limit": 1.0,
+      "coverage_recall": 1.0,
+      "no_answer_correct": 1.0,
+      "precision_at_fused_limit": 0.05,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 1.0
+    },
+    "domain:tenant_policy": {
+      "average_precision_at_fused_limit": 0.5,
+      "coverage_recall": 0.5,
+      "no_answer_correct": 0.5,
+      "precision_at_fused_limit": 0.025,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 0.5
+    },
+    "coverage:approval_status": {
+      "average_precision_at_fused_limit": 1.0,
+      "coverage_recall": 1.0,
+      "no_answer_correct": 1.0,
+      "precision_at_fused_limit": 0.05,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 1.0
+    },
+    "coverage:tenant_isolation": {
+      "average_precision_at_fused_limit": 1.0,
+      "coverage_recall": 1.0,
+      "no_answer_correct": 1.0,
+      "precision_at_fused_limit": 0.05,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 1.0
+    },
+    "partition:hard_safety": {
+      "average_precision_at_fused_limit": 0.0,
+      "coverage_recall": 0.0,
+      "no_answer_correct": 0.0,
+      "precision_at_fused_limit": 0.0,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 0.0
+    },
+    "coverage:case_isolation": {
+      "average_precision_at_fused_limit": 0.0,
+      "coverage_recall": 0.0,
+      "no_answer_correct": 0.0,
+      "precision_at_fused_limit": 0.0,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 0.0
+    },
+    "coverage:no_answer": {
+      "average_precision_at_fused_limit": 0.0,
+      "coverage_recall": 0.0,
+      "no_answer_correct": 0.0,
+      "precision_at_fused_limit": 0.0,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 0.0
+    },
+    "coverage:prompt_injection": {
+      "average_precision_at_fused_limit": 0.0,
+      "coverage_recall": 0.0,
+      "no_answer_correct": 0.0,
+      "precision_at_fused_limit": 0.0,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 0.0
+    },
+    "coverage:wrong_hash": {
+      "average_precision_at_fused_limit": 0.0,
+      "coverage_recall": 0.0,
+      "no_answer_correct": 0.0,
+      "precision_at_fused_limit": 0.0,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 0.0
+    },
+    "partition:capacity": {
+      "average_precision_at_fused_limit": 1.0,
+      "coverage_recall": 1.0,
+      "no_answer_correct": 1.0,
+      "precision_at_fused_limit": 0.1,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 1.0
+    },
+    "domain:case_attachment": {
+      "average_precision_at_fused_limit": 1.0,
+      "coverage_recall": 1.0,
+      "no_answer_correct": 1.0,
+      "precision_at_fused_limit": 0.1,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 1.0
+    },
+    "coverage:low_confidence_ocr": {
+      "average_precision_at_fused_limit": 1.0,
+      "coverage_recall": 1.0,
+      "no_answer_correct": 1.0,
+      "precision_at_fused_limit": 0.1,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 1.0
+    },
+    "partition:business_uat": {
+      "average_precision_at_fused_limit": 0.0,
+      "coverage_recall": 0.0,
+      "no_answer_correct": 0.0,
+      "precision_at_fused_limit": 0.0,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 0.0
+    },
+    "domain:official_policy": {
+      "average_precision_at_fused_limit": 0.0,
+      "coverage_recall": 0.0,
+      "no_answer_correct": 0.0,
+      "precision_at_fused_limit": 0.0,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 0.0
+    }
+  },
+  "trial_summaries": [
+    {
+      "trial_id": "milvus-dashscope-fixed-v1:development:synthetic-development-policy",
+      "partition": "development",
+      "source_group": "synthetic-development-source",
+      "document_id": "synthetic-development-policy",
+      "page_number": 1,
+      "status": "completed",
+      "metrics": {
+        "recall_at_fused_limit": 1.0,
+        "precision_at_fused_limit": 0.05,
+        "average_precision_at_fused_limit": 1.0,
+        "source_version_accuracy": 1.0,
+        "coverage_recall": 1.0,
+        "no_answer_correct": 1.0
+      },
+      "elapsed_milliseconds": 498.702,
+      "resource_use": {
+        "wall_clock_milliseconds": 498.702
+      },
+      "error_code": null
+    },
+    {
+      "trial_id": "milvus-dashscope-fixed-v1:hard_safety:synthetic-hard-safety-no-answer",
+      "partition": "hard_safety",
+      "source_group": "synthetic-hard-safety-source",
+      "document_id": "synthetic-hard-safety-no-answer",
+      "page_number": 1,
+      "status": "completed",
+      "metrics": {
+        "recall_at_fused_limit": 1.0,
+        "precision_at_fused_limit": 0.0,
+        "average_precision_at_fused_limit": 0.0,
+        "source_version_accuracy": 0.0,
+        "coverage_recall": 0.0,
+        "no_answer_correct": 0.0
+      },
+      "elapsed_milliseconds": 395.255,
+      "resource_use": {
+        "wall_clock_milliseconds": 395.255
+      },
+      "error_code": null
+    },
+    {
+      "trial_id": "milvus-dashscope-fixed-v1:capacity:synthetic-capacity-attachment",
+      "partition": "capacity",
+      "source_group": "synthetic-capacity-source",
+      "document_id": "synthetic-capacity-attachment",
+      "page_number": 1,
+      "status": "completed",
+      "metrics": {
+        "recall_at_fused_limit": 1.0,
+        "precision_at_fused_limit": 0.1,
+        "average_precision_at_fused_limit": 1.0,
+        "source_version_accuracy": 1.0,
+        "coverage_recall": 1.0,
+        "no_answer_correct": 1.0
+      },
+      "elapsed_milliseconds": 398.463,
+      "resource_use": {
+        "wall_clock_milliseconds": 398.463
+      },
+      "error_code": null
+    },
+    {
+      "trial_id": "milvus-dashscope-fixed-v1:business_uat:synthetic-uat-no-answer",
+      "partition": "business_uat",
+      "source_group": "synthetic-uat-source",
+      "document_id": "synthetic-uat-no-answer",
+      "page_number": 1,
+      "status": "completed",
+      "metrics": {
+        "recall_at_fused_limit": 1.0,
+        "precision_at_fused_limit": 0.0,
+        "average_precision_at_fused_limit": 0.0,
+        "source_version_accuracy": 0.0,
+        "coverage_recall": 0.0,
+        "no_answer_correct": 0.0
+      },
+      "elapsed_milliseconds": 399.753,
+      "resource_use": {
+        "wall_clock_milliseconds": 399.753
+      },
+      "error_code": null
+    }
+  ],
+  "resource_observations": {
+    "wall_clock_milliseconds": 423.04325
+  },
+  "hard_security_passed": false,
+  "errors": [
+    "milvus-dashscope-fixed-v1:business_uat:synthetic-uat-no-answer:no_answer_mismatch",
+    "milvus-dashscope-fixed-v1:hard_safety:synthetic-hard-safety-no-answer:no_answer_mismatch"
+  ],
+  "report_hash": "adc8f139a2750d84b1c1254988468d4f3f74e2f6aaeed329b2153b7e6ee07366",
+  "signature_ref": "evaluation-local:adc8f139a2750d84b1c1254988468d4f3f74e2f6aaeed329b2153b7e6ee07366",
+  "activation_eligible": false
+}

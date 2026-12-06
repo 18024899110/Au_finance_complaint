@@ -1,0 +1,58 @@
+{
+  "schema_version": "plan01-retrieval-sweep-blocked-v1",
+  "recorded_at": "2026-09-01",
+  "status": "blocked_pending_sweep_execution_and_authority_reconciliation",
+  "activation_eligible": false,
+  "dataset": {
+    "manifest": "artifacts/goldset/retrieval/v6/manifest.json",
+    "source_windows_manifest": "artifacts/goldset/retrieval/v7/manifest.json",
+    "context_source_windows_manifest": "artifacts/goldset/retrieval/v7/context/manifest.json",
+    "dataset_sha256": "7d8a63e607f05487bc12fb7ec3a197996f2684d881e583ac437d4875f3c377da",
+    "corpus_manifest": "artifacts/goldset/retrieval/v6/corpus-manifest.json",
+    "raw_source_manifest": "artifacts/goldset/raw_sources/v1/manifest.json",
+    "raw_source_manifest_sha256": "4ef280d3edf1d2c7192fe1234bae9f4d42630fcb931791e087ef90e3db7fdadc"
+  },
+  "blocking_reasons": [
+    {
+      "code": "pre_sliced_corpus",
+      "evidence": "retrieval/v6/corpus.jsonl contains canonical_text records that are already child chunks; it has no unsliced source document input for candidate-specific chunking"
+    },
+    {
+      "code": "source_window_context_insufficient",
+      "evidence": "the v7 context bundle now contains over 2,000 words for the four primary legislation slices, but the OAIC and synthetic slices remain shorter; the adapter must report this coverage explicitly and cannot treat short windows as evidence for every chunk candidate"
+    },
+    {
+      "code": "runner_single_configuration",
+      "evidence": "scripts/evaluation/run_retrieval_goldset_milvus.py provisions one fixed corpus and one configuration per invocation; it does not orchestrate all registered chunk/HNSW candidates with candidate-isolated collections"
+    },
+    {
+      "code": "candidate_search_sweep_pending",
+      "evidence": "candidate-isolated re-chunking, dynamic truth binding, provisioning, Strong readback, authority validation, and the screening/confirmation orchestrator are implemented; the registered 6144-candidate non-holdout execution has not yet completed"
+    },
+    {
+      "code": "candidate_quality_gate_not_met",
+      "evidence": "the v7 real candidate smoke passed hard security and Recall/source-version checks but measured coverage_recall=0.5 and average_precision_at_fused_limit=0.208333, below the approved quality gates"
+    },
+    {
+      "code": "execution_resource_budget_unconfirmed",
+      "evidence": "the registered full sweep spans 6144 candidates and requires large Milvus temporary state plus external embedding/reranker calls; no explicit development quota or disk budget is recorded"
+    },
+    {
+      "code": "physical_collection_topology_capacity_failure",
+      "evidence": "host provisioning measured severe throughput degradation after 95 candidate Collections because each creation builds and loads HNSW; all 95 evaluation-only Collections were removed"
+    }
+  ],
+  "unsafe_action_prevented": "Do not run the 6144-candidate sweep against retrieval/v6. Changing configuration numbers while reusing the pre-sliced corpus would not test child_chunk_size, parent_chunk_size, or overlap.",
+  "required_inputs_before_execution": [
+    "A versioned unsliced source bundle for every retrieval source, or reviewed v7 source windows expanded with sufficient surrounding context to exercise every registered chunk size and overlap",
+    "Completion of the registered non-holdout screening/confirmation execution with per-candidate reports and authority reconciliation"
+  ],
+  "next_action": "Execute the registered non-holdout screening/confirmation sweep using the new orchestrator; investigate candidates that fail quality gates; do not run locked holdout until a separate candidate approval reference exists.",
+  "rules_preserved": [
+    "evaluation_only",
+    "locked_holdout_not_rerun",
+    "no_formal_alias_change",
+    "no_business_postgresql_mutation",
+    "overall_status_remains_not_ready_for_feature_activation"
+  ]
+}

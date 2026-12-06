@@ -1,0 +1,8 @@
+{
+  "corpus_id": "retrieval-corpus-v3-public-candidate",
+  "version": "v3",
+  "governance_basis": "rights-cleared public Australian legislation excerpts plus isolated synthetic hard-safety fixture; evaluation-only",
+  "records_file": "corpus.jsonl",
+  "records_sha256": "27e667c161c7c718f0271872cd8df49b6996294a2b7d0b172b4ccb2641f8ed43",
+  "corpus_manifest_sha256": "4b2603f44404bf6a6c39e7898ade12d0ffbde2a17498117ee0b1a7cd29d51d32"
+}

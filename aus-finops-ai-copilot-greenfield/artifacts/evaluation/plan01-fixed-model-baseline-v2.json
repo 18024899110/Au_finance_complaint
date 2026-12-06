@@ -1,0 +1,27 @@
+{
+  "artifact_id": "plan01-fixed-model-baseline-v2",
+  "status": "fixed_development_evaluation_baseline",
+  "approved_by": "user-confirmed-2026-08-28",
+  "activation_eligible": false,
+  "change_reason": "model-candidate-comparison-deferred; parameter evaluation remains governed",
+  "agent_model": {
+    "provider": "openai_compatible_relay",
+    "model": "gpt-5.6-terra",
+    "purpose": "fixed_baseline_for_agent_evaluation"
+  },
+  "embedding": {
+    "provider": "dashscope_openai_compatible",
+    "model": "text-embedding-v4",
+    "dimensions": 1024,
+    "purpose": "fixed_baseline_for_retrieval_parameter_evaluation",
+    "provider_data_processing_review": "required_before_real_data"
+  },
+  "reranker": {
+    "provider": "self_hosted",
+    "model": "BAAI/bge-reranker-v2-m3",
+    "purpose": "fixed_second_stage_reranker_baseline",
+    "availability": "not_yet_verified"
+  },
+  "fallback": "disabled_by_design",
+  "baseline_sha256": "28b024e25ea020560dd4d8a21d09b18319a397c71238f3f4d0d45661dcc08d67"
+}

@@ -1,0 +1,59 @@
+{
+  "matrix_version": "preapproval-v1",
+  "evaluation_date": "2026-08-18",
+  "candidates": [
+    {
+      "candidate_id": "gotenberg-8.36.0-libreoffice-amd64",
+      "purpose": "Canonical DOCX-to-PDF candidate; no runtime activation",
+      "source_tag": "8.36.0-libreoffice",
+      "exact_image_reference": "gotenberg/gotenberg@sha256:88f9cc4a8b9468443220a0b945174c794880c1b6d3d583efba6e2319e509ac92",
+      "platform": "linux/amd64",
+      "source_reference": "https://hub.docker.com/r/gotenberg/gotenberg",
+      "evidence": {
+        "exact_image_reference": "verified",
+        "platform": "verified",
+        "license": "evidence_collected_pending_legal_review",
+        "font_manifest": "verified",
+        "security_scan": "blocked_scanner_login_required",
+        "no_network_render": "verified",
+        "docx_fixture": "not_executed",
+        "pdf_fixture": "not_executed",
+        "crash_retry_publish": "not_executed",
+        "deterministic_metadata": "failed_creation_date_and_pdf_id_changed",
+        "trivy_follow_up_2026_08_22": "blocked_vulnerability_db_download_did_not_complete",
+        "trivy_offline_follow_up_2026_08_22": "blocked_first_run_database_missing",
+        "qpdf_deterministic_id_follow_up_2026_08_22": "failed_normalized_outputs_still_differ"
+      },
+      "decision": "pending_security_scan_and_user_approval"
+    },
+    {
+      "candidate_id": "collabora-code-26.04.3.1.1-amd64",
+      "purpose": "DOCX-to-PDF candidate only; no runtime activation",
+      "source_tag": "26.04.3.1.1",
+      "exact_image_reference": "docker.io/collabora/code@sha256:b535b0f3c1cb8b5b43c8225172c8dac3cda55d07864360db7700e782d197c2a1",
+      "manifest_list_digest": "sha256:6b70f91f0b6e9c76f75f162f58ef0a12cf9415d78e14713d33c0318ddc4a2cc0",
+      "platform": "linux/amd64",
+      "source_reference": "https://hub.docker.com/r/collabora/code",
+      "evidence": {
+        "exact_image_reference": "verified",
+        "platform": "verified",
+        "license": "pending_legal_review",
+        "font_manifest": "not_collected",
+        "security_scan": "blocked_scanner_login_required",
+        "no_network_render": "failed",
+        "docx_fixture": "not_executed",
+        "pdf_fixture": "not_executed",
+        "crash_retry_publish": "not_executed"
+      },
+      "blockers": [
+        "Exact image was pulled and inspected. Its entrypoint is the Collabora WebSocket server coolwsd, not a documented one-shot DOCX-to-PDF provider.",
+        "The image has no /bin/sh, preventing the required minimal isolated inspection/fixture runner convention.",
+        "A --network none invocation of coolwsd did not create a render artifact and failed while creating its jail filesystem under Docker Desktop's security restrictions.",
+        "No locally installed vulnerability scanner is available; Docker Scout is installed but requires Docker account authentication before it will scan.",
+        "License and bundled-font notices need collection from the exact local image and legal review.",
+        "No approved python-docx dependency, renderer provider, or artifact-publish adapter exists in the Greenfield runtime."
+      ],
+      "decision": "rejected_for_renderer_provider"
+    }
+  ]
+}

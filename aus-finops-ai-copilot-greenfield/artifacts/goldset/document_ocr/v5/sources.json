@@ -1,0 +1,14 @@
+{
+  "raw_source_manifest": "../../raw_sources/v1/manifest.json",
+  "raw_source_manifest_sha256": "4ef280d3edf1d2c7192fe1234bae9f4d42630fcb931791e087ef90e3db7fdadc",
+  "official_pdf_source_id": "oaic-app-guidelines-chapter-3",
+  "truth_method": "independent native PDF text extraction for pages 2-3; manually verified cover text for page 1 image mark",
+  "synthetic_fixtures": [
+    "synthetic-capacity-v3",
+    "synthetic-business-uat-v3",
+    "synthetic-hard-safety-v3",
+    "synthetic-holdout-v3"
+  ],
+  "rights_review_status": "candidate_for_manual_review",
+  "production_knowledge_approval": false
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Approved Document/OCR evaluation candidates",
+  "description": "This schema registers the approval evidence required before locked-holdout execution. It does not approve runtime threshold activation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "candidate_approval_ref",
+    "protocol_hash",
+    "candidate_configurations"
+  ],
+  "properties": {
+    "candidate_approval_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protocol_hash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidate_configurations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "candidate_id",
+          "page_quality_score_candidates",
+          "suspicious_score_threshold_candidates",
+          "configuration_hash"
+        ],
+        "properties": {
+          "candidate_id": {"type": "string", "minLength": 1},
+          "page_quality_score_candidates": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "number", "minimum": 0, "maximum": 1}
+          },
+          "suspicious_score_threshold_candidates": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "number", "minimum": 0, "maximum": 1}
+          },
+          "configuration_hash": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "corpus_id": "retrieval-corpus-v2",
+  "version": "v2",
+  "governance_basis": "synthetic evaluation-only authority projection; no customer data",
+  "records_file": "corpus.jsonl",
+  "records_sha256": "c982706ec295602af300ef1de7280b506a1cda2b7a5c2ce6e485dd9ed7c1b999",
+  "corpus_manifest_sha256": "badae03eb1e670b958c23a53262346e6a651999f4661dbb8bf6740ce31828ed2"
+}

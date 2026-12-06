@@ -1,0 +1,41 @@
+{
+  "schema_version": "plan01-two-stage-sweep-plan-v1",
+  "approval_ref": "evaluation://plan01-thresholds-20260901",
+  "approved_for": "development_evaluation_only",
+  "candidate_space_ref": {
+    "artifact_id": "plan01-parameter-space-v2",
+    "sha256": "f6a215bd088bb4b8bfc6276b7fcebfea1938cebff2ccf8a4d30a4f657a5963da"
+  },
+  "screening": {
+    "seeds": [101, 202, 303],
+    "partitions": ["development", "capacity"],
+    "candidate_count": {
+      "retrieval": 6144,
+      "ocr": 9
+    }
+  },
+  "confirmation": {
+    "seeds": [101, 202, 303],
+    "partitions": ["development", "capacity"],
+    "candidate_count": {
+      "retrieval": 24,
+      "ocr": 9
+    }
+  },
+  "locked_holdout": {
+    "run_once_after_confirmation": true,
+    "seed": 101,
+    "partition": "locked_holdout",
+    "never_used_for_tuning": true,
+    "requires_approved_candidate_ref": true
+  },
+  "quality_gates": {
+    "retrieval_recall_at_fused_limit_overall_min": 0.9,
+    "retrieval_recall_at_fused_limit_required_slice_min": 0.8,
+    "ocr_character_error_rate_overall_max": 0.05,
+    "ocr_character_error_rate_required_slice_max": 0.08,
+    "retrieval_cold_path_p95_ms_max": 2000,
+    "retrieval_warm_path_p95_ms_max": 800
+  },
+  "activation_eligible": false
+}

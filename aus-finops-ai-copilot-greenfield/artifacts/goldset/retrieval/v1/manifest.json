@@ -1,0 +1,10 @@
+{
+  "dataset_id": "retrieval-gold-v1",
+  "version": "v1",
+  "governance_basis": "synthetic test data only; no customer Case, attachment, message, policy body, or query",
+  "queries_file": "queries.jsonl",
+  "queries_sha256": "6419779c6355934db4b05ab2156398a1d6c129b1ec24ee736424bb3ef5867eb5",
+  "corpus_manifest_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "experiment_protocol_sha256": "7743d4726de08d777ccfb9a544d029379f7c0d4ddaa85f33595eea97853cfabc",
+  "dataset_sha256": "48f62043dab0e87a2cd54d821b76a185fa35b5a6aed213b7e79da1fdc9e0dfcd"
+}

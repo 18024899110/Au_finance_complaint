@@ -1,0 +1,10 @@
+{
+  "dataset_id": "document-ocr-v4-downloaded-public-and-synthetic",
+  "version": "v4",
+  "governance_basis": "downloaded rights-cleared OAIC public PDF plus synthetic OCR safety fixtures; evaluation-only",
+  "pages_file": "pages.jsonl",
+  "pages_sha256": "278a1a02579f540ff22aac507d449aee66aee54ff00a05fa6cb968015c62ca8d",
+  "experiment_protocol_sha256": "1572f45e9180ddec3d85455916dfee0b57471cd01f85f160fd7c70e9617a0c3e",
+  "raw_source_manifest_sha256": "4ef280d3edf1d2c7192fe1234bae9f4d42630fcb931791e087ef90e3db7fdadc",
+  "dataset_sha256": "7db8c1ce55d6a4cd037e51b686917f6e9a0a0e31cda2a6d99817e6210a470ccd"
+}

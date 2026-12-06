@@ -1,0 +1,64 @@
+{
+  "candidate_id": "official-async-postgres-saver-3.1.2",
+  "checks": [
+    {
+      "detail": "installed exact version",
+      "name": "package:langgraph",
+      "passed": true
+    },
+    {
+      "detail": "installed exact version",
+      "name": "package:langgraph-checkpoint-postgres",
+      "passed": true
+    },
+    {
+      "detail": "installed exact version",
+      "name": "package:psycopg",
+      "passed": true
+    },
+    {
+      "detail": "AsyncPostgresSaver importable",
+      "name": "official_async_saver_import",
+      "passed": true
+    },
+    {
+      "detail": "setup executed twice",
+      "name": "setup_idempotent",
+      "passed": true
+    },
+    {
+      "detail": "separate checkpoint threads persisted",
+      "name": "thread_id_isolation",
+      "passed": true
+    },
+    {
+      "detail": "resumed=['first', 'second']; calls={'first': 2, 'second': 2}",
+      "name": "two_node_connection_restart_resume",
+      "passed": false
+    },
+    {
+      "detail": "checkpoint schema is the only configured search path",
+      "name": "schema_search_path",
+      "passed": true
+    },
+    {
+      "detail": "checkpoint identity can read public.cases",
+      "name": "business_table_access_denied",
+      "passed": false
+    },
+    {
+      "detail": "temporary schema removed",
+      "name": "temporary_schema_cleanup",
+      "passed": true
+    }
+  ],
+  "evaluated_at": "2026-08-16T03:01:52.198979+00:00",
+  "official_evidence_urls": [
+    "https://pypi.org/project/langgraph/1.2.11/",
+    "https://pypi.org/project/langgraph-checkpoint-postgres/3.1.2/",
+    "https://langchain-ai.github.io/langgraph/how-tos/persistence-postgres/"
+  ],
+  "passed": false,
+  "report_sha256": "2a7d31f61af29ec350d22d5f7c5d7a4bef3d682c20f163f622be0a2c154178dd",
+  "schema_version": 1
+}

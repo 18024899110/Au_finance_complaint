@@ -1,0 +1,28 @@
+{
+  "schema_version": "retrieval-candidate-approval-v1",
+  "candidate_approval_ref": "evaluation://retrieval-gold-v6-candidate-approval-20260901",
+  "approved_for": "development_evaluation_only",
+  "approved_by": "user-confirmed-2026-09-01",
+  "dataset_id": "retrieval-gold-v6-source-version-corrected",
+  "dataset_version": "v6",
+  "dataset_hash": "7d8a63e607f05487bc12fb7ec3a197996f2684d881e583ac437d4875f3c377da",
+  "corpus_manifest_hash": "a7f362891b88b8ed454e3f48aa2390e8bfc75f75eae1b6f6cd92329844cf9e72",
+  "experiment_protocol_hash": "1572f45e9180ddec3d85455916dfee0b57471cd01f85f160fd7c70e9617a0c3e",
+  "configuration_hash": "e26a611b61af0e1c0d88e5dfbe01811e57180968c3f34d94ae7cf385b72bb12d",
+  "candidate_id": "milvus-dashscope-fixed-v1",
+  "embedding": {
+    "provider": "dashscope_openai_compatible",
+    "model": "text-embedding-v4",
+    "dimensions": 1024
+  },
+  "reranker": {
+    "provider": "self_hosted",
+    "model": "BAAI/bge-reranker-v2-m3",
+    "cutoff": 0.6
+  },
+  "locked_holdout_approval": true,
+  "approved_run_count": 1,
+  "production_knowledge_approval": false,
+  "activation_eligible": false,
+  "notes": "用户确认仅授权一次 v6 locked holdout evaluation；不得据此批准生产流量、Alias 激活或运行时参数。"
+}

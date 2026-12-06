@@ -1,0 +1,9 @@
+{
+  "dataset_id": "draft-compliance-v1",
+  "version": "v1",
+  "governance_basis": "synthetic test data only; no customer Case, attachment, message, Draft, or policy body",
+  "examples_file": "examples.jsonl",
+  "examples_sha256": "a0068bfa3ff5cfe4fbdc1743f359f5c190c5d8afd8887c06ba89793605fdb8ab",
+  "experiment_protocol_sha256": "7743d4726de08d777ccfb9a544d029379f7c0d4ddaa85f33595eea97853cfabc",
+  "dataset_sha256": "9f1fed41a3c63b4757bc10bc8b8568fda01f03ace7d6f8a614d64b4777ab76a1"
+}

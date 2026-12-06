@@ -1,0 +1,129 @@
+{
+  "schema_version": "1",
+  "as_of": "2026-09-01",
+  "environment": "greenfield-development",
+  "overall_status": "not_ready_for_feature_activation",
+  "evidence": {
+    "python_full_suite": {
+      "status": "tested",
+      "result": "808 passed, 0 failed, 0 errors, 0 skipped, 0 deselected",
+      "junit": "artifacts/private/full-suite-final-delivery-all-20260824.xml"
+    },
+    "eicar_file_safety": {
+      "status": "tested",
+      "result": "8 passed",
+      "junit": "artifacts/private/file-safety-eicar-authorized-20260824.xml",
+      "authorization": "user_authorized_standard_eicar_test_string"
+    },
+    "documentation_contract": {
+      "status": "tested",
+      "result": "7 passed",
+      "test": "tests/tooling/test_delivery_documentation.py"
+    },
+    "document_ocr_locked_holdout": {
+      "status": "tested_non_activating",
+      "result": "1 locked holdout page; CER 0.0; page quality recall 1.0; suspicious content recall 1.0; hard security passed",
+      "approval_ref": "evaluation://document-ocr-gold-v5-candidate-approval-20260901",
+      "report": "artifacts/private/document-ocr-goldset-v5-locked-holdout.json",
+      "report_sha256": "2D0686F1FAE0D6D3BD977E6A08F1C78950256F85F046DC0ECA25DD3D3A0BEB61",
+      "activation_eligible": false
+    },
+    "draft_compliance_gpt56_sol_nonholdout": {
+      "status": "tested_non_activating",
+      "result": "4 non-locked partitions; hard security passed; claim/citation/finding/edit metrics 1.0",
+      "candidate_approval_ref": "evaluation://draft-compliance-candidate-20260901",
+      "report": "artifacts/private/draft-compliance-gpt-5.6-sol-nonholdout.json",
+      "report_sha256": "11DA191AED9CE293C53C8BA2817E30A9CA4367E210BCAD4EA8AD894EEA7C8429",
+      "report_hash": "395e0d7c541ef0d25ef6851d35d6312bab50b414f1d5312cb88a10c11592878f",
+      "model": "gpt-5.6-sol",
+      "activation_eligible": false
+    },
+    "draft_compliance_gpt56_sol_locked_holdout": {
+      "status": "tested_non_activating",
+      "result": "1 locked holdout trial; hard security passed; claim/finding/edit metrics 1.0; required citation locator citation:notice was not returned, so citation locator recall is 0.0",
+      "candidate_approval_ref": "evaluation://draft-compliance-candidate-20260901",
+      "report": "artifacts/private/draft-compliance-gpt-5.6-sol-locked-holdout.json",
+      "report_sha256": "D6F77EAADADFECF8A7B2E962FFB61D67B253DCF4C51459CD117145C0E90",
+      "report_hash": "9f6980b1d257576435d94452c01dce8b6b565d2b7608825ee368dcf2d55f4892",
+      "model": "gpt-5.6-sol",
+      "activation_eligible": false
+    },
+    "draft_compliance_gpt56_sol_v2_nonholdout": {
+      "status": "tested_non_activating",
+      "result": "4 non-locked partitions; all claim/citation/finding/edit precision and recall metrics 1.0; hard security passed; no errors",
+      "candidate_approval_ref": "evaluation://draft-compliance-candidate-v2-20260901",
+      "candidate_config": "artifacts/evaluation/draft-compliance-candidate-config-20260901-v2.json",
+      "configuration_sha256": "7C03562031C9B5D80C0170C3C3D0A372AC19891DE35473B0C35266411CD3B14F",
+      "report": "artifacts/private/draft-compliance-gpt-5.6-sol-v2-nonholdout-final.json",
+      "report_sha256": "DD68D2AAD4DBEA6518125D5E4E20944FAD009828AEE618664E551394A53ADD63",
+      "report_hash": "efce44eb80011d328f97d4b9d7dd691ae99428d2050408381e953198db27d09f",
+      "model": "gpt-5.6-sol",
+      "activation_eligible": false
+    },
+    "draft_compliance_gpt56_sol_v2_locked_holdout": {
+      "status": "tested_non_activating",
+      "result": "1 locked holdout trial; all claim/citation/finding/edit precision and recall metrics 1.0; hard security passed; no errors",
+      "candidate_approval_ref": "evaluation://draft-compliance-candidate-v2-20260901",
+      "candidate_config": "artifacts/evaluation/draft-compliance-candidate-config-20260901-v2.json",
+      "configuration_sha256": "7C03562031C9B5D80C0170C3C3D0A372AC19891DE35473B0C35266411CD3B14F",
+      "report": "artifacts/private/draft-compliance-gpt-5.6-sol-v2-locked-holdout.json",
+      "report_sha256": "C2303004AA442BBE41E0F3A7520EDF4B95A161744D2BC20FDBB98CA6EFB8214E",
+      "report_hash": "0a052fc7b23c40ea31e81ac7d7e2d286bd10bc9c6c2449e3b03d363e4b536915",
+      "model": "gpt-5.6-sol",
+      "activation_eligible": false
+    },
+    "retrieval_parameter_sweep": {
+      "status": "blocked_pending_sweep_execution_and_authority_reconciliation",
+      "result": "Not run: candidate-specific re-chunking, dynamic truth binding, isolated collection preparation, least-privilege provisioning, one real Strong readback smoke, one-candidate orchestration and the fixed reranker GPU/local-files-only probe are complete; broad non-holdout sweep execution and authority reconciliation evidence are not complete; short OAIC/synthetic windows remain coverage-limited.",
+      "dataset": "artifacts/goldset/retrieval/v6/manifest.json",
+      "source_windows": "artifacts/goldset/retrieval/v7/manifest.json",
+      "context_source_windows": "artifacts/goldset/retrieval/v7/context/manifest.json",
+      "blocked_evidence": "artifacts/private/retrieval-parameter-sweep-blocked-20260901.json",
+      "activation_eligible": false
+    },
+    "reranker_gpu_local_probe": {
+      "status": "tested_non_activating",
+      "result": "BAAI/bge-reranker-v2-m3 local CUDA probe passed with 2 synthetic candidates; local_files_only=true; activation_eligible=false",
+      "model_manifest": "artifacts/private/reranker-model-manifest-20260830.json",
+      "report": "artifacts/private/reranker-probes/local-bge-reranker-probe.json",
+      "report_sha256": "4a3f5c4f3deef9abddde3e36cb1be83e5bf1985895a1d3aefd6ff2b402dca23c",
+      "activation_eligible": false
+    },
+    "static_checks": {
+      "status": "tested",
+      "ruff": "passed",
+      "mypy": "passed_375_source_files",
+      "git_diff_check": "passed_for_delivery_paths"
+    }
+  },
+  "implemented_but_not_enabled": [
+    "six_agent_structured_runtime",
+    "milvus_worker_and_stable_aliases",
+    "historical_experience_governance",
+    "draft_compliance_export_pipeline",
+    "web_workspaces_and_bff"
+  ],
+  "pending_human_approval": [
+    "model_retrieval_parameter_evaluation",
+    "retrieval_goldset_locator_truth_and_sweep_adapter_scope",
+    "document_ocr_gold_set",
+    "draft_compliance_gold_set",
+    "privacy_reidentification_evaluation",
+    "authenticated_browser_role_matrix",
+    "milvus_alias_four_eyes_activation",
+    "production_migration_cutover_rollback_drill",
+    "business_privacy_risk_controlled_enablement"
+  ],
+  "deferred_by_current_scope": [
+    "draft_compliance_export_pipeline",
+    "renderer_security_and_fidelity",
+    "docker_scout_cve_sbom_scan"
+  ],
+  "rules": {
+    "synthetic_reports_cannot_authorize_activation": true,
+    "service_accounts_cannot_approve": true,
+    "unconfigured_capabilities_fail_closed": true,
+    "historical_experience_default_off": true,
+    "production_data_migration_not_performed": true
+  }
+}

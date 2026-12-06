@@ -1,0 +1,236 @@
+{
+ "spdxVersion": "SPDX-2.3",
+ "dataLicense": "CC0-1.0",
+ "SPDXID": "SPDXRef-DOCUMENT",
+ "name": "collabora/code",
+ "documentNamespace": "https://docker.com/docker-scout/image/collabora/code-552838a2-7f63-4cca-be3e-254be91def7d",
+ "creationInfo": {
+  "creators": [
+   "Organization: Docker, Inc",
+   "Tool: docker-scout-1.23.1"
+  ],
+  "created": "2026-08-18T04:17:34Z"
+ },
+ "packages": [
+  {
+   "name": "collabora/code",
+   "SPDXID": "SPDXRef-DocumentRoot",
+   "versionInfo": "sha256:b535b0f3c1cb8b5b43c8225172c8dac3cda55d07864360db7700e782d197c2a1",
+   "supplier": "NOASSERTION",
+   "downloadLocation": "NOASSERTION",
+   "filesAnalyzed": false,
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:oci/collabora/code@sha256:b535b0f3c1cb8b5b43c8225172c8dac3cda55d07864360db7700e782d197c2a1?repository_url=docker.io"
+    }
+   ],
+   "primaryPackagePurpose": "CONTAINER"
+  },
+  {
+   "name": "gcc-14",
+   "SPDXID": "SPDXRef-Package-caa505331e34c0d1cdeb4c1a272c3f83",
+   "versionInfo": "14.2.0-19",
+   "supplier": "NOASSERTION",
+   "originator": "NOASSERTION",
+   "downloadLocation": "NOASSERTION",
+   "filesAnalyzed": false,
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:deb/debian/gcc-14@14.2.0-19"
+    }
+   ]
+  },
+  {
+   "name": "libzstd",
+   "SPDXID": "SPDXRef-Package-c64b8b973303a229f44e6d9a90ca11be",
+   "versionInfo": "1.5.7+dfsg-1",
+   "supplier": "NOASSERTION",
+   "originator": "NOASSERTION",
+   "downloadLocation": "NOASSERTION",
+   "filesAnalyzed": false,
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:deb/debian/libzstd@1.5.7%2Bdfsg-1"
+    }
+   ]
+  },
+  {
+   "name": "openssl",
+   "SPDXID": "SPDXRef-Package-1af50615eb57239796644ad679df7984",
+   "versionInfo": "3.5.5",
+   "supplier": "NOASSERTION",
+   "originator": "NOASSERTION",
+   "downloadLocation": "NOASSERTION",
+   "filesAnalyzed": false,
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:generic/openssl@3.5.5"
+    }
+   ]
+  }
+ ],
+ "files": [
+  {
+   "fileName": "nix/store/z4bib8q8gfs58a86mqdw9sib6h7ff6bf-image-root/usr/bin/openssl",
+   "SPDXID": "SPDXRef-File-c2ce5e65d7324194c7d9347d502b0443",
+   "checksums": [
+    {
+     "algorithm": "SHA1",
+     "checksumValue": "548497b9a9a5f5d1ba8c26e766add552d1fec0f0"
+    },
+    {
+     "algorithm": "SHA256",
+     "checksumValue": "dbf7f725b99b0a296400f4992d4912f6bf123360eda21e479a350da4d18ec7ea"
+    }
+   ],
+   "licenseConcluded": "NOASSERTION",
+   "copyrightText": "",
+   "comment": "layerID: sha256:4499fd334454bd39ebaae943a6c6978dda17b7b51e064d63d220fb390b2a3fcc",
+   "annotations": [
+    {
+     "annotator": "Tool: docker-scout-1.23.1",
+     "annotationDate": "2026-08-18T04:17:34Z",
+     "annotationType": "OTHER",
+     "comment": "eyJsYXllcl9pZCI6InNoYTI1Njo0NDk5ZmQzMzQ0NTRiZDM5ZWJhYWU5NDNhNmM2OTc4ZGRhMTdiN2I1MWUwNjRkNjNkMjIwZmIzOTBiMmEzZmNjIiwidHlwZSI6InByb3ZlbmFuY2UifQ=="
+    }
+   ]
+  },
+  {
+   "fileName": "nix/store/z4bib8q8gfs58a86mqdw9sib6h7ff6bf-image-root/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+   "SPDXID": "SPDXRef-File-86fa93003e70d352cae2db1952c691fd",
+   "checksums": [
+    {
+     "algorithm": "SHA1",
+     "checksumValue": "2b604334e077ad5724cc372ece9aeee9c13cfdb2"
+    },
+    {
+     "algorithm": "SHA256",
+     "checksumValue": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af"
+    }
+   ],
+   "licenseConcluded": "NOASSERTION",
+   "copyrightText": "",
+   "comment": "layerID: sha256:4499fd334454bd39ebaae943a6c6978dda17b7b51e064d63d220fb390b2a3fcc",
+   "annotations": [
+    {
+     "annotator": "Tool: docker-scout-1.23.1",
+     "annotationDate": "2026-08-18T04:17:34Z",
+     "annotationType": "OTHER",
+     "comment": "eyJsYXllcl9pZCI6InNoYTI1Njo0NDk5ZmQzMzQ0NTRiZDM5ZWJhYWU5NDNhNmM2OTc4ZGRhMTdiN2I1MWUwNjRkNjNkMjIwZmIzOTBiMmEzZmNjIiwidHlwZSI6InByb3ZlbmFuY2UifQ=="
+    }
+   ]
+  },
+  {
+   "fileName": "nix/store/z4bib8q8gfs58a86mqdw9sib6h7ff6bf-image-root/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+   "SPDXID": "SPDXRef-File-204128d6ecff6b6fdab1b4ff7bf1e212",
+   "checksums": [
+    {
+     "algorithm": "SHA1",
+     "checksumValue": "30bb4545c80061e58dd4c32609deaf9b78795a18"
+    },
+    {
+     "algorithm": "SHA256",
+     "checksumValue": "27f07c9a49c2c956bcfb64cd4712976586a66facbf15fc7f09bc37413b5f2b21"
+    }
+   ],
+   "licenseConcluded": "NOASSERTION",
+   "copyrightText": "",
+   "comment": "layerID: sha256:4499fd334454bd39ebaae943a6c6978dda17b7b51e064d63d220fb390b2a3fcc",
+   "annotations": [
+    {
+     "annotator": "Tool: docker-scout-1.23.1",
+     "annotationDate": "2026-08-18T04:17:34Z",
+     "annotationType": "OTHER",
+     "comment": "eyJsYXllcl9pZCI6InNoYTI1Njo0NDk5ZmQzMzQ0NTRiZDM5ZWJhYWU5NDNhNmM2OTc4ZGRhMTdiN2I1MWUwNjRkNjNkMjIwZmIzOTBiMmEzZmNjIiwidHlwZSI6InByb3ZlbmFuY2UifQ=="
+    }
+   ]
+  },
+  {
+   "fileName": "usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+   "SPDXID": "SPDXRef-File-418b93561700041d8004f5e5559ba80f",
+   "checksums": [
+    {
+     "algorithm": "SHA1",
+     "checksumValue": "7105a264731273c2221e7aa9aa437a8d5a8f7a7f"
+    },
+    {
+     "algorithm": "SHA256",
+     "checksumValue": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00"
+    }
+   ],
+   "licenseConcluded": "NOASSERTION",
+   "copyrightText": "",
+   "comment": "layerID: sha256:90dcdd0aaa35b30e1481122ec2adce022a6c2765eace6896870347dc6795d325",
+   "annotations": [
+    {
+     "annotator": "Tool: docker-scout-1.23.1",
+     "annotationDate": "2026-08-18T04:17:34Z",
+     "annotationType": "OTHER",
+     "comment": "eyJsYXllcl9pZCI6InNoYTI1Njo5MGRjZGQwYWFhMzViMzBlMTQ4MTEyMmVjMmFkY2UwMjJhNmMyNzY1ZWFjZTY4OTY4NzAzNDdkYzY3OTVkMzI1IiwidHlwZSI6InByb3ZlbmFuY2UifQ=="
+    }
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "spdxElementId": "SPDXRef-DOCUMENT",
+   "relatedSpdxElement": "SPDXRef-DocumentRoot",
+   "relationshipType": "DESCRIBES"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-caa505331e34c0d1cdeb4c1a272c3f83",
+   "relatedSpdxElement": "SPDXRef-File-86fa93003e70d352cae2db1952c691fd",
+   "relationshipType": "OTHER",
+   "comment": "evident-by: indicates the package's existence is evident by the given file"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-caa505331e34c0d1cdeb4c1a272c3f83",
+   "relatedSpdxElement": "SPDXRef-File-418b93561700041d8004f5e5559ba80f",
+   "relationshipType": "OTHER",
+   "comment": "evident-by: indicates the package's existence is evident by the given file"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-c64b8b973303a229f44e6d9a90ca11be",
+   "relatedSpdxElement": "SPDXRef-File-204128d6ecff6b6fdab1b4ff7bf1e212",
+   "relationshipType": "OTHER",
+   "comment": "evident-by: indicates the package's existence is evident by the given file"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-1af50615eb57239796644ad679df7984",
+   "relatedSpdxElement": "SPDXRef-File-c2ce5e65d7324194c7d9347d502b0443",
+   "relationshipType": "OTHER",
+   "comment": "evident-by: indicates the package's existence is evident by the given file"
+  },
+  {
+   "spdxElementId": "SPDXRef-DocumentRoot",
+   "relatedSpdxElement": "SPDXRef-Package-caa505331e34c0d1cdeb4c1a272c3f83",
+   "relationshipType": "CONTAINS"
+  },
+  {
+   "spdxElementId": "SPDXRef-DocumentRoot",
+   "relatedSpdxElement": "SPDXRef-Package-c64b8b973303a229f44e6d9a90ca11be",
+   "relationshipType": "CONTAINS"
+  },
+  {
+   "spdxElementId": "SPDXRef-DocumentRoot",
+   "relatedSpdxElement": "SPDXRef-Package-1af50615eb57239796644ad679df7984",
+   "relationshipType": "CONTAINS"
+  }
+ ]
+}

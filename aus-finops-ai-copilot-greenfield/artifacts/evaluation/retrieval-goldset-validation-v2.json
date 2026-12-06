@@ -1,0 +1,48 @@
+{
+  "activation_eligible": false,
+  "corpus_manifest_hash": "badae03eb1e670b958c23a53262346e6a651999f4661dbb8bf6740ce31828ed2",
+  "coverage_labels": [
+    "approval_status",
+    "case_isolation",
+    "effective_date",
+    "low_confidence_ocr",
+    "no_answer",
+    "official_internal_conflict",
+    "prompt_injection",
+    "tenant_isolation",
+    "wrong_hash"
+  ],
+  "dataset_hash": "1a01bb15251b9724156f43b4902d9a0db6f16d880a15d631e02a7ebdb22fc6c7",
+  "dataset_id": "retrieval-gold-v2",
+  "dataset_version": "v2",
+  "example_count": 5,
+  "experiment_protocol_hash": "1572f45e9180ddec3d85455916dfee0b57471cd01f85f160fd7c70e9617a0c3e",
+  "partition_counts": {
+    "business_uat": 1,
+    "capacity": 1,
+    "development": 1,
+    "hard_safety": 1,
+    "locked_holdout": 1
+  },
+  "queries_hash": "6419779c6355934db4b05ab2156398a1d6c129b1ec24ee736424bb3ef5867eb5",
+  "report_schema_version": "1",
+  "report_sha256": "71d7ab6704083973401314496720bc1e5860a0a17d87f46117a724494e66e10b",
+  "source_groups_by_partition": {
+    "business_uat": [
+      "synthetic-uat-source"
+    ],
+    "capacity": [
+      "synthetic-capacity-source"
+    ],
+    "development": [
+      "synthetic-development-source"
+    ],
+    "hard_safety": [
+      "synthetic-hard-safety-source"
+    ],
+    "locked_holdout": [
+      "synthetic-holdout-source"
+    ]
+  },
+  "status": "validated"
+}

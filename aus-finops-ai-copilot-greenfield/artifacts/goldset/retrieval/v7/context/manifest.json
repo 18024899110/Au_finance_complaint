@@ -1,0 +1,9 @@
+{
+  "bundle_id": "retrieval-source-windows-context-v7",
+  "version": "v7-context",
+  "source_windows_file": "source-windows-context.jsonl",
+  "source_windows_sha256": "1b19aba78fce43c783d27ee6435248c6be401dc1f2468d86258412ba33151c89",
+  "parent_manifest": "../manifest.json",
+  "evaluation_only": true,
+  "manifest_sha256": "8ecb2d22caa211af8c6a2fe2011f9f24a8430beba97669c1b5ed74e15cff3e1c"
+}

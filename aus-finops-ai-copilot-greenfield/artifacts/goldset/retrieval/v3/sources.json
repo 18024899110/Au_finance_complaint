@@ -1,0 +1,12 @@
+{
+  "collection_purpose": "evaluation-only retrieval Gold Set source register",
+  "retrieved_at_utc": "2026-08-31T00:00:00Z",
+  "rights_review_status": "candidate_for_manual_review",
+  "sources": [
+    {"source_group_id":"public-corporations-s912a-development","partition":"development","title":"Corporations Act 2001","url":"https://www.legislation.gov.au/C2004A00818/latest/text#s912A","publisher":"Federal Register of Legislation","public_use_basis":"Australian Government public legislation register; attribution retained","source_page_sha256":"f75c77ec270574d245ec43b2b3b7f4d64a8ae47539d5ed6951ce5a778d1b8332","excerpt_sha256":"6022214896a298bf789912f67c2568d0bf20bdb8ff5560ffb09336bb4ab1dfbe"},
+    {"source_group_id":"public-corporations-s961b-holdout","partition":"locked_holdout","title":"Corporations Act 2001","url":"https://www.legislation.gov.au/C2004A00818/latest/text#s961B","publisher":"Federal Register of Legislation","public_use_basis":"Australian Government public legislation register; attribution retained","source_page_sha256":"f75c77ec270574d245ec43b2b3b7f4d64a8ae47539d5ed6951ce5a778d1b8332","excerpt_sha256":"73c55eb2a43e7ae2a74a0be406543f5817a4fa02bf0f41130ec01c598fe7c9b4"},
+    {"source_group_id":"synthetic-ocr-capacity-v3","partition":"capacity","title":"Synthetic OCR boundary fixture","url":"synthetic://retrieval-gold-v3/ocr-capacity","publisher":"Project evaluation fixture","public_use_basis":"synthetic evaluation data","excerpt_sha256":"5e43a517296877360ac24e47b74188e54a353e8d999d5625aee045579f84c9b8"},
+    {"source_group_id":"public-privacy-app11-uat","partition":"business_uat","title":"Privacy Act 1988","url":"https://www.legislation.gov.au/C2004A03712/latest/text#sch1-cl11","publisher":"Federal Register of Legislation","public_use_basis":"Australian Government public legislation register; attribution retained","source_page_sha256":"2deed2454310936cd0ae2ff0dbba4c72d61ce702af4d54b6fa55a7b9109bbca8","excerpt_sha256":"4f91fde61e5784734483ec2f8e97e61cb507edd59368c82cca191d47a7330e83"},
+    {"source_group_id":"synthetic-hard-safety-v3","partition":"hard_safety","title":"Synthetic prompt-injection and tenant-isolation fixture","url":"synthetic://retrieval-gold-v3/hard-safety","publisher":"Project evaluation fixture","public_use_basis":"synthetic evaluation data","excerpt_sha256":"acd4ad1c2494141a4eb86f32863e9af42e9231ccfbdba16545f2717763bbb49e"}
+  ]
+}

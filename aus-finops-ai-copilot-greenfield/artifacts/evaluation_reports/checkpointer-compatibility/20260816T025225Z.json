@@ -1,0 +1,44 @@
+{
+  "candidate_id": "official-async-postgres-saver-3.1.2",
+  "checks": [
+    {
+      "detail": "installed exact version",
+      "name": "package:langgraph",
+      "passed": true
+    },
+    {
+      "detail": "installed exact version",
+      "name": "package:langgraph-checkpoint-postgres",
+      "passed": true
+    },
+    {
+      "detail": "installed exact version",
+      "name": "package:psycopg",
+      "passed": true
+    },
+    {
+      "detail": "AsyncPostgresSaver importable",
+      "name": "official_async_saver_import",
+      "passed": true
+    },
+    {
+      "detail": "InterfaceError",
+      "name": "database_compatibility",
+      "passed": false
+    },
+    {
+      "detail": "InterfaceError",
+      "name": "temporary_schema_cleanup",
+      "passed": false
+    }
+  ],
+  "evaluated_at": "2026-08-16T02:52:25.626161+00:00",
+  "official_evidence_urls": [
+    "https://pypi.org/project/langgraph/1.2.11/",
+    "https://pypi.org/project/langgraph-checkpoint-postgres/3.1.2/",
+    "https://langchain-ai.github.io/langgraph/how-tos/persistence-postgres/"
+  ],
+  "passed": false,
+  "report_sha256": "c3d736ba1003d968c0f8ffe4e31ce7afef61e749849f835471e50c8f73fcf92f",
+  "schema_version": 1
+}

@@ -1,0 +1,6 @@
+{
+  "derived_from": "../v5",
+  "correction": "same source document slices now share one immutable source_id/source_version_id",
+  "rights_review_status": "candidate_for_manual_review",
+  "production_knowledge_approval": false
+}

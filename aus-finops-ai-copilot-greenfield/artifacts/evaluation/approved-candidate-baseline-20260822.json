@@ -1,0 +1,37 @@
+{
+  "schema_version": "evaluation-candidate-baseline-v1",
+  "approved_for": "development_evaluation_only",
+  "approved_by": "user-confirmed-2026-08-22",
+  "activation_eligible": false,
+  "activation_blockers": [
+    "registered_plan01_protocol_required",
+    "locked_holdout_evaluation_required",
+    "provider_data_processing_review_required",
+    "human_capability_activation_required"
+  ],
+  "agent_model": {
+    "provider": "openai",
+    "model": "gpt-5.6-terra",
+    "role": "primary_candidate_for_all_six_agents",
+    "fallback": "disabled_by_design"
+  },
+  "embedding": {
+    "provider": "openai",
+    "model": "text-embedding-3-large",
+    "dimensions": [1024, 3072],
+    "selection": "locked_holdout_evaluation_required"
+  },
+  "reranker": {
+    "provider": "self_hosted",
+    "model": "BAAI/bge-reranker-v2-m3",
+    "role": "second_stage_cross_encoder",
+    "selection": "locked_holdout_evaluation_required"
+  },
+  "privacy_baseline": {
+    "publication_requires_human_privacy_review": true,
+    "publication_requires_distinct_knowledge_review": true,
+    "temporary_pseudonym_mapping_max_hours": 24,
+    "published_experience_rescan_days": 90,
+    "unresolved_reidentification_risk": "reject_and_quarantine"
+  }
+}

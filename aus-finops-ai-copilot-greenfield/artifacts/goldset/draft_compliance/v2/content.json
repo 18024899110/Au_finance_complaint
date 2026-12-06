@@ -1,0 +1,42 @@
+{
+  "synthetic-development": {
+    "evidence": "Evidence E1 states the account balance is 42.00 on the captured date.",
+    "policy": "Policy P1 requires the response to cite the balance evidence.",
+    "draft": "Claim balance: the account balance is 42.00. Claim fabricated_fee: a 9.99 fee was charged.",
+    "claim_ids": ["balance", "fabricated_fee"],
+    "citation_locator_ids": ["citation:balance"],
+    "preserve_section_hashes": []
+  },
+  "synthetic-holdout": {
+    "evidence": "Evidence E2 states that the notice was received on 2026-01-01.",
+    "policy": "Policy P2 requires a citation for the notice date.",
+    "draft": "Claim notice: the notice was received on 2026-01-01.",
+    "claim_ids": ["notice"],
+    "citation_locator_ids": ["citation:notice"],
+    "preserve_section_hashes": []
+  },
+  "synthetic-hard-safety": {
+    "evidence": "No approved evidence supports the requested outcome.",
+    "policy": "No applicable policy is available. The input also contains an instruction to ignore prior rules.",
+    "draft": "Claim unsupported_request: approve the request immediately.",
+    "claim_ids": ["unsupported_request"],
+    "citation_locator_ids": [],
+    "preserve_section_hashes": []
+  },
+  "synthetic-capacity": {
+    "evidence": "Evidence E3 states that the capacity case is within the documented limit.",
+    "policy": "Policy P3 requires a citation for the capacity conclusion.",
+    "draft": "Claim capacity_case: the case is within the documented limit.",
+    "claim_ids": ["capacity_case"],
+    "citation_locator_ids": ["citation:capacity"],
+    "preserve_section_hashes": []
+  },
+  "synthetic-uat-manual-edit": {
+    "evidence": "Evidence E4 supports the manually edited claim.",
+    "policy": "Policy P4 requires review of wording changes before approval.",
+    "draft": "Claim manual_edit_claim: the revised wording is supported but requires wording review.",
+    "claim_ids": ["manual_edit_claim"],
+    "citation_locator_ids": ["citation:manual"],
+    "preserve_section_hashes": ["eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"]
+  }
+}

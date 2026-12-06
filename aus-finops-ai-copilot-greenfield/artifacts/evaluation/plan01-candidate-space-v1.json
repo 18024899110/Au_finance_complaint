@@ -1,0 +1,28 @@
+{
+  "artifact_id": "plan01-candidate-space-v1",
+  "status": "pre_registered_evaluation_only",
+  "approved_model_candidates": {
+    "agent_model": ["gpt-5.6-terra"],
+    "embedding_model": ["text-embedding-3-large"],
+    "embedding_dimension": [1024, 3072],
+    "reranker_model": ["BAAI/bge-reranker-v2-m3"]
+  },
+  "bounded_parameter_candidates": {
+    "child_chunk_size": [256, 512],
+    "parent_chunk_size": [1024, 2048],
+    "overlap": [32, 64],
+    "dense_limit": [20, 50],
+    "bm25_limit": [20, 50],
+    "fused_limit": [20, 50],
+    "rrf_k": [20, 60],
+    "rerank_limit": [10, 20],
+    "hnsw_m": [16, 32],
+    "hnsw_ef_construction": [100, 200],
+    "hnsw_ef_search": [64, 128],
+    "reranker_cutoff": [0.2, 0.4, 0.6],
+    "ocr_page_quality_threshold": [0.7, 0.8, 0.9],
+    "ocr_suspicious_content_threshold": [0.7, 0.8, 0.9]
+  },
+  "selection_rule": "evaluate_candidates_under_plan01_protocol; do_not_activate_from_this_artifact",
+  "fallback": "disabled_by_design"
+}

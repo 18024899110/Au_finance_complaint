@@ -1,0 +1,8 @@
+{
+  "corpus_id": "retrieval-corpus-v4-public-official",
+  "version": "v4",
+  "governance_basis": "rights-cleared public Australian legislation/OAIC excerpts plus synthetic safety fixtures; evaluation-only",
+  "records_file": "corpus.jsonl",
+  "records_sha256": "95f0e509ef0122fa0206903dcc074cda1c08596c36a3ccc7ef9278dadd7c1c38",
+  "corpus_manifest_sha256": "230b6fd30da9522470630bd8f941e5f37b66c552798ecad74abc421653739c8f"
+}

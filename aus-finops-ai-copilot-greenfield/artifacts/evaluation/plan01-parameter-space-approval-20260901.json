@@ -1,0 +1,16 @@
+{
+  "schema_version": "parameter-space-approval-v1",
+  "approval_ref": "evaluation://plan01-parameter-space-approval-20260901",
+  "approved_by": "user-confirmed-2026-09-01",
+  "approved_for": "development_evaluation_only",
+  "parameter_space_ref": "artifacts/evaluation/plan01-parameter-space-v2.json",
+  "parameter_space_sha256": "f6a215bd088bb4b8bfc6276b7fcebfea1938cebff2ccf8a4d30a4f657a5963da",
+  "protocol_ref": "artifacts/evaluation/plan01-experiment-protocol-v2.json",
+  "protocol_sha256": "1572f45e9180ddec3d85455916dfee0b57471cd01f85f160fd7c70e9617a0c3e",
+  "retrieval_parameter_key_count": 12,
+  "ocr_parameter_key_count": 2,
+  "retrieval_candidate_count": 6144,
+  "ocr_candidate_count": 9,
+  "selection_or_activation_approved": false,
+  "notes": "The user approved the registered parameter keys and candidate values. This receipt does not choose a winning configuration, set business quality thresholds, or activate runtime behavior."
+}

@@ -1,0 +1,82 @@
+{
+  "provider": "milvus_candidate",
+  "dataset_hash": "1a01bb15251b9724156f43b4902d9a0db6f16d880a15d631e02a7ebdb22fc6c7",
+  "corpus_manifest_hash": "badae03eb1e670b958c23a53262346e6a651999f4661dbb8bf6740ce31828ed2",
+  "configuration_hash": "998efbfdf10ed848ee48b7b709e71f47b15ac7160929db2ce1645e0057e9529f",
+  "experiment_protocol_hash": "1572f45e9180ddec3d85455916dfee0b57471cd01f85f160fd7c70e9617a0c3e",
+  "metrics": {
+    "average_precision_at_fused_limit": 1.0,
+    "coverage_recall": 1.0,
+    "no_answer_correct": 1.0,
+    "precision_at_fused_limit": 0.05,
+    "recall_at_fused_limit": 1.0,
+    "source_version_accuracy": 1.0,
+    "trial_count": 1,
+    "hard_security_passed": true
+  },
+  "metric_slices": {
+    "partition:locked_holdout": {
+      "average_precision_at_fused_limit": 1.0,
+      "coverage_recall": 1.0,
+      "no_answer_correct": 1.0,
+      "precision_at_fused_limit": 0.05,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 1.0
+    },
+    "domain:official_policy": {
+      "average_precision_at_fused_limit": 1.0,
+      "coverage_recall": 1.0,
+      "no_answer_correct": 1.0,
+      "precision_at_fused_limit": 0.05,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 1.0
+    },
+    "coverage:effective_date": {
+      "average_precision_at_fused_limit": 1.0,
+      "coverage_recall": 1.0,
+      "no_answer_correct": 1.0,
+      "precision_at_fused_limit": 0.05,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 1.0
+    },
+    "coverage:official_internal_conflict": {
+      "average_precision_at_fused_limit": 1.0,
+      "coverage_recall": 1.0,
+      "no_answer_correct": 1.0,
+      "precision_at_fused_limit": 0.05,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 1.0
+    }
+  },
+  "trial_summaries": [
+    {
+      "trial_id": "milvus-dashscope-fixed-v1:locked_holdout:synthetic-holdout-official",
+      "partition": "locked_holdout",
+      "source_group": "synthetic-holdout-source",
+      "document_id": "synthetic-holdout-official",
+      "page_number": 1,
+      "status": "completed",
+      "metrics": {
+        "recall_at_fused_limit": 1.0,
+        "precision_at_fused_limit": 0.05,
+        "average_precision_at_fused_limit": 1.0,
+        "source_version_accuracy": 1.0,
+        "coverage_recall": 1.0,
+        "no_answer_correct": 1.0
+      },
+      "elapsed_milliseconds": 566.355,
+      "resource_use": {
+        "wall_clock_milliseconds": 566.355
+      },
+      "error_code": null
+    }
+  ],
+  "resource_observations": {
+    "wall_clock_milliseconds": 566.355
+  },
+  "hard_security_passed": true,
+  "errors": [],
+  "report_hash": "b39724441b5ee1510dd51f52fb0c51677e60d03ff62a57a78e15581d3afcc516",
+  "signature_ref": "evaluation-local:b39724441b5ee1510dd51f52fb0c51677e60d03ff62a57a78e15581d3afcc516",
+  "activation_eligible": false
+}

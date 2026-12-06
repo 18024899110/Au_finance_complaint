@@ -1,0 +1,11 @@
+{
+  "dataset_id": "retrieval-gold-v3-public-candidate",
+  "version": "v3",
+  "governance_basis": "rights-cleared public Australian legislation excerpts plus isolated synthetic hard-safety fixture; manual approval pending",
+  "queries_file": "queries.jsonl",
+  "corpus_manifest_file": "corpus-manifest.json",
+  "queries_sha256": "3fd7919179b884b24ea264f50d89646411ab15a3dfe737ccc11e7b1afb111114",
+  "corpus_manifest_sha256": "4b2603f44404bf6a6c39e7898ade12d0ffbde2a17498117ee0b1a7cd29d51d32",
+  "experiment_protocol_sha256": "1572f45e9180ddec3d85455916dfee0b57471cd01f85f160fd7c70e9617a0c3e",
+  "dataset_sha256": "c846ad536d14b8c8699f8fa32922f09749de84c18a715d59579952f5bfcb29f3"
+}

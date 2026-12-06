@@ -1,0 +1,15 @@
+{
+  "review_type": "development_evaluation_source_confirmation",
+  "dataset_id": "retrieval-gold-v4-public-official",
+  "dataset_version": "v4",
+  "approved_by": "user-confirmed-2026-09-01",
+  "scope": "evaluation_only",
+  "rights_review_status": "candidate_for_manual_review",
+  "production_knowledge_approval": false,
+  "alias_activation_authorized": false,
+  "notes": [
+    "Official excerpts are retained with source URL, publisher, attribution basis, page/excerpt hashes, and retrieval timestamp.",
+    "Synthetic safety and no-answer fixtures contain no customer data.",
+    "The locked holdout remains isolated and cannot be used for tuning."
+  ]
+}

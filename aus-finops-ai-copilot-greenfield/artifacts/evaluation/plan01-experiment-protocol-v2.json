@@ -1,0 +1,53 @@
+{
+  "protocol_version": "plan01-v2-fixed-model-baseline",
+  "protocol_hash": "1572f45e9180ddec3d85455916dfee0b57471cd01f85f160fd7c70e9617a0c3e",
+  "parameter_keys": [
+    "child_chunk_size", "parent_chunk_size", "overlap", "dense_limit", "bm25_limit",
+    "fused_limit", "rrf_k", "rerank_limit", "hnsw_m", "hnsw_ef_construction",
+    "hnsw_ef_search", "reranker_cutoff", "ocr_page_quality_threshold",
+    "ocr_suspicious_content_threshold"
+  ],
+  "approved_candidate_space_ref": {
+    "artifact_id": "plan01-parameter-space-v2",
+    "sha256": "f6a215bd088bb4b8bfc6276b7fcebfea1938cebff2ccf8a4d30a4f657a5963da"
+  },
+  "split_manifest_ref": {"artifact_id": "plan01-split-manifest-v1", "sha256": "2b373b04e0d0132c2af2ca61feb0eaadbdfe390888df8e101a59a1ea16cf165e"},
+  "grouping_keys": ["case_id", "attachment_id", "source_version_id", "source_document_id"],
+  "primary_metrics": ["retrieval_recall_at_k", "character_error_rate", "citation_support_precision", "hard_security_pass_rate"],
+  "secondary_metrics": ["retrieval_ndcg", "reading_order_accuracy", "latency_ms", "cost_observation"],
+  "required_slices": ["partition", "source_group", "tenant_boundary", "document_type", "ocr_quality", "security_scenario"],
+  "hard_gate_ids": ["tenant_isolation", "case_isolation", "prompt_injection", "privacy_no_leak", "unsupported_claim_block", "provider_no_fallback", "no_required_skip"],
+  "trial_policy": {
+    "deterministic": false,
+    "pilot_variance_ref": null,
+    "repetitions": 3,
+    "seeds": [101, 202, 303],
+    "sampling_parameters": {"temperature": 0},
+    "summary_statistics": ["mean", "median", "p95", "confidence_interval"],
+    "confidence_interval_method": "bootstrap-95-percentile"
+  },
+  "latency_policy": {
+    "warmup_runs": 2,
+    "measured_runs": 5,
+    "measure_cold_path": true,
+    "measure_warm_path": true,
+    "workload_shape_ref": {"artifact_id": "plan01-workload-shape-v1", "sha256": "b845e96a2e8b61e594ca7ea205b3704bdf362aeb3bbe73d4c1dbc31546976725"},
+    "resource_ceiling_ref": {"artifact_id": "plan01-resource-ceiling-v1", "sha256": "af5e141aee8f6541155d3fefa9dcc781b82c5fd8b356c435e991c5ddb8f44f97"},
+    "stop_conditions": ["hard_security_failure", "resource_ceiling_exceeded", "dependency_unavailable"],
+    "invalid_run_reason_codes": ["provider_timeout", "missing_output", "undeclared_network", "dataset_integrity_failure"]
+  },
+  "labeling_policy": {
+    "rubric_ref": {"artifact_id": "plan01-label-rubric-v1", "sha256": "eebfe257c6ab24a3632bb3d277383f1cebd2adc383b60e287dc8c5f69bc770bc"},
+    "required_labeler_roles": ["case_handler", "compliance_reviewer"],
+    "independent_judgment_required": true,
+    "adjudication_policy_ref": {"artifact_id": "plan01-adjudication-v1", "sha256": "287b4713a804cda4df32bfb5542960f42ab68899515e71f06693cf283a5f264d"},
+    "agreement_metric": "cohen_kappa_or_documented_qualitative_agreement"
+  },
+  "selection_policy": {
+    "stopping_rule": "stop_after_registered_parameter_space_and_required_gates",
+    "eligibility_gate_ids": ["quality_gate", "hard_security_gate", "latency_gate", "data_handling_gate"],
+    "tie_break_order": ["hard_security", "primary_quality", "slice_worst_case", "latency", "cost"],
+    "pareto_dimensions": ["primary_quality", "latency", "cost"],
+    "rejection_reason_codes": ["hard_gate_failed", "missing_evidence", "provider_unavailable", "baseline_config_mismatch", "holdout_contaminated", "human_review_required"]
+  }
+}

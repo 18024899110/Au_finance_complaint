@@ -1,0 +1,9 @@
+{
+  "corpus_id": "retrieval-corpus-v6-public-official",
+  "version": "v6",
+  "governance_basis": "downloaded rights-cleared public Australian legislation/OAIC sources plus synthetic safety fixtures; evaluation-only",
+  "records_file": "corpus.jsonl",
+  "records_sha256": "142917ee4035d767327c382a1a6170a6c938acab2684de7cb99e39ca0f435c09",
+  "corpus_manifest_sha256": "a7f362891b88b8ed454e3f48aa2390e8bfc75f75eae1b6f6cd92329844cf9e72",
+  "raw_source_manifest_sha256": "4ef280d3edf1d2c7192fe1234bae9f4d42630fcb931791e087ef90e3db7fdadc"
+}

@@ -1,0 +1,11 @@
+{
+  "bundle_id": "retrieval-source-windows-v7",
+  "version": "v7",
+  "source_windows_file": "source-windows.jsonl",
+  "source_windows_sha256": "38d755c31ce7b3c24208733b7f0a767d5dab8e895b5c177a1ed16e352d00bd06",
+  "raw_source_manifest": "../../raw_sources/v1/manifest.json",
+  "raw_source_manifest_sha256": "4ef280d3edf1d2c7192fe1234bae9f4d42630fcb931791e087ef90e3db7fdadc",
+  "derived_from_corpus": "../v6/corpus-manifest.json",
+  "evaluation_only": true,
+  "manifest_sha256": "7ee07da720baca043195f9530371e1b600b6430b00d24d1f4b6f1a9c2e6746b4"
+}

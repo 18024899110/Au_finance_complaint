@@ -1,0 +1,11 @@
+{
+  "dataset_id": "retrieval-gold-v4-public-official",
+  "version": "v4",
+  "governance_basis": "rights-cleared public Australian legislation/OAIC excerpts plus synthetic safety fixtures; manual production approval not implied",
+  "queries_file": "queries.jsonl",
+  "queries_sha256": "12d4036942afa21e3b68eccbeb94c916e52666e051e7669044910fe04493ff3f",
+  "corpus_manifest_sha256": "230b6fd30da9522470630bd8f941e5f37b66c552798ecad74abc421653739c8f",
+  "experiment_protocol_sha256": "1572f45e9180ddec3d85455916dfee0b57471cd01f85f160fd7c70e9617a0c3e",
+  "corpus_manifest_file": "corpus-manifest.json",
+  "dataset_sha256": "bc1508460b04e01e09661ac1f65c3122c4f18e08425b6f529cb7bcfc31aea36b"
+}

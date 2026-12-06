@@ -1,0 +1,13 @@
+{
+  "artifact_id": "plan01-split-manifest-v1",
+  "dataset_version": "v1",
+  "source_grouping_level": "case",
+  "split_group_hashes": {
+    "tuning": ["group-tuning-v1"],
+    "locked_holdout": ["group-holdout-v1"],
+    "hard_security": ["group-security-v1"],
+    "capacity": ["group-capacity-v1"],
+    "business_uat": ["group-uat-v1"]
+  },
+  "governance": "synthetic-or-rights-cleared-only; source-groups-are-disjoint"
+}

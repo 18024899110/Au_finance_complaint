@@ -1,0 +1,19 @@
+{
+  "retrieved_at_utc": "2026-09-01T00:00:00Z",
+  "official_pdf": {
+    "url": "https://www.oaic.gov.au/__data/assets/pdf_file/0032/263777/12-May-Consolidated-APP-Guidelines-Updated-Chapter-3.pdf",
+    "sha256": "7756860a0ec74fd597511c1ee0516182e0bfaa90e347bce92d04069b96d29d48",
+    "sample_pages": [
+      1,
+      2,
+      3
+    ],
+    "license_note": "OAIC document states Creative Commons Attribution 3.0 Australia for the guidelines, subject to stated exceptions."
+  },
+  "synthetic_fixtures": [
+    "synthetic-capacity-v3",
+    "synthetic-business-uat-v3",
+    "synthetic-hard-safety-v3",
+    "synthetic-holdout-v3"
+  ]
+}

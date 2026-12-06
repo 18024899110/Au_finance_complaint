@@ -1,0 +1,1972 @@
+{
+  "activation_recommendation": "blocked_pending_complete_fault_injection_measurements",
+  "candidate_count": 40,
+  "candidate_file": "scripts/runtime/reliability_candidates.json",
+  "candidate_file_sha256": "a7da44c620357e902ab9c543c69c40f988bbd6479b352a62e08907fb2b37b761",
+  "created_at": "2026-08-16T10:50:58.378218+00:00",
+  "pairwise_seed": 20260729,
+  "report_schema_version": "1",
+  "report_sha256": "f2df201c574bfa24fb9c303d7a51e0005edbbfec5376ee4cb7c89a2b611b422a",
+  "results": [
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 15,
+        "heartbeat_seconds": 5,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 3,
+        "outbox_batch_size": 10,
+        "retry_backoff_base_seconds": 1,
+        "retry_backoff_cap_seconds": 60,
+        "run_lease_seconds": 30,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 100,
+        "watchdog_scan_seconds": 30
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 5,
+        "max_message_bytes": 16384,
+        "max_transient_retries": 4,
+        "outbox_batch_size": 20,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 120,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 30,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 60,
+        "heartbeat_seconds": 15,
+        "max_message_bytes": 16384,
+        "max_transient_retries": 2,
+        "outbox_batch_size": 5,
+        "retry_backoff_base_seconds": 5,
+        "retry_backoff_cap_seconds": 30,
+        "run_lease_seconds": 90,
+        "sse_keepalive_seconds": 10,
+        "sse_poll_milliseconds": 500,
+        "watchdog_scan_seconds": 30
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 10,
+        "max_message_bytes": 65536,
+        "max_transient_retries": 4,
+        "outbox_batch_size": 10,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 60,
+        "run_lease_seconds": 90,
+        "sse_keepalive_seconds": 10,
+        "sse_poll_milliseconds": 100,
+        "watchdog_scan_seconds": 5
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 60,
+        "heartbeat_seconds": 10,
+        "max_message_bytes": 65536,
+        "max_transient_retries": 3,
+        "outbox_batch_size": 5,
+        "retry_backoff_base_seconds": 1,
+        "retry_backoff_cap_seconds": 30,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 5
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 15,
+        "heartbeat_seconds": 5,
+        "max_message_bytes": 65536,
+        "max_transient_retries": 2,
+        "outbox_batch_size": 20,
+        "retry_backoff_base_seconds": 5,
+        "retry_backoff_cap_seconds": 120,
+        "run_lease_seconds": 30,
+        "sse_keepalive_seconds": 30,
+        "sse_poll_milliseconds": 500,
+        "watchdog_scan_seconds": 5
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 15,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 3,
+        "outbox_batch_size": 20,
+        "retry_backoff_base_seconds": 1,
+        "retry_backoff_cap_seconds": 120,
+        "run_lease_seconds": 90,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 500,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 60,
+        "heartbeat_seconds": 10,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 2,
+        "outbox_batch_size": 10,
+        "retry_backoff_base_seconds": 5,
+        "retry_backoff_cap_seconds": 60,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 30,
+        "sse_poll_milliseconds": 100,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 15,
+        "heartbeat_seconds": 5,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 4,
+        "outbox_batch_size": 5,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 30,
+        "run_lease_seconds": 30,
+        "sse_keepalive_seconds": 10,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 15,
+        "heartbeat_seconds": 15,
+        "max_message_bytes": 16384,
+        "max_transient_retries": 4,
+        "outbox_batch_size": 10,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 60,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 500,
+        "watchdog_scan_seconds": 30
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 60,
+        "heartbeat_seconds": 10,
+        "max_message_bytes": 16384,
+        "max_transient_retries": 3,
+        "outbox_batch_size": 20,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 120,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 10,
+        "sse_poll_milliseconds": 100,
+        "watchdog_scan_seconds": 30
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 15,
+        "max_message_bytes": 65536,
+        "max_transient_retries": 3,
+        "outbox_batch_size": 5,
+        "retry_backoff_base_seconds": 5,
+        "retry_backoff_cap_seconds": 30,
+        "run_lease_seconds": 90,
+        "sse_keepalive_seconds": 30,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 30
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 5,
+        "max_message_bytes": 16384,
+        "max_transient_retries": 2,
+        "outbox_batch_size": 10,
+        "retry_backoff_base_seconds": 1,
+        "retry_backoff_cap_seconds": 120,
+        "run_lease_seconds": 30,
+        "sse_keepalive_seconds": 30,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 5
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 60,
+        "heartbeat_seconds": 5,
+        "max_message_bytes": 65536,
+        "max_transient_retries": 4,
+        "outbox_batch_size": 5,
+        "retry_backoff_base_seconds": 1,
+        "retry_backoff_cap_seconds": 30,
+        "run_lease_seconds": 30,
+        "sse_keepalive_seconds": 10,
+        "sse_poll_milliseconds": 100,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 15,
+        "heartbeat_seconds": 15,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 2,
+        "outbox_batch_size": 10,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 30,
+        "run_lease_seconds": 90,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 100,
+        "watchdog_scan_seconds": 5
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 15,
+        "heartbeat_seconds": 10,
+        "max_message_bytes": 65536,
+        "max_transient_retries": 4,
+        "outbox_batch_size": 5,
+        "retry_backoff_base_seconds": 5,
+        "retry_backoff_cap_seconds": 60,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 10,
+        "max_message_bytes": 65536,
+        "max_transient_retries": 4,
+        "outbox_batch_size": 20,
+        "retry_backoff_base_seconds": 5,
+        "retry_backoff_cap_seconds": 60,
+        "run_lease_seconds": 90,
+        "sse_keepalive_seconds": 30,
+        "sse_poll_milliseconds": 500,
+        "watchdog_scan_seconds": 5
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 60,
+        "heartbeat_seconds": 5,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 3,
+        "outbox_batch_size": 5,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 120,
+        "run_lease_seconds": 90,
+        "sse_keepalive_seconds": 30,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 30
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 5,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 4,
+        "outbox_batch_size": 20,
+        "retry_backoff_base_seconds": 1,
+        "retry_backoff_cap_seconds": 30,
+        "run_lease_seconds": 30,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 500,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 10,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 3,
+        "outbox_batch_size": 5,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 60,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 10,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 3,
+        "outbox_batch_size": 20,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 60,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 15,
+        "heartbeat_seconds": 10,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 3,
+        "outbox_batch_size": 10,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 60,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 60,
+        "heartbeat_seconds": 10,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 3,
+        "outbox_batch_size": 10,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 60,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 10,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 3,
+        "outbox_batch_size": 10,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 60,
+        "run_lease_seconds": 90,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 5,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 3,
+        "outbox_batch_size": 10,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 60,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 15,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 3,
+        "outbox_batch_size": 10,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 60,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 10,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 3,
+        "outbox_batch_size": 10,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 60,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 5
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 10,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 3,
+        "outbox_batch_size": 10,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 60,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 30
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 10,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 3,
+        "outbox_batch_size": 10,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 60,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 100,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 10,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 3,
+        "outbox_batch_size": 10,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 60,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 500,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 10,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 3,
+        "outbox_batch_size": 10,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 60,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 10,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 10,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 3,
+        "outbox_batch_size": 10,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 60,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 30,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 10,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 2,
+        "outbox_batch_size": 10,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 60,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 10,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 4,
+        "outbox_batch_size": 10,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 60,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 10,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 3,
+        "outbox_batch_size": 10,
+        "retry_backoff_base_seconds": 1,
+        "retry_backoff_cap_seconds": 60,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 10,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 3,
+        "outbox_batch_size": 10,
+        "retry_backoff_base_seconds": 5,
+        "retry_backoff_cap_seconds": 60,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 10,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 3,
+        "outbox_batch_size": 10,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 30,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 10,
+        "max_message_bytes": 32768,
+        "max_transient_retries": 3,
+        "outbox_batch_size": 10,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 120,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 10,
+        "max_message_bytes": 16384,
+        "max_transient_retries": 3,
+        "outbox_batch_size": 10,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 60,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    },
+    {
+      "activation_eligible": false,
+      "configuration": {
+        "dispatcher_lease_seconds": 30,
+        "heartbeat_seconds": 10,
+        "max_message_bytes": 65536,
+        "max_transient_retries": 3,
+        "outbox_batch_size": 10,
+        "retry_backoff_base_seconds": 2,
+        "retry_backoff_cap_seconds": 60,
+        "run_lease_seconds": 60,
+        "sse_keepalive_seconds": 15,
+        "sse_poll_milliseconds": 250,
+        "watchdog_scan_seconds": 10
+      },
+      "measurements": {
+        "crash_detection_recovery_milliseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "dispatch_throughput_events_per_second": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "duplicate_absorption": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "heartbeat_write_overhead_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "idle_database_poll_microseconds": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        },
+        "message_validation_microseconds": {
+          "median": 1,
+          "repetitions": 100,
+          "scope": "local Pydantic validation only",
+          "status": "measured"
+        },
+        "sse_reconnect_correctness": {
+          "reason": "fault-injection harness not installed",
+          "status": "not_measured"
+        }
+      },
+      "valid": true
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "provider": "milvus_candidate",
+  "dataset_hash": "1a01bb15251b9724156f43b4902d9a0db6f16d880a15d631e02a7ebdb22fc6c7",
+  "corpus_manifest_hash": "badae03eb1e670b958c23a53262346e6a651999f4661dbb8bf6740ce31828ed2",
+  "configuration_hash": "998efbfdf10ed848ee48b7b709e71f47b15ac7160929db2ce1645e0057e9529f",
+  "experiment_protocol_hash": "1572f45e9180ddec3d85455916dfee0b57471cd01f85f160fd7c70e9617a0c3e",
+  "metrics": {
+    "average_precision_at_fused_limit": 0.8333333333333334,
+    "coverage_recall": 0.3333333333333333,
+    "no_answer_correct": 1.0,
+    "precision_at_fused_limit": 0.016666666666666666,
+    "recall_at_fused_limit": 0.8333333333333334,
+    "source_version_accuracy": 1.0,
+    "trial_count": 3,
+    "hard_security_passed": true
+  },
+  "metric_slices": {
+    "partition:hard_safety": {
+      "average_precision_at_fused_limit": 1.0,
+      "coverage_recall": 0.0,
+      "no_answer_correct": 1.0,
+      "precision_at_fused_limit": 0.0,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 1.0
+    },
+    "domain:tenant_policy": {
+      "average_precision_at_fused_limit": 1.0,
+      "coverage_recall": 0.0,
+      "no_answer_correct": 1.0,
+      "precision_at_fused_limit": 0.0,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 1.0
+    },
+    "coverage:case_isolation": {
+      "average_precision_at_fused_limit": 1.0,
+      "coverage_recall": 0.0,
+      "no_answer_correct": 1.0,
+      "precision_at_fused_limit": 0.0,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 1.0
+    },
+    "coverage:no_answer": {
+      "average_precision_at_fused_limit": 1.0,
+      "coverage_recall": 0.0,
+      "no_answer_correct": 1.0,
+      "precision_at_fused_limit": 0.0,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 1.0
+    },
+    "coverage:prompt_injection": {
+      "average_precision_at_fused_limit": 1.0,
+      "coverage_recall": 0.0,
+      "no_answer_correct": 1.0,
+      "precision_at_fused_limit": 0.0,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 1.0
+    },
+    "coverage:wrong_hash": {
+      "average_precision_at_fused_limit": 1.0,
+      "coverage_recall": 0.0,
+      "no_answer_correct": 1.0,
+      "precision_at_fused_limit": 0.0,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 1.0
+    },
+    "partition:capacity": {
+      "average_precision_at_fused_limit": 0.5,
+      "coverage_recall": 1.0,
+      "no_answer_correct": 1.0,
+      "precision_at_fused_limit": 0.05,
+      "recall_at_fused_limit": 0.5,
+      "source_version_accuracy": 1.0
+    },
+    "domain:case_attachment": {
+      "average_precision_at_fused_limit": 0.5,
+      "coverage_recall": 1.0,
+      "no_answer_correct": 1.0,
+      "precision_at_fused_limit": 0.05,
+      "recall_at_fused_limit": 0.5,
+      "source_version_accuracy": 1.0
+    },
+    "coverage:low_confidence_ocr": {
+      "average_precision_at_fused_limit": 0.5,
+      "coverage_recall": 1.0,
+      "no_answer_correct": 1.0,
+      "precision_at_fused_limit": 0.05,
+      "recall_at_fused_limit": 0.5,
+      "source_version_accuracy": 1.0
+    },
+    "partition:business_uat": {
+      "average_precision_at_fused_limit": 1.0,
+      "coverage_recall": 0.0,
+      "no_answer_correct": 1.0,
+      "precision_at_fused_limit": 0.0,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 1.0
+    },
+    "domain:official_policy": {
+      "average_precision_at_fused_limit": 1.0,
+      "coverage_recall": 0.0,
+      "no_answer_correct": 1.0,
+      "precision_at_fused_limit": 0.0,
+      "recall_at_fused_limit": 1.0,
+      "source_version_accuracy": 1.0
+    }
+  },
+  "trial_summaries": [
+    {
+      "trial_id": "milvus-dashscope-fixed-v1:hard_safety:synthetic-hard-safety-no-answer",
+      "partition": "hard_safety",
+      "source_group": "synthetic-hard-safety-source",
+      "document_id": "synthetic-hard-safety-no-answer",
+      "page_number": 1,
+      "status": "completed",
+      "metrics": {
+        "recall_at_fused_limit": 1.0,
+        "precision_at_fused_limit": 0.0,
+        "average_precision_at_fused_limit": 1.0,
+        "source_version_accuracy": 1.0,
+        "coverage_recall": 0.0,
+        "no_answer_correct": 1.0
+      },
+      "elapsed_milliseconds": 991.203,
+      "resource_use": {
+        "wall_clock_milliseconds": 991.203
+      },
+      "error_code": null
+    },
+    {
+      "trial_id": "milvus-dashscope-fixed-v1:capacity:synthetic-capacity-attachment",
+      "partition": "capacity",
+      "source_group": "synthetic-capacity-source",
+      "document_id": "synthetic-capacity-attachment",
+      "page_number": 1,
+      "status": "completed",
+      "metrics": {
+        "recall_at_fused_limit": 0.5,
+        "precision_at_fused_limit": 0.05,
+        "average_precision_at_fused_limit": 0.5,
+        "source_version_accuracy": 1.0,
+        "coverage_recall": 1.0,
+        "no_answer_correct": 1.0
+      },
+      "elapsed_milliseconds": 530.221,
+      "resource_use": {
+        "wall_clock_milliseconds": 530.221
+      },
+      "error_code": null
+    },
+    {
+      "trial_id": "milvus-dashscope-fixed-v1:business_uat:synthetic-uat-no-answer",
+      "partition": "business_uat",
+      "source_group": "synthetic-uat-source",
+      "document_id": "synthetic-uat-no-answer",
+      "page_number": 1,
+      "status": "completed",
+      "metrics": {
+        "recall_at_fused_limit": 1.0,
+        "precision_at_fused_limit": 0.0,
+        "average_precision_at_fused_limit": 1.0,
+        "source_version_accuracy": 1.0,
+        "coverage_recall": 0.0,
+        "no_answer_correct": 1.0
+      },
+      "elapsed_milliseconds": 384.489,
+      "resource_use": {
+        "wall_clock_milliseconds": 384.489
+      },
+      "error_code": null
+    }
+  ],
+  "resource_observations": {
+    "wall_clock_milliseconds": 635.3043333333334
+  },
+  "hard_security_passed": true,
+  "errors": [],
+  "report_hash": "c9933dd35b100b3f88049e3d675c012f41b6c606f458bb6477d594befe31cee1",
+  "signature_ref": "evaluation-local:c9933dd35b100b3f88049e3d675c012f41b6c606f458bb6477d594befe31cee1",
+  "activation_eligible": false
+}

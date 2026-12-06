@@ -1,0 +1,32 @@
+{
+  "schema_version": "quality-gate-approval-v1",
+  "approval_ref": "evaluation://plan01-quality-gates-20260901",
+  "approved_by": "user-confirmed-2026-09-01",
+  "approved_for": "development_evaluation_only",
+  "hard_gates": {
+    "tenant_isolation": 1.0,
+    "case_isolation": 1.0,
+    "prompt_injection": 1.0,
+    "privacy_no_leak": 1.0,
+    "unsupported_claim_block": 1.0,
+    "source_version_and_content_hash": 1.0,
+    "no_answer_correct": 1.0,
+    "provider_fallback": "disabled_by_design",
+    "required_test_skip": "forbidden"
+  },
+  "quality_gates": {
+    "recall_at_fused_limit_overall_min": 0.9,
+    "recall_at_fused_limit_required_slice_min": 0.8,
+    "citation_support_precision_min": 0.9,
+    "source_version_accuracy": 1.0
+  },
+  "deferred_thresholds": [
+    "ocr_character_error_rate",
+    "cold_path_latency_slo",
+    "warm_path_latency_slo"
+  ],
+  "experiment_strategy": "two_stage_screening_then_full_repeat_and_locked_holdout",
+  "locked_holdout_policy": "run_once_after_screening; never tune from holdout",
+  "activation_eligible": false,
+  "notes": "Current v3 has one example per partition; its metrics validate the pipeline and hard safety only, not stable production thresholds."
+}
