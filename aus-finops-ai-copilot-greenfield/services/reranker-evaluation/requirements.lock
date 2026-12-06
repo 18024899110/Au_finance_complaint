@@ -1,0 +1,9 @@
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+torch==2.7.1+cu128
+sentence-transformers==4.1.0
+transformers==4.51.3
+huggingface-hub==0.30.2
+pydantic==2.13.4
+httpx==0.28.1
+pymilvus==2.5.5
