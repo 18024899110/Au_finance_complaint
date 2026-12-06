@@ -32,10 +32,19 @@ INVALID_CHECKPOINT_THREAD: Final = "invalid_checkpoint_thread"
 AGENT_EXECUTION_FAILED: Final = "agent_execution_failed"
 
 
-class GraphExecutionResult(StrEnum):
-    """Terminal outcome returned by an enabled graph runtime."""
+class GraphExecutionStatus(StrEnum):
+    """Terminal or safe-boundary outcomes returned by an enabled graph runtime."""
 
     COMPLETED = "completed"
+    AWAITING_HUMAN = "awaiting_human"
+
+
+@dataclass(frozen=True, slots=True)
+class GraphExecutionResult:
+    """Outcome plus the lease-refreshed projection the executor must finalize."""
+
+    status: GraphExecutionStatus
+    claimed_run: ClaimedRun
 
 
 class GraphRuntimeNotEnabled(RuntimeError):
@@ -179,7 +188,7 @@ class PostgresRunExecutor:
 
         try:
             async with self._checkpointer_factory.open() as checkpointer:
-                await self._graph.execute(
+                result = await self._graph.execute(
                     claimed_run=running,
                     thread_id=running.checkpoint_thread_id,
                     checkpointer=checkpointer,
@@ -196,7 +205,12 @@ class PostgresRunExecutor:
             await self._fail(claimed_run=running, error_code=AGENT_EXECUTION_FAILED)
             return
 
-        await self._complete(claimed_run=running)
+        if result.status is GraphExecutionStatus.AWAITING_HUMAN:
+            # The interrupting node committed the review task and moved the Run to
+            # AWAITING_HUMAN. The Worker releases the Run here; the Turn lock is retained
+            # so a later resume continues on the same checkpoint thread.
+            return
+        await self._complete(claimed_run=result.claimed_run)
 
     # 1. 输入：调用方传入的 self、run_id、worker_id。
     # 2. 逻辑：原子申领待处理工作，并遵守 PostgresRunExecutor 所属的业务约束。
